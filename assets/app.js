@@ -21,6 +21,7 @@
     ['LG', 'Dépôts glaciolacustres'],
     ['G', 'Dépôts glaciofluviaux'],
     ['T', 'Till (dépôts glaciaires)'],
+    ['Q', 'Formations du Quaternaire ancien'],
     ['R', 'Roc'],
     ['X', 'Dépôts anthropiques et terrains remaniés'],
     ['Z', 'Autres codes (hors légende CGC)'],

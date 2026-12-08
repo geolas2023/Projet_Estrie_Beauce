@@ -150,11 +150,11 @@
   ],
   "rgb": [
    255,
-   242,
-   128
+   255,
+   0
   ],
   "famille": "A",
-  "ajout": true,
+  "ajout": false,
   "n": 0,
   "m2": 0,
   "desc": "Alluvions non différenciées"
@@ -213,15 +213,15 @@
    "L"
   ],
   "rgb": [
-   240,
-   160,
-   255
+   230,
+   128,
+   204
   ],
   "famille": "L",
-  "ajout": true,
+  "ajout": false,
   "n": 0,
   "m2": 0,
-  "desc": "Sédiments lacustres non différenciés"
+  "desc": ""
  },
  {
   "label": "MGd",
@@ -310,14 +310,14 @@
   ],
   "rgb": [
    255,
-   166,
-   77
+   178,
+   38
   ],
   "famille": "G",
-  "ajout": true,
+  "ajout": false,
   "n": 0,
   "m2": 0,
-  "desc": "Sédiments glaciofluviaux non différenciés"
+  "desc": "Sédiments proglaciaires non différenciés"
  },
  {
   "label": "Go",
@@ -326,11 +326,11 @@
   ],
   "rgb": [
    255,
-   186,
-   110
+   204,
+   38
   ],
   "famille": "G",
-  "ajout": true,
+  "ajout": false,
   "n": 0,
   "m2": 0,
   "desc": "Sédiments d'épandage proglaciaire subaérien"
@@ -342,14 +342,14 @@
   ],
   "rgb": [
    255,
-   128,
-   38
+   102,
+   0
   ],
   "famille": "G",
-  "ajout": true,
+  "ajout": false,
   "n": 0,
   "m2": 0,
-  "desc": "Sédiments juxtaglaciaires sur till"
+  "desc": "Sédiments de moraine frontale"
  },
  {
   "label": "Trm",
@@ -405,12 +405,12 @@
    "T"
   ],
   "rgb": [
-   120,
-   200,
-   60
+   38,
+   255,
+   38
   ],
   "famille": "T",
-  "ajout": true,
+  "ajout": false,
   "n": 0,
   "m2": 0,
   "desc": "Till non différencié"
@@ -421,15 +421,15 @@
    "Tr"
   ],
   "rgb": [
-   150,
-   220,
-   90
+   153,
+   230,
+   76
   ],
   "famille": "T",
-  "ajout": true,
+  "ajout": false,
   "n": 0,
   "m2": 0,
-  "desc": "Till en crêtes (moraines)"
+  "desc": "Till remanié en couverture continue"
  },
  {
   "label": "Tf",
@@ -437,15 +437,15 @@
    "Tf"
   ],
   "rgb": [
-   60,
-   160,
-   40
+   38,
+   178,
+   76
   ],
   "famille": "T",
-  "ajout": true,
+  "ajout": false,
   "n": 0,
   "m2": 0,
-  "desc": "Till profilé (drumlins, cannelures)"
+  "desc": "Till de fusion ou d'ablation"
  },
  {
   "label": "R",
@@ -501,12 +501,12 @@
    "Ma"
   ],
   "rgb": [
-   77,
-   166,
+   102,
+   255,
    255
   ],
   "famille": "M",
-  "ajout": true,
+  "ajout": false,
   "n": 0,
   "m2": 0,
   "desc": "Sédiments marins fins d'eau profonde"
@@ -517,12 +517,12 @@
    "Mb"
   ],
   "rgb": [
-   153,
    204,
+   255,
    255
   ],
   "famille": "M",
-  "ajout": true,
+  "ajout": false,
   "n": 0,
   "m2": 0,
   "desc": "Sédiments marins littoraux et prélittoraux"
@@ -534,11 +534,11 @@
   ],
   "rgb": [
    102,
-   102,
-   230
+   178,
+   255
   ],
   "famille": "M",
-  "ajout": true,
+  "ajout": false,
   "n": 0,
   "m2": 0,
   "desc": "Sédiments marins deltaïques et prodeltaïques"
@@ -549,12 +549,12 @@
    "LG"
   ],
   "rgb": [
-   204,
-   170,
-   255
+   178,
+   153,
+   204
   ],
   "famille": "LG",
-  "ajout": true,
+  "ajout": false,
   "n": 0,
   "m2": 0,
   "desc": "Sédiments glaciolacustres non différenciés"
@@ -565,12 +565,12 @@
    "LGd"
   ],
   "rgb": [
-   170,
-   110,
+   153,
+   76,
    230
   ],
   "famille": "LG",
-  "ajout": true,
+  "ajout": false,
   "n": 0,
   "m2": 0,
   "desc": "Sédiments glaciolacustres deltaïques et prodeltaïques"
@@ -581,12 +581,12 @@
    "LGb"
   ],
   "rgb": [
-   225,
-   205,
+   204,
+   178,
    255
   ],
   "famille": "LG",
-  "ajout": true,
+  "ajout": false,
   "n": 0,
   "m2": 0,
   "desc": "Sédiments glaciolacustres littoraux et prélittoraux"
@@ -597,12 +597,12 @@
    "LGa"
   ],
   "rgb": [
-   190,
-   150,
+   204,
+   153,
    255
   ],
   "famille": "LG",
-  "ajout": true,
+  "ajout": false,
   "n": 0,
   "m2": 0,
   "desc": "Sédiments glaciolacustres fins d'eau profonde"
@@ -613,15 +613,15 @@
    "Q"
   ],
   "rgb": [
-   190,
-   185,
-   160
+   178,
+   102,
+   38
   ],
-  "famille": "Z",
-  "ajout": true,
+  "famille": "Q",
+  "ajout": false,
   "n": 0,
   "m2": 0,
-  "desc": "Code Q (description à préciser)"
+  "desc": "Formations quaternaires anciennes non différenciées"
  },
  {
   "label": "H",
@@ -629,14 +629,14 @@
    "H"
   ],
   "rgb": [
-   160,
-   160,
-   160
+   130,
+   130,
+   130
   ],
   "famille": "Z",
   "ajout": true,
   "n": 0,
   "m2": 0,
-  "desc": "Code H (description à préciser)"
+  "desc": ""
  }
 ]
