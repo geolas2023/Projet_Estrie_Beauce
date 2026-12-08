@@ -1,0 +1,45 @@
+{
+ "nx": 1190,
+ "ny": 945,
+ "pixel": 200.0,
+ "bornes": [
+  99000,
+  4983000.0,
+  337000.0,
+  5172000
+ ],
+ "epsg": 2949,
+ "proj": {
+  "nom": "MTM7",
+  "lon0": -70.5,
+  "k0": 0.9999,
+  "x0": 304800
+ },
+ "coins_lonlat": {
+  "no": [
+   -73.18901843169891,
+   46.655992647648134
+  ],
+  "ne": [
+   -70.07903900655941,
+   46.686826692590856
+  ],
+  "so": [
+   -73.10844182303343,
+   44.95719886234586
+  ],
+  "se": [
+   -70.0916703032606,
+   44.98626735123123
+  ]
+ },
+ "echelle": 0.1,
+ "nodata": -32768,
+ "texture": "ombrage.jpg",
+ "stats": {
+  "mnt_min": 0.0,
+  "mnt_max": 1272.2519560524497
+ },
+ "provisoire": true,
+ "source": "MNT provisoire à 200 m (tuiles Terrarium, AWS Open Data : MNEC/CDEM, SRTM), en attendant le LiDAR et le modèle du roc"
+}

@@ -1,0 +1,22 @@
+{
+ "titre": "PACES Estrie-Beauce — salle de lecture",
+ "source": "GeoLAS (UQAM)",
+ "diapos": [
+  {
+   "titre": "PACES Estrie-Beauce",
+   "texte": [
+    "Cette salle de lecture rassemblera les documents du projet : présentations, figures, rapports et notes de démarche sur la cartographie des dépôts meubles du Quaternaire en Estrie et en Beauce.",
+    "Elle fonctionne comme celle de l'atlas PACES CMM : chaque diapositive a un titre, un texte et, au besoin, une image ou une vidéo. Le bouton « Mode diaporama » la présente en plein écran."
+   ]
+  },
+  {
+   "titre": "Contenu à venir",
+   "texte": [
+    "Les documents seront ajoutés au fur et à mesure.",
+    "• Présentation du territoire : Estrie (dont Brome-Missisquoi et La Haute-Yamaska) et Beauce",
+    "• Sources de données et démarche de cartographie",
+    "• Résultats : carte du Quaternaire, forages, modèle 3D du roc"
+   ]
+  }
+ ]
+}

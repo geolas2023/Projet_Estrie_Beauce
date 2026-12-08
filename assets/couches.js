@@ -1,0 +1,303 @@
+/* Atlas PACES Estrie-Beauce (gabarit PACES CMM) — Forages (toutes les sources), hydrographie, couches thématiques et relief LiDAR.
+   Tuiles vectorielles PMTiles générées depuis les GDB du projet (tools/exporter_atlas.py). */
+(() => {
+  'use strict';
+  const BASE = new URL('data/couches/', location.href).href;
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  const nf = new Intl.NumberFormat('fr-CA', { maximumFractionDigits: 1 });
+  const ni = new Intl.NumberFormat('fr-CA');
+
+  // ---------- Sources de forages ----------
+  // Listes par défaut. data/couches/index.json peut les remplacer (clés « forages », « hydro », « themes »),
+  // avec les mêmes champs : id, nom, org, couleur, full (= nom de la couche dans le .pmtiles), lite (optionnel), n (optionnel).
+  let FORAGES = [
+    { id: 'sih', nom: 'Puits et forages (SIH)', org: 'MELCCFP — Système d\'information hydrogéologique', couleur: '#0a5a70',
+      lite: 'sih_lite', full: 'sih', actif: false },
+    { id: 'geotech', nom: 'Sondages géotechniques', org: 'Bases géotechniques municipales et du MTMD', couleur: '#f23500', full: 'geotech' },
+    { id: 'affleurements', nom: 'Affleurements rocheux', org: 'Compilation PACES', couleur: '#8a3b12', full: 'affleurements' },
+    { id: 'epaisseur_dm', nom: 'Épaisseur des dépôts meubles', org: 'Points d\'épaisseur', couleur: '#2e8b57', full: 'epaisseur_dm' },
+    { id: 'observations', nom: 'Observations de terrain', org: 'PACES Estrie-Beauce — GeoLAS', couleur: '#e0a800', full: 'observations' },
+  ];
+  let HYDRO = [
+    { id: 'hydro', nom: 'Hydrographie', type: 'fill', couleur: '#ffffff', contour: '#9fb6c3', src: 'hydro', layer: 'hydro', actif: false },
+    { id: 'eau_jour', nom: 'Cours d\'eau à ciel ouvert', type: 'fill', couleur: '#ffffff', contour: '#9fb6c3', src: 'hydro', layer: 'eau_jour' },
+    { id: 'bassins', nom: 'Bassins', type: 'fill', couleur: '#ffffff', contour: '#9fb6c3', src: 'hydro', layer: 'bassins' },
+    { id: 'marecages', nom: 'Marécages', type: 'fill', couleur: '#6aa57a', src: 'hydro', layer: 'marecages' },
+  ];
+  let THEMES = [
+    { id: 'mrc', nom: 'MRC', type: 'limites', src: 'thematiques', layer: 'mrc' },
+    { id: 'municipalites', nom: 'Municipalités', type: 'limites', src: 'thematiques', layer: 'municipalites' },
+    { id: 'socle_rocheux', nom: 'Géologie du socle rocheux', type: 'cat', champ: 'lithologie', src: 'thematiques', layer: 'socle_rocheux' },
+    { id: 'contours_epaisseur', nom: 'Isopaques des dépôts meubles', type: 'isolignes', champ: 'epaisseur', src: 'thematiques', layer: 'contours_epaisseur' },
+    { id: 'zones_morphosed', nom: 'Zones morphosédimentologiques', type: 'cat', champ: 'code', src: 'thematiques', layer: 'zones_morphosed' },
+  ];
+
+  const pal = ['#8dd3c7', '#ffffb3', '#bebada', '#fb8072', '#80b1d3', '#fdb462', '#b3de69', '#fccde5', '#d9d9d9', '#bc80bd', '#ccebc5', '#ffed6f',
+    '#a6cee3', '#b2df8a', '#fb9a99', '#fdbf6f', '#cab2d6', '#e5c494', '#66c2a5', '#fc8d62'];
+  // couleur stable dérivée du texte (hash) — pour les cartes catégorielles
+  const ALPH = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  const hashCouleur = (champ) => {
+    const t = ['downcase', ['to-string', ['coalesce', ['get', champ], '']]];
+    const idx = ['%', ['+', ['*', ['length', t], 7], ['max', 0, ['index-of', ['slice', t, 0, 1], ALPH]], ['*', 3, ['max', 0, ['index-of', ['slice', t, 1, 2], ALPH]]], ['*', 5, ['max', 0, ['index-of', ['slice', t, 2, 3], ALPH]]]], pal.length];
+    return ['to-color', ['at', idx, ['literal', pal]]];
+  };
+
+  // ---------- Stratigraphie : couleurs par matériau = couleurs des unités de la légende de la carte de surface ----------
+  // Remblai → Remblai, organique → O, argile → MGa, silt → MGb, sable → At, gravier → Gx, till → Tc, roc → R
+  const MATS = [
+    [/remblai|fill|asphalte|béton|beton/i, 'rgb(200,200,200)', 'Remblai'],
+    [/organ|tourbe|terre noire|humus|terre v/i, 'rgb(204,204,204)', 'Organique'],
+    [/argile|clay/i, 'rgb(102,230,255)', 'Argile'],
+    [/silt|limon/i, 'rgb(178,230,255)', 'Silt'],
+    [/gravier|gravel|cailloux|galet/i, 'rgb(255,128,38)', 'Gravier'],
+    [/sable|sand/i, 'rgb(255,230,0)', 'Sable'],
+    [/till|moraine|diamict/i, 'rgb(76,204,0)', 'Till'],
+    [/roc|calcaire|shale|schiste|grès|gres|dolomie|socle|bedrock|ardoise/i, 'rgb(255,0,0)', 'Roc'],
+  ];
+  const matCouleur = (d) => { for (const [re, c] of MATS) if (re.test(d)) return c; return '#cfd8dc'; };
+  function journal(strat, profMax) {
+    if (!strat) return '';
+    const cs = strat.split(' | ').map((s) => {
+      const m = s.match(/^([\d,?]+)(?:–([\d,?]+))?\s*m\+?\s*:?\s*(.*)$/);
+      if (!m) return null;
+      const a = parseFloat((m[1] || '').replace(',', '.')); const b = parseFloat((m[2] || '').replace(',', '.'));
+      return { a: isNaN(a) ? null : a, b: isNaN(b) ? null : b, d: m[3] || '' };
+    }).filter(Boolean);
+    if (!cs.length) return '';
+    const fond = Math.max(profMax || 0, ...cs.map((c) => c.b || c.a || 0)) || 1;
+    const H = Math.min(220, Math.max(90, cs.length * 26));
+    const bars = cs.map((c) => {
+      const a = c.a ?? 0; const b = c.b ?? Math.min(fond, a + fond * 0.08);
+      const top = (a / fond) * H; const h = Math.max(3, ((b - a) / fond) * H);
+      return `<div class="lg-bar" style="top:${top}px;height:${h}px;background:${matCouleur(c.d)}" title="${esc(nf.format(a))}–${esc(nf.format(b))} m : ${esc(c.d)}"></div>`;
+    }).join('');
+    const rows = cs.map((c) => `<tr><td><i style="background:${matCouleur(c.d)}"></i>${c.a != null ? nf.format(c.a) : '?'}–${c.b != null ? nf.format(c.b) : '?'} m</td><td>${esc(c.d)}</td></tr>`).join('');
+    return `<div class="lg"><div class="lg-col" style="height:${H}px">${bars}<span class="lg-0">0 m</span><span class="lg-f">${nf.format(fond)} m</span></div>
+      <div class="lg-tab"><table>${rows}</table></div></div>`;
+  }
+
+  window.atlasJournal = journal;
+  function attendreCarte() {
+    return new Promise((res) => { const t = setInterval(() => { const m = window.atlasMap; if (m && m.loaded() && m.getSource('quat')) { clearInterval(t); res(m); } }, 150); });
+  }
+
+  attendreCarte().then(async (map) => {
+    let index;
+    const vide = () => { const e = $('#forages-empty'); if (e) e.innerHTML = 'Aucun forage pour le moment. Déposez <code>data/couches/forages.pmtiles</code> et ajoutez « forages » à <code>data/couches/index.json</code> (voir <code>data/README.md</code>).'; };
+    try { index = await fetch(BASE + 'index.json?v=' + (window.ATLAS_V || '')).then((r) => r.json()); } catch (e) { vide(); return; }
+    if (Array.isArray(index.forages)) FORAGES = index.forages;
+    if (Array.isArray(index.hydro)) HYDRO = index.hydro;
+    if (Array.isArray(index.themes)) THEMES = index.themes;
+    const dispo = new Set(index.fichiers || []);
+    if (!dispo.has('forages')) vide();
+    const src = (nom) => { if (!map.getSource('v-' + nom)) map.addSource('v-' + nom, { type: 'vector', url: 'pmtiles://' + BASE + nom + '.pmtiles' }); return 'v-' + nom; };
+    const avant = map.getLayer('hist-foot-fill') ? 'hist-foot-fill' : 'quat-hover';
+
+    // ---------- Relief ombré et MNT LiDAR (sous la géologie, qu'on peut rendre transparente) ----------
+    const RASTERS = [
+      { id: 'mnt', nom: 'Élévation LiDAR (MNT)', op: 0.85, leg: true },
+      { id: 'relief', nom: 'Effet de relief (LiDAR)', op: 0.4, dessus: true },
+    ].filter((r) => index[r.id]);
+    const rasterIds = {};
+    for (const r of RASTERS) {
+      const hd = r.id === 'relief' ? (index.relief_hd || []) : [];
+      const zs = [...new Set(hd.map((h) => h.zoom))].sort();
+      // Le relief ombré haute résolution (1 m, découpé sur la CMM) est servi depuis Cloudflare R2 (index[id].url) ;
+      // il se pose PAR-DESSUS les couleurs de la géologie (sous les contours) pour donner l'effet de relief.
+      const ri = index[r.id]; const dessus = r.dessus && ri.url;
+      map.addSource('r-' + r.id, { type: 'raster', url: 'pmtiles://' + (ri.url || (BASE + 'rasters/' + ri.fichier)), tileSize: 256, ...(ri.bounds ? { bounds: ri.bounds } : {}), ...(ri.source ? { attribution: ri.source } : {}) });
+      map.addLayer({ id: 'r-' + r.id, type: 'raster', source: 'r-' + r.id, ...(zs.length ? { maxzoom: zs[0] } : {}), layout: { visibility: 'none' },
+        paint: { 'raster-opacity': r.op, 'raster-resampling': 'linear', ...(dessus ? { 'raster-contrast': 0.25 } : {}) } }, dessus ? 'quat-line' : 'quat-fill');
+      r.surGeologie = !!dessus;
+      rasterIds[r.id] = ['r-' + r.id];
+      // niveaux haute résolution du relief ombré (un fichier par zoom, parfois découpé en bandes)
+      hd.forEach((h, i) => {
+        const id = 'r-' + r.id + '-hd' + i; const nz = zs.find((z) => z > h.zoom);
+        map.addSource(id, { type: 'raster', url: 'pmtiles://' + (h.url || (BASE + 'rasters/' + h.fichier)), tileSize: 256, bounds: h.bounds });
+        map.addLayer({ id, type: 'raster', source: id, minzoom: h.zoom, layout: { visibility: 'none' },
+          paint: { 'raster-opacity': r.op, 'raster-resampling': 'linear', ...(dessus ? { 'raster-contrast': 0.25 } : {}) } }, dessus ? 'quat-line' : 'quat-fill');
+        rasterIds[r.id].push(id);
+      });
+    }
+
+    // ---------- Hydro + thèmes (sous les points, au-dessus de la géologie) ----------
+    const themeLayers = {};
+    for (const h of HYDRO.filter((x) => dispo.has(x.src))) {
+      const s = src(h.src);
+      map.addLayer({ id: 'h-' + h.id, type: 'fill', source: s, 'source-layer': h.layer, layout: { visibility: h.actif ? 'visible' : 'none' },
+        paint: { 'fill-color': h.couleur, 'fill-opacity': h.couleur === '#ffffff' ? 0.95 : 0.75, 'fill-outline-color': h.contour || '#1f5f8b' } }, avant);
+      map.addLayer({ id: 'h-' + h.id + '-lbl', type: 'symbol', source: s, 'source-layer': h.layer, minzoom: 12, layout: { visibility: h.actif ? 'visible' : 'none',
+        'text-field': ['coalesce', ['get', 'nom'], ''], 'text-font': ['Open Sans Bold'], 'text-size': 11, 'symbol-placement': 'point' },
+        paint: { 'text-color': '#0d3c61', 'text-halo-color': 'rgba(255,255,255,.85)', 'text-halo-width': 1.3 } });
+      themeLayers[h.id] = ['h-' + h.id, 'h-' + h.id + '-lbl'];
+    }
+    for (const t of THEMES.filter((x) => dispo.has(x.src))) {
+      const s = src(t.src); const ids = [];
+      if (t.type === 'limites') {
+        map.addLayer({ id: 't-' + t.id, type: 'line', source: s, 'source-layer': t.layer, layout: { visibility: 'none' },
+          paint: { 'line-color': '#12323c', 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 0.8, 13, 2], 'line-dasharray': [4, 2] } });
+        map.addLayer({ id: 't-' + t.id + '-lbl', type: 'symbol', source: s, 'source-layer': t.layer, minzoom: 9, layout: { visibility: 'none',
+          'text-field': ['get', 'nom'], 'text-font': ['Open Sans Bold'], 'text-size': 12, 'text-transform': 'uppercase', 'text-letter-spacing': 0.05 },
+          paint: { 'text-color': '#12323c', 'text-halo-color': 'rgba(255,255,255,.9)', 'text-halo-width': 1.5 } });
+        ids.push('t-' + t.id, 't-' + t.id + '-lbl');
+      } else if (t.type === 'isolignes') {
+        map.addLayer({ id: 't-' + t.id, type: 'line', source: s, 'source-layer': t.layer, layout: { visibility: 'none' },
+          paint: { 'line-color': ['interpolate', ['linear'], ['to-number', ['get', t.champ], 0], 0, '#fde725', 10, '#5ec962', 30, '#21918c', 60, '#3b528b', 100, '#440154'],
+            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 0.8, 14, 2] } });
+        map.addLayer({ id: 't-' + t.id + '-lbl', type: 'symbol', source: s, 'source-layer': t.layer, minzoom: 11, layout: { visibility: 'none',
+          'symbol-placement': 'line', 'text-field': ['concat', ['to-string', ['get', t.champ]], ' m'], 'text-font': ['Open Sans Bold'], 'text-size': 10 },
+          paint: { 'text-color': '#12323c', 'text-halo-color': '#fff', 'text-halo-width': 1.2 } });
+        ids.push('t-' + t.id, 't-' + t.id + '-lbl');
+      } else {
+        map.addLayer({ id: 't-' + t.id, type: 'fill', source: s, 'source-layer': t.layer, layout: { visibility: 'none' },
+          paint: { 'fill-color': hashCouleur(t.champ), 'fill-opacity': 0.7, 'fill-outline-color': 'rgba(0,0,0,.45)' } }, avant);
+        ids.push('t-' + t.id);
+      }
+      themeLayers[t.id] = ids;
+    }
+
+    // ---------- Forages (au-dessus de tout) ----------
+    const fsrc = dispo.has('forages') ? src('forages') : null;
+    const colorParProf = ['interpolate', ['linear'], ['to-number', ['coalesce', ['get', 'prof'], 0], 0], 0, '#ffffcc', 5, '#a1dab4', 15, '#41b6c4', 40, '#2c7fb8', 100, '#253494'];
+    const etat = { parProf: false, profMin: 0 };
+    const pointLayers = {};
+    if (fsrc) {
+      for (const f of FORAGES) {
+        const ids = [];
+        const paint = (r0, r1) => ({ 'circle-color': f.couleur, 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, r0, 12, r1, 16, r1 * 2.2],
+          'circle-stroke-color': '#ffffff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 9, 0, 12, 0.8], 'circle-opacity': 0.9 });
+        if (f.lite) {
+          map.addLayer({ id: 'f-' + f.id + '-lite', type: 'circle', source: fsrc, 'source-layer': f.lite, maxzoom: 13,
+            layout: { visibility: f.actif ? 'visible' : 'none' }, paint: paint(0.8, 2.6) });
+          ids.push('f-' + f.id + '-lite');
+        }
+        map.addLayer({ id: 'f-' + f.id, type: 'circle', source: fsrc, 'source-layer': f.full, minzoom: f.lite ? 13 : 0,
+          layout: { visibility: f.actif ? 'visible' : 'none' }, paint: paint(f.lite ? 3 : 2.2, f.lite ? 4.5 : 4.2) });
+        ids.push('f-' + f.id);
+        pointLayers[f.id] = ids;
+      }
+      const tous = () => Object.values(pointLayers).flat();
+      const majStyle = () => {
+        for (const f of FORAGES) for (const id of pointLayers[f.id]) {
+          map.setPaintProperty(id, 'circle-color', etat.parProf ? colorParProf : f.couleur);
+          map.setFilter(id, etat.profMin > 0 ? ['>=', ['to-number', ['coalesce', ['get', 'prof'], 0], 0], etat.profMin] : null);
+        }
+        $('#f-prof-legende').hidden = !etat.parProf;
+      };
+
+      // Survol + fiches
+      tous().forEach((id) => {
+        map.on('mouseenter', id, () => { map.getCanvas().style.cursor = 'pointer'; });
+        map.on('mouseleave', id, () => { map.getCanvas().style.cursor = ''; });
+      });
+      map.on('click', (e) => { if (window.coupeActive) return;
+        const visibles = tous().filter((id) => map.getLayoutProperty(id, 'visibility') !== 'none');
+        const fs = map.queryRenderedFeatures([[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]], { layers: visibles });
+        if (!fs.length) return;
+        document.querySelectorAll('.maplibregl-popup').forEach((p) => p.remove());
+        const f = fs[0]; const srcDef = FORAGES.find((s) => f.layer.id.startsWith('f-' + s.id));
+        new maplibregl.Popup({ maxWidth: '380px', offset: 8, className: 'pop-forage' })
+          .setLngLat(f.geometry.coordinates).setHTML(ficheForage(srcDef, f.properties, f.layer.id.endsWith('-lite'), fs.length)).addTo(map);
+      });
+      // la fiche de géologie ne doit pas s'ouvrir par-dessus une fiche de forage
+      map.on('click', 'quat-fill', (e) => { if (window.coupeActive) return;
+        const visibles = tous().filter((id) => map.getLayoutProperty(id, 'visibility') !== 'none');
+        if (map.queryRenderedFeatures([[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]], { layers: visibles }).length) {
+          setTimeout(() => document.querySelectorAll('.maplibregl-popup:not(.pop-forage)').forEach((p) => p.remove()), 0);
+        }
+      });
+
+      // Panneau
+      const box = $('#forages-list');
+      for (const f of FORAGES) {
+        const el = document.createElement('label'); el.className = 'fsrc';
+        el.innerHTML = `<input type="checkbox" ${f.actif ? 'checked' : ''}><span class="fdot" style="background:${f.couleur}"></span>
+          <span><span class="fn">${esc(f.nom)}</span><span class="fo">${esc(f.org)}${f.n ? ' · ' + ni.format(f.n) : ''}</span></span>`;
+        el.querySelector('input').addEventListener('change', (ev) => pointLayers[f.id].forEach((id) => map.setLayoutProperty(id, 'visibility', ev.target.checked ? 'visible' : 'none')));
+        box.appendChild(el);
+      }
+      $('#f-parprof').addEventListener('change', (e) => { etat.parProf = e.target.checked; majStyle(); });
+      $('#f-profmin').addEventListener('input', (e) => { etat.profMin = +e.target.value; $('#f-profmin-val').textContent = etat.profMin ? `≥ ${etat.profMin} m` : 'toutes'; majStyle(); });
+      $('#f-tous').addEventListener('click', () => { box.querySelectorAll('input').forEach((i, k) => { i.checked = true; pointLayers[FORAGES[k].id].forEach((id) => map.setLayoutProperty(id, 'visibility', 'visible')); }); });
+      $('#f-aucun').addEventListener('click', () => { box.querySelectorAll('input').forEach((i, k) => { i.checked = false; pointLayers[FORAGES[k].id].forEach((id) => map.setLayoutProperty(id, 'visibility', 'none')); }); });
+      $('#forages-empty').hidden = true;
+    }
+
+    // Panneau des couches thématiques
+    const tbox = $('#themes-list');
+    const ajouterTheme = (d, groupe) => {
+      if (!themeLayers[d.id]) return;
+      const el = document.createElement('label'); el.className = 'switch theme-sw';
+      el.innerHTML = `<input type="checkbox" ${d.actif ? 'checked' : ''}><span></span>${esc(d.nom)}`;
+      el.querySelector('input').addEventListener('change', (e) => themeLayers[d.id].forEach((id) => map.setLayoutProperty(id, 'visibility', e.target.checked ? 'visible' : 'none')));
+      groupe.appendChild(el);
+    };
+    const rbox = $('#relief-list');
+    for (const r of RASTERS) {
+      const w = document.createElement('div'); w.className = 'rl';
+      w.innerHTML = `<label class="switch theme-sw"><input type="checkbox"><span></span>${esc(r.nom)}</label>
+        <input type="range" min="10" max="100" value="${Math.round(r.op * 100)}" title="${r.dessus ? 'Intensité du relief' : 'Opacité'}" disabled>
+        ${r.leg ? '<div class="mnt-leg" hidden><i></i><span>0 m</span><span>60</span><span>130</span><span>220 m +</span></div>' : ''}`;
+      const cb = w.querySelector('input[type=checkbox]'); const sl = w.querySelector('input[type=range]'); const lg = w.querySelector('.mnt-leg');
+      cb.addEventListener('change', () => {
+        rasterIds[r.id].forEach((id) => map.setLayoutProperty(id, 'visibility', cb.checked ? 'visible' : 'none')); sl.disabled = !cb.checked; if (lg) lg.hidden = !cb.checked;
+        if (cb.checked && !r.surGeologie && map.getPaintProperty('quat-fill', 'fill-opacity') > 0.6) {
+          const op = $('#opacity'); op.value = 45; op.dispatchEvent(new Event('input'));  // rendre la géologie transparente pour voir le relief
+        }
+      });
+      sl.addEventListener('input', () => rasterIds[r.id].forEach((id) => map.setPaintProperty(id, 'raster-opacity', sl.value / 100)));
+      rbox.appendChild(w);
+    }
+    if (RASTERS.length) $('#relief-wrap').hidden = false;
+    HYDRO.forEach((h) => ajouterTheme(h, tbox));
+    THEMES.forEach((t) => ajouterTheme(t, tbox));
+    if (tbox.children.length) $('#themes-wrap').hidden = false;
+
+    // Fiches des couches thématiques (clic) — seulement si aucune autre fiche
+    const themeFill = Object.values(themeLayers).flat().filter((id) => map.getLayer(id) && map.getLayer(id).type !== 'symbol');
+    map.on('click', (e) => { if (window.coupeActive) return;
+      setTimeout(() => {
+        if (document.querySelector('.pop-forage')) return;
+        const vis = themeFill.filter((id) => map.getLayoutProperty(id, 'visibility') !== 'none');
+        if (!vis.length) return;
+        const fs = map.queryRenderedFeatures(e.point, { layers: vis }); if (!fs.length) return;
+        document.querySelectorAll('.maplibregl-popup').forEach((x) => x.remove());
+        const p = fs[0].properties; const nom = [...HYDRO, ...THEMES].find((d) => fs[0].layer.id.startsWith('t-' + d.id) || fs[0].layer.id.startsWith('h-' + d.id));
+        new maplibregl.Popup({ maxWidth: '320px' }).setLngLat(e.lngLat).setHTML(
+          `<div class="pop-head"><div><div class="pop-code" style="font-size:17px">${esc(nom ? nom.nom : '')}</div></div></div>
+           <div class="pop-body"><table>${Object.entries(p).filter(([k, v]) => v !== '' && v != null).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table></div>`).addTo(map);
+      }, 30);
+    });
+  });
+
+  function ficheForage(s, p, lite, n) {
+    const D = (v) => (v ? String(v).replace(/[T ]00:00:00.*$/, '').replace(/\//g, '-') : v);
+    const L = (k, v, suf = '') => (v === undefined || v === null || v === '' ? '' : `<tr><td>${k}</td><td>${typeof v === 'number' ? nf.format(v) : esc(v)}${suf}</td></tr>`);
+    let rows = '';
+    if (lite) {
+      rows = L('Profondeur', p.prof, ' m') + L('Profondeur du roc', p.prof_roc, ' m') + `<tr><td colspan="2" class="muted">Zoomez davantage pour voir la fiche complète.</td></tr>`;
+    } else if (s.id === 'sih') {
+      rows = L('Puits', p.cle) + L('Contexte', p.contexte) + L('Date de forage', D(p.date)) + L('Municipalité', p.ville) + L('Entreprise', p.entreprise) +
+        L('Méthode', p.methode) + L('Profondeur', p.prof, ' m') + L('Tubage', p.tubage, ' m') + L('Crépine (prof.)', p.prof_crepine, ' m') +
+        L('Niveau d\'eau', p.niveau, ' m') + L('Débit d\'essai', p.debit) + L('Indicateur hydro', p.ind_hydro);
+    } else if (s.id === 'geotech') {
+      rows = L('Site / sondage', [p.site, p.sondage].filter(Boolean).join(' / ')) + L('Type', p.type) + L('Date', D(p.date)) +
+        L('Profondeur max.', p.prof, ' m') + L('Épaisseur de sol', p.prof_sol, ' m') + L('Profondeur du roc', p.prof_roc, ' m') +
+        L('Nappe', p.prof_nappe, ' m') + L('Élévation du terrain', p.niveau_tn, ' m') + L('Arrêt', p.arret) + L('Source', p.source);
+    } else if (s.id.startsWith('bdg')) {
+      rows = L('Site / sondage', [p.site, p.sondage].filter(Boolean).join(' / ')) + L('Type', p.type) + L('Profondeur max.', p.prof, ' m') +
+        L('Élévation', p.z, ' m') + L('Arrêt', p.arret) + L('Rapport', p.rapport) + L('Description', p.description) +
+        (p.lien ? `<tr><td>Lien</td><td><a href="${esc(p.lien)}" target="_blank" rel="noopener">Ouvrir le rapport</a></td></tr>` : '');
+    } else if (s.id === 'affleurements') {
+      rows = L('Type', p.type) + L('Formation', p.formation) + L('Identifiant', p.id);
+    } else if (s.id === 'epaisseur_dm') {
+      rows = L('Épaisseur des dépôts meubles', p.epaisseur, ' m');
+    } else {
+      rows = Object.entries(p).map(([k, v]) => L(k, v)).join('');
+    }
+    return `<div class="pop-head"><div class="pop-sw" style="background:${s.couleur};border-radius:50%"></div>
+        <div><div class="pop-code" style="font-size:17px">${esc(s.nom)}</div><div class="pop-fam">${esc(s.org)}${n > 1 ? ` · ${n} points ici` : ''}</div></div></div>
+      <div class="pop-body"><table>${rows}</table>${!lite && p.strat ? '<div class="pop-hist-t" style="margin-top:10px">Stratigraphie</div>' + journal(p.strat, p.prof) : ''}</div>`;
+  }
+})();

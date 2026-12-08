@@ -1,3 +1,64 @@
-# Projet_Estrie_Beauce
+# PACES Estrie-Beauce — Géologie du Quaternaire
 
-Portail PACES Estrie-Beauce (GeoLAS, UQAM).
+Portail web du PACES (Programme d'acquisition de connaissances sur les eaux souterraines) pour l'Estrie et la Beauce, produit par GeoLAS (UQAM). Il reprend la structure, le code et l'apparence de l'atlas [PACES CMM](https://geolas2023.github.io/PACES_CMM/), adaptés à la région.
+
+**Site :** https://geolas2023.github.io/Projet_Estrie_Beauce/
+
+## Pages
+
+| Page | Fichier | Contenu |
+|---|---|---|
+| Carte interactive | `index.html` | Carte du Quaternaire (légende CGC), forages, hydrographie, couches thématiques, relief LiDAR, cartes anciennes, archéologie, outil de coupe |
+| Environnement 3D | `3d.html` | Surface du sol, bâtiments, toit du roc, épaisseur des sédiments, tranches, coupes |
+| Salle de lecture | `salle-de-lecture.html` | Diapositives, figures et vidéos du projet, avec mode diaporama |
+
+## État actuel
+
+Le portail est prêt et en attente des données du projet :
+
+- **Carte** : fonds de carte, toponymie et tous les onglets fonctionnent. La légende annonce la carte du Quaternaire à venir.
+- **3D** : affiche un **relief provisoire** de toute la région (tuiles d'élévation publiques à 200 m), à remplacer par le LiDAR et le toit du roc.
+- **Salle de lecture** : deux diapositives d'introduction.
+
+**Où mettre chaque donnée : voir [`data/README.md`](data/README.md).**
+
+## Configuration
+
+Un seul fichier règle l'emprise, les titres et la projection : [`assets/config.js`](assets/config.js).
+
+- `bounds` : emprise d'ouverture de la carte (actuellement l'Estrie, dont Brome-Missisquoi et La Haute-Yamaska, et la Beauce)
+- `projection` : fuseau MTM des grilles 3D et des coupes (MTM 7, EPSG:2949, par défaut)
+- `centre3d` : point de vue d'ouverture en 3D (Sherbrooke)
+
+## Accès
+
+Comme l'atlas de la CMM, les pages sont **protégées par le même mot de passe temporaire** (`assets/garde.js`) et ne sont pas indexées (`robots.txt`, balise `noindex`). Un appareil déjà autorisé sur l'atlas de la CMM l'est aussi ici. Pour ouvrir le site au public, retirer la ligne `<script src="assets/garde.js…">` des trois pages HTML.
+
+## Structure
+
+```
+index.html, 3d.html, salle-de-lecture.html
+assets/
+  config.js        réglages de la région
+  app.js           carte : symbologie, légende, fonds de carte, fiches
+  couches.js       forages, hydrographie, thèmes, relief
+  historique.js    cartes anciennes (swipe avant/après)
+  archeo.js        archéologie et patrimoine (données ouvertes)
+  coupe.js         coupe géologique (carte et 3D)
+  scene3d.js       environnement 3D (three.js)
+  salle.js         salle de lecture
+  style.css, page.css, garde.js, img/
+data/              données (voir data/README.md)
+tools/             scripts de préparation (QGIS, GDAL, Python)
+```
+
+## Outils
+
+| Script | Rôle |
+|---|---|
+| `tools/gpkg_vers_topojson.py` | GeoPackage de la carte du Quaternaire → `data/carte_quaternaire.topojson` |
+| `tools/preparer_3d.py` | MNT + isopaque (ou roc) → grilles de la page 3D |
+| `tools/mnt_provisoire_terrarium.py` | Relief provisoire de la page 3D (déjà exécuté) |
+| `tools/exporter_atlas.py`, `tools/tuiler_*.py`, `tools/decouper_cartes_historiques.py`, `tools/catalogue_historique.py`, `tools/extraire_pptx_salle.py`, `tools/tuiles_3d_*.py` | Repris tels quels du projet CMM : **les chemins (`E:\01_CMM\…`) et les noms de couches en tête de chaque script sont à adapter** aux données de l'Estrie et de la Beauce |
+
+Bibliothèques (CDN) : MapLibre GL JS 4.7, PMTiles 3.2, topojson-client 3.1, three.js 0.170. Fonds de carte : Esri, CARTO, OpenFreeMap (OpenStreetMap).
