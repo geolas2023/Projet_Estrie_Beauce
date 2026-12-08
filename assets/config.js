@@ -10,7 +10,7 @@ window.ATLAS_CONFIG = {
 
   // Emprise d'ouverture de la carte [ouest, sud, est, nord] en degrés (WGS84).
   // Couvre l'Estrie (dont Brome-Missisquoi et La Haute-Yamaska) et la Beauce (Nouvelle-Beauce, Robert-Cliche, Beauce-Centre, Beauce-Sartigan).
-  bounds: [-73.10, 44.99, -70.10, 46.65],
+  bounds: [-72.65, 44.50, -70.30, 46.21],
 
   // Emprise utilisée pour filtrer les données ouvertes en ligne (archéologie, patrimoine) : un peu plus large.
   filtre: [-73.25, 44.95, -69.95, 46.75],

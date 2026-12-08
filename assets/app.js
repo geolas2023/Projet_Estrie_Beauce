@@ -133,7 +133,8 @@
   Promise.all([
     lireJSON(LEGEND_URL),
     lireJSON(DATA_URL).then((t) => { setLoader('Lecture des polygones…'); return t; }),
-    new Promise((res) => map.once('load', res)),
+    // « load » peut ne jamais partir si le style finit de charger pendant une longue tâche (gros fichier) : on vérifie aussi l'état du style
+    new Promise((res) => { map.once('load', res); const t = setInterval(() => { if (map.isStyleLoaded()) { clearInterval(t); map.triggerRepaint(); res(); } }, 250); }),
   ]).then(([legend, topo]) => {
     setLoader('Préparation de la symbologie…');
     legend = legend || [];
@@ -142,6 +143,7 @@
     window.atlasDesc = (code) => (state.byCode[code] && state.byCode[code].desc) || '';
     const obj = topo && topo.objects && (topo.objects.carte || Object.values(topo.objects)[0]);
     const geo = obj ? topojson.feature(topo, obj) : { type: 'FeatureCollection', features: [] };
+    geo.features = geo.features.filter((f) => f.geometry);           // polygones minuscules disparus à la simplification
     state.vide = !geo.features.length;
     computeBboxes(geo);
     completerLegende(geo);
@@ -341,7 +343,7 @@
         const it = document.createElement('div');
         it.className = 'item';
         it.dataset.code = c.label + ' ' + (c.desc || '');
-        it.title = `${c.label} — ${fmt.format(c.n)} polygone${c.n > 1 ? 's' : ''}, ${km2(c.m2)}` + (c.ajout ? '\nCode absent du .lyrx : couleur de l\'unité du dessus' : '');
+        it.title = `${c.label} — ${fmt.format(c.n)} polygone${c.n > 1 ? 's' : ''}, ${km2(c.m2)}` + (c.ajout ? '\nCode absent de la légende de référence (.lyrx de la CMM) : couleur provisoire' : '');
         it.innerHTML = `<span class="sw" style="background:${rgb(c.rgb)}"></span>
           <span class="code"><b>${esc(c.label)}</b>${c.desc ? ` <span class="desc">— ${esc(c.desc)}</span>` : ''}${c.ajout ? '<em>ajout</em>' : ''}</span>
           <span class="area">${km2(c.m2)}</span>
