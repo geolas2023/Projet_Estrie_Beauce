@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <script src="assets/config.js?v=1"></script>
+  <script src="assets/garde.js?v=1"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salle de lecture — PACES Estrie-Beauce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link href="assets/page.css?v=61" rel="stylesheet">
+</head>
+<body>
+  <header class="site-head"><div class="row">
+    <a class="pill" href="index.html"><svg viewBox="0 0 24 24" width="12" height="12"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>GeoLAS</a>
+    <a class="pill-link" href="3d.html">3D</a>
+    <a class="pill-link active" href="salle-de-lecture.html">Salle de lecture</a>
+    <a class="back" href="index.html">← Retour à l'atlas</a>
+  </div></header>
+  <section class="hero"><div class="in">
+    <div class="eyebrow">PACES · Estrie et Beauce</div>
+    <h1>Salle de lecture</h1>
+    <p>Carte du Quaternaire de l'Estrie et de la Beauce : sources, démarche et diffusion.</p>
+    <p><button class="btn-show" id="btn-show" type="button" disabled>▶&nbsp; Mode diaporama</button> <span class="show-hint">Entrée ou clic : diapositive suivante · ← : précédente · Échap : quitter</span></p>
+    <p class="credits"><span>Réalisation&nbsp;:</span> Olivier J. Caron · GeoLAS<br>Département de géographie, UQAM</p>
+  </div></section>
+  <main class="wrap">
+    <div class="layout">
+      <nav class="toc" id="toc" aria-label="Sommaire"><h2>Sommaire</h2></nav>
+      <div id="diapos"><div class="placeholder"><strong>Chargement…</strong></div></div>
+    </div>
+  </main>
+  <div class="lightbox" id="lb"><img alt=""></div>
+  <div class="show" id="show" aria-hidden="true" tabindex="-1">
+    <div class="show-stage" id="show-stage"></div>
+    <div class="show-bar">
+      <button type="button" data-a="prev" title="Précédente (←)">‹</button>
+      <span id="show-num"></span>
+      <button type="button" data-a="next" title="Suivante (Entrée)">›</button>
+      <button type="button" data-a="txt" title="Afficher ou masquer le commentaire (C)">Commentaire</button>
+      <button type="button" data-a="fs" title="Plein écran (F)">Plein écran</button>
+      <button type="button" data-a="quit" title="Quitter (Échap)">✕</button>
+    </div>
+  </div>
+  <footer>PACES Estrie-Beauce · GeoLAS (UQAM) · Réalisation : Olivier J. Caron · Département de géographie, UQAM</footer>
+  <script src="assets/salle.js?v=61"></script>
+</body>
+</html>

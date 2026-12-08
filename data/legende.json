@@ -1,0 +1,370 @@
+[
+ {
+  "label": "Eau",
+  "values": [
+   "Eau"
+  ],
+  "rgb": [
+   255,
+   255,
+   255
+  ],
+  "famille": "W",
+  "ajout": false,
+  "n": 0,
+  "m2": 0,
+  "desc": "Eau"
+ },
+ {
+  "label": "Ce",
+  "values": [
+   "Ce"
+  ],
+  "rgb": [
+   230,
+   204,
+   0
+  ],
+  "n": 0,
+  "m2": 0,
+  "famille": "C",
+  "ajout": false,
+  "desc": "Dépôts d'éboulis"
+ },
+ {
+  "label": "Cg",
+  "values": [
+   "Cg"
+  ],
+  "rgb": [
+   230,
+   230,
+   38
+  ],
+  "n": 0,
+  "m2": 0,
+  "famille": "C",
+  "ajout": false,
+  "desc": "Dépôts de glissement de terrain"
+ },
+ {
+  "label": "O",
+  "values": [
+   "O"
+  ],
+  "rgb": [
+   204,
+   204,
+   204
+  ],
+  "n": 0,
+  "m2": 0,
+  "famille": "O",
+  "ajout": false,
+  "desc": "Sédiments organiques non différenciés"
+ },
+ {
+  "label": "Ed",
+  "values": [
+   "Ed"
+  ],
+  "rgb": [
+   230,
+   204,
+   178
+  ],
+  "n": 0,
+  "m2": 0,
+  "famille": "E",
+  "ajout": false,
+  "desc": "Sédiments éoliens"
+ },
+ {
+  "label": "Ap",
+  "values": [
+   "Ap"
+  ],
+  "rgb": [
+   255,
+   255,
+   178
+  ],
+  "n": 0,
+  "m2": 0,
+  "famille": "A",
+  "ajout": false,
+  "desc": "Alluvions actuelles"
+ },
+ {
+  "label": "Ae",
+  "values": [
+   "Ae"
+  ],
+  "rgb": [
+   255,
+   255,
+   102
+  ],
+  "n": 0,
+  "m2": 0,
+  "famille": "A",
+  "ajout": false,
+  "desc": "Sédiments estuariens anciens"
+ },
+ {
+  "label": "At",
+  "values": [
+   "At"
+  ],
+  "rgb": [
+   255,
+   230,
+   0
+  ],
+  "n": 0,
+  "m2": 0,
+  "famille": "A",
+  "ajout": false,
+  "desc": "Alluvions des terrasses fluviales"
+ },
+ {
+  "label": "Ax",
+  "values": [
+   "Ax"
+  ],
+  "rgb": [
+   255,
+   230,
+   128
+  ],
+  "n": 0,
+  "m2": 0,
+  "famille": "A",
+  "ajout": false,
+  "desc": "Alluvions de terrasses anciennes"
+ },
+ {
+  "label": "Ld",
+  "values": [
+   "Ld"
+  ],
+  "rgb": [
+   230,
+   76,
+   255
+  ],
+  "n": 0,
+  "m2": 0,
+  "famille": "L",
+  "ajout": false,
+  "desc": "Sédiments lacustres deltaïques et prodeltaïques"
+ },
+ {
+  "label": "Lb",
+  "values": [
+   "Lb"
+  ],
+  "rgb": [
+   255,
+   178,
+   255
+  ],
+  "n": 0,
+  "m2": 0,
+  "famille": "L",
+  "ajout": false,
+  "desc": "Sédiments lacustres littoraux et prélittoraux"
+ },
+ {
+  "label": "La",
+  "values": [
+   "La"
+  ],
+  "rgb": [
+   255,
+   128,
+   255
+  ],
+  "n": 0,
+  "m2": 0,
+  "famille": "L",
+  "ajout": false,
+  "desc": "Sédiments lacustres fins d'eau profonde"
+ },
+ {
+  "label": "MGd",
+  "values": [
+   "MGd"
+  ],
+  "rgb": [
+   153,
+   153,
+   255
+  ],
+  "n": 0,
+  "m2": 0,
+  "famille": "MG",
+  "ajout": false,
+  "desc": "Sédiments glaciomarins deltaïques et prodeltaïques"
+ },
+ {
+  "label": "MGb",
+  "values": [
+   "MGb"
+  ],
+  "rgb": [
+   178,
+   230,
+   255
+  ],
+  "n": 0,
+  "m2": 0,
+  "famille": "MG",
+  "ajout": false,
+  "desc": "Sédiments glaciomarins littoraux et prélittoraux"
+ },
+ {
+  "label": "MGa",
+  "values": [
+   "MGa"
+  ],
+  "rgb": [
+   102,
+   230,
+   255
+  ],
+  "n": 0,
+  "m2": 0,
+  "famille": "MG",
+  "ajout": false,
+  "desc": "Sédiments glaciomarins fins d'eau profonde"
+ },
+ {
+  "label": "Gs",
+  "values": [
+   "Gs"
+  ],
+  "rgb": [
+   255,
+   204,
+   128
+  ],
+  "n": 0,
+  "m2": 0,
+  "famille": "G",
+  "ajout": false,
+  "desc": "Sédiments d'épandage proglaciaire subaquatique"
+ },
+ {
+  "label": "Gx",
+  "values": [
+   "Gx"
+  ],
+  "rgb": [
+   255,
+   128,
+   38
+  ],
+  "n": 0,
+  "m2": 0,
+  "famille": "G",
+  "ajout": false,
+  "desc": "Sédiments juxtaglaciaires"
+ },
+ {
+  "label": "Trm",
+  "values": [
+   "Trm"
+  ],
+  "rgb": [
+   178,
+   255,
+   102
+  ],
+  "n": 0,
+  "m2": 0,
+  "famille": "T",
+  "ajout": false,
+  "desc": "Till remanié en couverture discontinue"
+ },
+ {
+  "label": "Tc",
+  "values": [
+   "Tc"
+  ],
+  "rgb": [
+   76,
+   204,
+   0
+  ],
+  "n": 0,
+  "m2": 0,
+  "famille": "T",
+  "ajout": false,
+  "desc": "Till en couverture généralement continue"
+ },
+ {
+  "label": "Tm",
+  "values": [
+   "Tm"
+  ],
+  "rgb": [
+   204,
+   255,
+   153
+  ],
+  "n": 0,
+  "m2": 0,
+  "famille": "T",
+  "ajout": false,
+  "desc": "Till en couverture mince et discontinue"
+ },
+ {
+  "label": "R",
+  "values": [
+   "R"
+  ],
+  "rgb": [
+   255,
+   0,
+   0
+  ],
+  "n": 0,
+  "m2": 0,
+  "famille": "R",
+  "ajout": false,
+  "desc": "Roche non différenciée"
+ },
+ {
+  "label": "Remblai",
+  "values": [
+   "Remblai"
+  ],
+  "rgb": [
+   200,
+   200,
+   200
+  ],
+  "n": 0,
+  "m2": 0,
+  "famille": "X",
+  "ajout": false,
+  "desc": "Remblai (anthropique)"
+ },
+ {
+  "label": "Dg",
+  "values": [
+   "Dg"
+  ],
+  "rgb": [
+   130,
+   130,
+   130
+  ],
+  "n": 0,
+  "m2": 0,
+  "famille": "X",
+  "ajout": false,
+  "desc": "Terrain remanié (disturbed ground)"
+ }
+]

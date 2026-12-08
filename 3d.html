@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <script src="assets/config.js?v=1"></script>
+  <script src="assets/garde.js?v=1"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estrie-Beauce en 3D — PACES Estrie-Beauce</title>
+  <meta name="description" content="Environnement 3D navigable de l'Estrie et de la Beauce : surface du sol et bâtiments, surface du roc et épaisseur des sédiments meubles.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link href="assets/page.css?v=45" rel="stylesheet">
+  <script>window.ATLAS_V = "49";</script>
+  <script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }</script>
+  <style>
+    html, body { height: 100%; overflow: hidden; }
+    body { display: flex; flex-direction: column; }
+    .site-head { position: relative; flex: none; }
+    #s3 { position: relative; flex: 1; min-height: 0; }
+    #s3 canvas { display: block; width: 100%; height: 100%; }
+    .s3-panel { position: absolute; top: 14px; left: 14px; width: 318px; max-height: calc(100% - 28px); overflow: auto; background: #fff; border-radius: 16px;
+      box-shadow: 0 14px 34px rgba(0,40,52,.22), 0 2px 6px rgba(0,40,52,.10); z-index: 5; transition: transform .25s, opacity .25s; }
+    .s3-repli .s3-panel { transform: translateX(calc(-100% - 20px)); opacity: 0; pointer-events: none; }
+    .s3-head { background: var(--teal); color: #fff; padding: 14px 18px 16px; position: relative; overflow: hidden; }
+    .s3-head::after { content: ""; position: absolute; left: -12px; bottom: 14px; width: 20px; height: 46px; border-radius: 0 10px 10px 0; background: var(--orange); }
+    .s3-head h1 { margin: 2px 0 4px; font-size: 24px; font-weight: 900; letter-spacing: -.02em; line-height: 1.1; }
+    .s3-head .credits { margin-top: 8px; font-size: 11.5px; color: #d5e2e4; }
+    .s3-head .credits span { font-family: var(--cond); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; color: #ffb59c; margin-right: 2px; }
+    .s3-head p { margin: 0; font-size: 12.5px; color: rgba(255,255,255,.82); line-height: 1.45; }
+    .s3-body { padding: 12px 18px 16px; font-size: 13.5px; }
+    .s3-body h2 { font-family: var(--cond); text-transform: uppercase; letter-spacing: .06em; font-size: 14px; color: var(--muted); margin: 14px 0 6px; }
+    .s3-body h2:first-child { margin-top: 2px; }
+    .s3-body .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 0; }
+    .s3-body .row label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .s3-body .row output { font-weight: 700; color: var(--orange); font-variant-numeric: tabular-nums; min-width: 46px; text-align: right; }
+    input[type=range] { width: 100%; accent-color: var(--orange); }
+    input[type=checkbox] { accent-color: var(--teal); width: 16px; height: 16px; }
+    select { width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid #cfdadd; font: inherit; color: var(--ink); background: #fff; }
+    .leg { height: 10px; border-radius: 5px; margin: 4px 0 2px; }
+    .leg-t { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); }
+    .btn { width: 100%; margin-top: 12px; padding: 8px; border: 0; border-radius: 10px; background: var(--teal-soft); color: var(--teal); font-weight: 700; cursor: pointer; }
+    .btn:hover { background: #d6e6e9; }
+    .note { font-size: 11.5px; color: var(--muted); line-height: 1.45; margin-top: 12px; }
+    .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
+    #collapse3 { position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,.14); border: 0; color: #fff; border-radius: 8px; width: 28px; height: 28px; cursor: pointer; font-size: 16px; }
+    .s3-open { position: absolute; top: 14px; left: 14px; z-index: 4; background: var(--teal); color: #fff; border: 0; border-radius: 10px; padding: 8px 12px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(0,40,52,.25); }
+    #s3-info { position: absolute; right: 14px; bottom: 34px; background: rgba(255,255,255,.95); border-radius: 12px; padding: 10px 14px; font-size: 13px; line-height: 1.55;
+      box-shadow: 0 6px 18px rgba(0,40,52,.18); pointer-events: none; z-index: 5; }
+    #s3-info .muted { color: var(--muted); }
+    #s3-status { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 6px 14px; border-radius: 20px; font-size: 13px; z-index: 6; }
+    .attrib { position: absolute; right: 8px; bottom: 6px; font-size: 11px; color: #334; background: rgba(255,255,255,.75); padding: 2px 8px; border-radius: 6px; z-index: 4; }
+    .attrib a { color: inherit; }
+    body { --coupe-left: 346px; }
+    .lnk { border: 0; background: none; color: var(--teal); font-weight: 700; font-size: 12px; cursor: pointer; text-decoration: underline; padding: 0; }
+    .btn-coupe.on { background: #12323c !important; }
+    .duo { display: flex; gap: 6px; margin: 0 0 6px; }
+    .duo .btn { margin: 0; padding: 8px 6px; font-size: 12.5px; line-height: 1.25; }
+    #btn-sed.on, #btn-surf.on { background: #12323c; color: #fff; }
+    @media (max-width: 700px) { .s3-panel { width: calc(100% - 28px); max-height: 55%; } #s3-info { bottom: 40px; right: 8px; } }
+  </style>
+</head>
+<body>
+  <header class="site-head"><div class="row">
+    <a class="pill" href="index.html"><svg viewBox="0 0 24 24" width="12" height="12"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>GeoLAS</a>
+    <a class="pill-link active" href="3d.html">3D</a>
+    <a class="pill-link" href="salle-de-lecture.html">Salle de lecture</a>
+    <a class="back" href="index.html">← Retour à l'atlas</a>
+  </div></header>
+
+  <div id="s3">
+    <button class="s3-open" onclick="document.body.classList.remove('s3-repli')">☰ Réglages</button>
+    <aside class="s3-panel">
+      <div class="s3-head">
+        <div class="eyebrow">PACES · Estrie et Beauce</div>
+        <h1>Estrie-Beauce en 3D</h1>
+        <p>Surface du sol et bâtiments, toit du roc et épaisseur des sédiments meubles.</p>
+        <p class="credits"><span>Réalisation&nbsp;:</span> Olivier J. Caron · GeoLAS<br>Département de géographie, UQAM</p>
+        <button id="collapse3" title="Réduire le panneau" aria-label="Réduire le panneau">‹</button>
+      </div>
+      <div class="s3-body">
+        <button class="btn btn-coupe" id="btn-coupe" style="margin:0 0 6px;background:var(--orange);color:#fff">Tracer une coupe</button>
+        <div class="duo">
+          <button class="btn" id="btn-surf" aria-pressed="false" title="Retire l'imagerie et les bâtiments : on voit la couche de sédiments sur le roc">Enlever la surface</button>
+          <button class="btn" id="btn-sed" aria-pressed="false" title="Retire la surface et les sédiments : on ne voit que le toit du roc">Enlever les sédiments</button>
+        </div>
+        <h2>Couches</h2>
+        <div class="row"><label><input type="checkbox" id="chk-surf" checked>Surface du sol (MNT LiDAR)</label></div>
+        <div class="row"><label><input type="checkbox" id="chk-g3d" disabled>Façades réelles (Google 3D)</label></div>
+        <p class="note" id="g3d-note" style="margin:0 0 4px">Clé Google Maps à configurer.</p>
+        <div class="row"><label><input type="checkbox" id="chk-bati" checked>Bâtiments (volumes OSM)</label></div>
+        <div class="row"><label><input type="checkbox" id="chk-roc" checked>Toit du roc</label></div>
+        <p class="note" id="roc-note" hidden style="margin:0 0 4px">Toit du roc et épaisseur des sédiments : à venir (déposer <code>roc_40m.i16</code> dans <code>data/3d/</code>).</p>
+
+        <h2>Habillage de la surface</h2>
+        <select id="mode">
+          <option value="imagerie" id="opt-img" selected>Imagerie satellite</option>
+          <option value="ombrage">Relief ombré LiDAR</option>
+          <option value="epaisseur">Épaisseur des sédiments</option>
+        </select>
+        <div id="leg-ep-wrap" hidden>
+          <div class="leg" id="leg-ep"></div>
+          <div class="leg-t"><span>0 m</span><span>10</span><span>20</span><span>35 m</span></div>
+        </div>
+
+        <h2>Voir sous la surface</h2>
+        <div class="row"><span>Transparence de la surface</span><output id="op-val">100 %</output></div>
+        <input type="range" id="op" min="0" max="100" value="100">
+        <div class="row"><span>Soulever les sédiments (voir le roc)</span><output id="de-val">0 m</output></div>
+        <p class="note" style="margin:0 0 4px">Astuce : combinez avec une tranche pour voir le bloc de sédiments coupé au-dessus du roc.</p>
+        <input type="range" id="de" min="0" max="150" step="5" value="0">
+        <h2>Trancher (slice)</h2>
+        <select id="slice">
+          <option value="aucune">Aucune tranche</option>
+          <option value="libre">Plan vertical : cliquer 2 points</option>
+          <option value="ew">Plan est-ouest (au point regardé)</option>
+          <option value="ns">Plan nord-sud (au point regardé)</option>
+          <option value="horiz">Tranche horizontale (altitude)</option>
+        </select>
+        <div id="slice-v" hidden>
+          <div class="row"><span>Orientation</span><output id="sl-rot-val">90°</output></div>
+          <input type="range" id="sl-rot" min="0" max="180" value="90">
+          <div class="row"><span>Déplacer le plan</span><output id="sl-off-val">0 m</output></div>
+          <input type="range" id="sl-off" min="-10000" max="10000" step="20" value="0">
+          <div class="row"><span>Tranche épaisse</span><output id="sl-ep-val">non</output></div>
+          <input type="range" id="sl-ep" min="0" max="4000" step="50" value="0">
+          <div class="row"><label><input type="checkbox" id="sl-inv">Inverser le côté caché</label><button class="lnk" id="sl-ici" type="button">Ramener ici</button></div>
+        </div>
+        <div id="slice-h" hidden>
+          <div class="row"><span>Altitude de la tranche</span><output id="sl-h-val">10 m</output></div>
+          <input type="range" id="sl-h" min="-80" max="235" step="1" value="10">
+        </div>
+        <div id="slice-leg" class="leg-t" hidden style="margin-top:6px"><span><span class="sw" style="background:#f4c14f"></span>Sédiments</span><span><span class="sw" style="background:#9d968e"></span>Roc</span></div>
+
+        <h2>Exagération verticale</h2>
+        <div class="row"><input type="range" id="ex" min="1" max="20" value="3"><output id="ex-val">×3</output></div>
+
+        <h2>Toit du roc (altitude)</h2>
+        <div class="leg" id="leg-roc"></div>
+        <div class="leg-t"><span>−40 m</span><span>30</span><span>80</span><span>230 m</span></div>
+
+        <button class="btn" id="reset">Recentrer la vue</button>
+        <p class="note"><b>Molette enfoncée (ou clic droit) + glisser : pivoter à 360° autour du point visé</b>, comme dans Google Earth · glisser : déplacer · molette : zoom vers le curseur. Passez la souris sur le terrain pour lire l'altitude du sol, du roc et l'épaisseur des sédiments.<br><br>
+          Toit du roc = MNT − épaisseur des sédiments. Les grilles se préparent avec <code>tools/preparer_3d.py</code> (NAD83 SCRS / MTM 7 par défaut). <span id="src-3d"></span></p>
+      </div>
+    </aside>
+    <div id="s3-info" hidden></div>
+    <div id="s3-status" hidden></div>
+    <div class="attrib"><span id="g3d-attrib" hidden style="font-weight:700;margin-right:6px"></span>Imagerie © Esri, Maxar · Bâtiments © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (OpenFreeMap) · MNT et isopaque : PACES Estrie-Beauce · GeoLAS (UQAM)</div>
+  </div>
+  <script src="assets/coupe.js?v=39"></script>
+  <script>fetch("data/3d/meta.json").then(function(r){return r.ok?r.json():null}).then(function(m){if(m&&m.source)document.getElementById("src-3d").textContent="Source : "+m.source+"."}).catch(function(){});</script>
+  <script type="module" src="assets/scene3d.js?v=49"></script>
+</body>
+</html>
