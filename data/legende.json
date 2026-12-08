@@ -144,6 +144,22 @@
   "desc": "Alluvions de terrasses anciennes"
  },
  {
+  "label": "A",
+  "values": [
+   "A"
+  ],
+  "rgb": [
+   255,
+   255,
+   0
+  ],
+  "famille": "A",
+  "ajout": false,
+  "n": 0,
+  "m2": 0,
+  "desc": "Alluvions non différenciées"
+ },
+ {
   "label": "Ld",
   "values": [
    "Ld"
@@ -190,6 +206,22 @@
   "famille": "L",
   "ajout": false,
   "desc": "Sédiments lacustres fins d'eau profonde"
+ },
+ {
+  "label": "L",
+  "values": [
+   "L"
+  ],
+  "rgb": [
+   230,
+   128,
+   204
+  ],
+  "famille": "L",
+  "ajout": false,
+  "n": 0,
+  "m2": 0,
+  "desc": ""
  },
  {
   "label": "MGd",
@@ -272,6 +304,54 @@
   "desc": "Sédiments juxtaglaciaires"
  },
  {
+  "label": "G",
+  "values": [
+   "G"
+  ],
+  "rgb": [
+   255,
+   178,
+   38
+  ],
+  "famille": "G",
+  "ajout": false,
+  "n": 0,
+  "m2": 0,
+  "desc": "Sédiments proglaciaires non différenciés"
+ },
+ {
+  "label": "Go",
+  "values": [
+   "Go"
+  ],
+  "rgb": [
+   255,
+   204,
+   38
+  ],
+  "famille": "G",
+  "ajout": false,
+  "n": 0,
+  "m2": 0,
+  "desc": "Sédiments d'épandage proglaciaire subaérien"
+ },
+ {
+  "label": "GxT",
+  "values": [
+   "GxT"
+  ],
+  "rgb": [
+   255,
+   102,
+   0
+  ],
+  "famille": "G",
+  "ajout": false,
+  "n": 0,
+  "m2": 0,
+  "desc": "Sédiments de moraine frontale"
+ },
+ {
   "label": "Trm",
   "values": [
    "Trm"
@@ -320,6 +400,54 @@
   "desc": "Till en couverture mince et discontinue"
  },
  {
+  "label": "T",
+  "values": [
+   "T"
+  ],
+  "rgb": [
+   38,
+   255,
+   38
+  ],
+  "famille": "T",
+  "ajout": false,
+  "n": 0,
+  "m2": 0,
+  "desc": "Till non différencié"
+ },
+ {
+  "label": "Tr",
+  "values": [
+   "Tr"
+  ],
+  "rgb": [
+   153,
+   230,
+   76
+  ],
+  "famille": "T",
+  "ajout": false,
+  "n": 0,
+  "m2": 0,
+  "desc": "Till remanié en couverture continue"
+ },
+ {
+  "label": "Tf",
+  "values": [
+   "Tf"
+  ],
+  "rgb": [
+   38,
+   178,
+   76
+  ],
+  "famille": "T",
+  "ajout": false,
+  "n": 0,
+  "m2": 0,
+  "desc": "Till de fusion ou d'ablation"
+ },
+ {
   "label": "R",
   "values": [
    "R"
@@ -366,5 +494,149 @@
   "famille": "X",
   "ajout": false,
   "desc": "Terrain remanié (disturbed ground)"
+ },
+ {
+  "label": "Ma",
+  "values": [
+   "Ma"
+  ],
+  "rgb": [
+   102,
+   255,
+   255
+  ],
+  "famille": "M",
+  "ajout": false,
+  "n": 0,
+  "m2": 0,
+  "desc": "Sédiments marins fins d'eau profonde"
+ },
+ {
+  "label": "Mb",
+  "values": [
+   "Mb"
+  ],
+  "rgb": [
+   204,
+   255,
+   255
+  ],
+  "famille": "M",
+  "ajout": false,
+  "n": 0,
+  "m2": 0,
+  "desc": "Sédiments marins littoraux et prélittoraux"
+ },
+ {
+  "label": "Md",
+  "values": [
+   "Md"
+  ],
+  "rgb": [
+   102,
+   178,
+   255
+  ],
+  "famille": "M",
+  "ajout": false,
+  "n": 0,
+  "m2": 0,
+  "desc": "Sédiments marins deltaïques et prodeltaïques"
+ },
+ {
+  "label": "LG",
+  "values": [
+   "LG"
+  ],
+  "rgb": [
+   178,
+   153,
+   204
+  ],
+  "famille": "LG",
+  "ajout": false,
+  "n": 0,
+  "m2": 0,
+  "desc": "Sédiments glaciolacustres non différenciés"
+ },
+ {
+  "label": "LGd",
+  "values": [
+   "LGd"
+  ],
+  "rgb": [
+   153,
+   76,
+   230
+  ],
+  "famille": "LG",
+  "ajout": false,
+  "n": 0,
+  "m2": 0,
+  "desc": "Sédiments glaciolacustres deltaïques et prodeltaïques"
+ },
+ {
+  "label": "LGb",
+  "values": [
+   "LGb"
+  ],
+  "rgb": [
+   204,
+   178,
+   255
+  ],
+  "famille": "LG",
+  "ajout": false,
+  "n": 0,
+  "m2": 0,
+  "desc": "Sédiments glaciolacustres littoraux et prélittoraux"
+ },
+ {
+  "label": "LGa",
+  "values": [
+   "LGa"
+  ],
+  "rgb": [
+   204,
+   153,
+   255
+  ],
+  "famille": "LG",
+  "ajout": false,
+  "n": 0,
+  "m2": 0,
+  "desc": "Sédiments glaciolacustres fins d'eau profonde"
+ },
+ {
+  "label": "Q",
+  "values": [
+   "Q"
+  ],
+  "rgb": [
+   178,
+   102,
+   38
+  ],
+  "famille": "Q",
+  "ajout": false,
+  "n": 0,
+  "m2": 0,
+  "desc": "Formations quaternaires anciennes non différenciées"
+ },
+ {
+  "label": "H",
+  "values": [
+   "H"
+  ],
+  "rgb": [
+   130,
+   130,
+   130
+  ],
+  "famille": "Z",
+  "ajout": true,
+  "n": 0,
+  "m2": 0,
+  "desc": ""
  }
 ]
