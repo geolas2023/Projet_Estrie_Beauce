@@ -302,12 +302,18 @@
       groupe.appendChild(el);
       groupe.appendChild(curseurOp(d.nom, (v) => opacite(map, themeLayers[d.id], v)));
     };
+    // Légende du MNT : index.json peut fournir « legende » (étiquettes réparties également) et « degrade » (dégradé CSS).
+    const legendeMnt = (ri) => {
+      const et = ri.legende || ['0 m', '60', '130', '220 m +'];
+      const deg = ri.degrade ? ` style="background: ${esc(ri.degrade)}"` : '';
+      return `<div class="mnt-leg" hidden><i${deg}></i>${et.map((t) => `<span>${esc(t)}</span>`).join('')}</div>`;
+    };
     const rbox = $('#relief-list');
     for (const r of RASTERS) {
       const w = document.createElement('div'); w.className = 'rl';
       w.innerHTML = `<label class="switch theme-sw"><input type="checkbox"><span></span>${esc(r.nom)}</label>
         <input type="range" min="10" max="100" value="${Math.round(r.op * 100)}" title="${r.dessus ? 'Intensité du relief' : 'Opacité'}" disabled>
-        ${r.leg ? '<div class="mnt-leg" hidden><i></i><span>0 m</span><span>60</span><span>130</span><span>220 m +</span></div>' : ''}`;
+        ${r.leg ? legendeMnt(index[r.id]) : ''}`;
       const cb = w.querySelector('input[type=checkbox]'); const sl = w.querySelector('input[type=range]'); const lg = w.querySelector('.mnt-leg');
       cb.addEventListener('change', () => {
         rasterIds[r.id].forEach((id) => map.setLayoutProperty(id, 'visibility', cb.checked ? 'visible' : 'none')); sl.disabled = !cb.checked; if (lg) lg.hidden = !cb.checked;
