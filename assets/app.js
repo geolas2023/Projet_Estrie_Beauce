@@ -151,7 +151,7 @@
     $('#stat-n').textContent = state.vide ? 'à venir' : fmt.format(geo.features.length);
     addLayers(geo);
     buildLegend();
-    buildBasemaps();
+    buildBasemaps(); lierOpaciteFond();
     bindControls();
     requestAnimationFrame(() => $('#loader').classList.add('done'));
   }).catch((err) => {
@@ -399,6 +399,12 @@
     }
   }
 
+  // Opacité du fond de carte (tous les fonds raster)
+  function lierOpaciteFond() {
+    const sl = $('#bm-op'); if (!sl) return;
+    sl.addEventListener('input', () => { const v = sl.value / 100; $('#bm-op-val').textContent = sl.value + ' %';
+      for (const b of BASEMAPS) if (map.getLayer(`bm-${b.id}`)) map.setPaintProperty(`bm-${b.id}`, 'raster-opacity', v); });
+  }
   function setBasemap(id) {
     state.basemap = id;
     for (const b of BASEMAPS) map.setLayoutProperty(`bm-${b.id}`, 'visibility', b.id === id ? 'visible' : 'none');

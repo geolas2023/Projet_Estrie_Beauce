@@ -103,6 +103,8 @@
       <div class="control">
         <div class="control-title">Fond de carte</div>
         <div id="basemaps" class="basemaps"></div>
+        <div class="control-row sub-row" style="margin-top:8px"><label for="bm-op">Opacité du fond de carte</label><output id="bm-op-val">100 %</output></div>
+        <input id="bm-op" type="range" min="0" max="100" value="100">
       </div>
     </section>
 
@@ -117,10 +119,10 @@
         <div class="control-row sub-row"><label for="f-profmin">Profondeur minimale</label><output id="f-profmin-val">toutes</output></div>
         <input id="f-profmin" type="range" min="0" max="60" step="5" value="0">
       </div>
-      <div class="lg-leg"><div class="pop-hist-t">Matériaux (journaux de forage)</div>
-        <span><i style="background:#9e9e9e"></i>Remblai</span><span><i style="background:#6b4f2a"></i>Organique</span><span><i style="background:#7fa7c9"></i>Argile</span>
-        <span><i style="background:#b9d3a8"></i>Silt</span><span><i style="background:#f6dd7a"></i>Sable</span><span><i style="background:#f2a65a"></i>Gravier</span>
-        <span><i style="background:#5fb36b"></i>Till</span><span><i style="background:#d9534f"></i>Roc</span></div>
+      <div class="lg-leg"><div class="pop-hist-t">Matériaux (logs) : couleurs de la légende CGC</div>
+        <span><i style="background:rgb(130,130,130)"></i>Remblai (Dg)</span><span><i style="background:rgb(204,204,204)"></i>Organique (O)</span><span><i style="background:rgb(102,230,255)"></i>Argile (MGa)</span>
+        <span><i style="background:rgb(178,230,255)"></i>Silt (MGb)</span><span><i style="background:rgb(255,230,0)"></i>Sable (At)</span><span><i style="background:rgb(255,128,38)"></i>Gravier (Gx)</span>
+        <span><i style="background:rgb(76,204,0)"></i>Till (Tc)</span><span><i style="background:rgb(255,0,0)"></i>Roc (R)</span></div>
     </section>
 
     <section class="tab-body" id="tab-hist">
@@ -177,13 +179,13 @@
 
   <div id="hover-chip" class="hover-chip"></div>
 
-  <script>window.ATLAS_V = "87";</script>
+  <script>window.ATLAS_V = "89";</script>
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
   <script src="https://unpkg.com/pmtiles@3.2.1/dist/pmtiles.js"></script>
-  <script src="assets/app.js?v=65"></script>
+  <script src="assets/app.js?v=67"></script>
   <script src="assets/historique.js?v=58"></script>
-  <script src="assets/couches.js?v=77"></script>
+  <script src="assets/couches.js?v=79"></script>
   <script src="assets/archeo.js?v=84"></script>
   <script src="assets/coupe.js?v=44"></script>
 </body>

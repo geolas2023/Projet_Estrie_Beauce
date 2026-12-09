@@ -108,6 +108,22 @@
       <div class="lg-tab"><table>${rows}</table></div></div>
       <div class="muted" style="font-size:11px;margin-top:4px">Couleurs : unités de la légende CGC de la carte (code de faciès · unité).</div>`;
   }
+  // Opacité générique d'une liste de couches MapLibre (selon leur type)
+  const PROP_OP = { fill: ['fill-opacity'], line: ['line-opacity'], circle: ['circle-opacity', 'circle-stroke-opacity'], symbol: ['text-opacity', 'icon-opacity'], raster: ['raster-opacity'], 'fill-extrusion': ['fill-extrusion-opacity'] };
+  function opacite(map, ids, v) {
+    for (const id of ids) { const l = map.getLayer(id); if (!l) continue;
+      const base = l.metadata && l.metadata.op0 != null ? l.metadata.op0 : null;
+      for (const pr of PROP_OP[l.type] || []) { try {
+        const k = 'op0_' + pr; if (!(k in (opacite.memo[id] || {}))) { (opacite.memo[id] = opacite.memo[id] || {})[k] = map.getPaintProperty(id, pr); }
+        const o = opacite.memo[id][k]; const b = typeof o === 'number' ? o : 1;
+        map.setPaintProperty(id, pr, typeof o === 'number' || o == null ? b * v : (v >= 0.999 ? o : ['*', v, ['to-number', o, 1]]));
+      } catch (e) { /* propriété non applicable */ } } }
+  }
+  opacite.memo = {};
+  const curseurOp = (titre, f) => { const w = document.createElement('div'); w.className = 'op-row'; w.style.cssText = 'display:flex;align-items:center;gap:8px;margin:2px 0 6px 26px;font-size:12px;color:#567';
+    w.innerHTML = `<span style="min-width:52px">Opacité</span><input type="range" min="0" max="100" value="100" style="flex:1" title="${esc(titre)}"><output style="min-width:34px;text-align:right">100 %</output>`;
+    const sl = w.querySelector('input'), out = w.querySelector('output'); sl.addEventListener('input', () => { out.textContent = sl.value + ' %'; f(sl.value / 100); }); return w; };
+
   function attendreCarte() {
     return new Promise((res) => { const t = setInterval(() => { const m = window.atlasMap; if (m && m.loaded() && m.getSource('quat')) { clearInterval(t); res(m); } }, 150); });
   }
@@ -202,14 +218,14 @@
       for (const f of FORAGES) {
         const ids = [];
         const paint = (r0, r1) => ({ 'circle-color': f.couleur, 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, r0, 12, r1, 16, r1 * 2.2],
-          'circle-stroke-color': '#ffffff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 9, 0, 12, 0.8], 'circle-opacity': 0.9 });
+          'circle-stroke-color': '#ffffff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 7, 0.8, 12, 1.4], 'circle-opacity': 0.95 });
         if (f.lite) {
           map.addLayer({ id: 'f-' + f.id + '-lite', type: 'circle', source: srcDe(f), ...(f.geojson ? {} : { 'source-layer': f.lite }), maxzoom: 13,
-            layout: { visibility: f.actif ? 'visible' : 'none' }, paint: paint(0.8, 2.6) });
+            layout: { visibility: f.actif ? 'visible' : 'none' }, paint: paint(1.8, 3.5) });
           ids.push('f-' + f.id + '-lite');
         }
         map.addLayer({ id: 'f-' + f.id, type: 'circle', source: srcDe(f), ...(f.geojson ? {} : { 'source-layer': f.full }), ...(f.filtre ? { filter: ['==', ['get', f.filtre[0]], f.filtre[1]] } : {}), minzoom: f.lite ? 13 : 0,
-          layout: { visibility: f.actif ? 'visible' : 'none' }, paint: paint(f.lite ? 3 : 2.2, f.lite ? 4.5 : 4.2) });
+          layout: { visibility: f.actif ? 'visible' : 'none' }, paint: paint(f.lite ? 3.5 : 4, f.lite ? 5.5 : 6.5) });
         ids.push('f-' + f.id);
         pointLayers[f.id] = ids;
       }
@@ -253,6 +269,7 @@
           <span><span class="fn">${esc(f.nom)}</span><span class="fo">${esc(f.org)}${f.n ? ' · ' + ni.format(f.n) : ''}</span></span>`;
         el.querySelector('input').addEventListener('change', (ev) => pointLayers[f.id].forEach((id) => map.setLayoutProperty(id, 'visibility', ev.target.checked ? 'visible' : 'none')));
         box.appendChild(el);
+        box.appendChild(curseurOp(f.nom, (v) => opacite(map, pointLayers[f.id], v)));
       }
       $('#f-parprof').addEventListener('change', (e) => { etat.parProf = e.target.checked; majStyle(); });
       $('#f-profmin').addEventListener('input', (e) => { etat.profMin = +e.target.value; $('#f-profmin-val').textContent = etat.profMin ? `≥ ${etat.profMin} m` : 'toutes'; majStyle(); });
@@ -269,6 +286,7 @@
       el.innerHTML = `<input type="checkbox" ${d.actif ? 'checked' : ''}><span></span>${esc(d.nom)}`;
       el.querySelector('input').addEventListener('change', (e) => themeLayers[d.id].forEach((id) => map.setLayoutProperty(id, 'visibility', e.target.checked ? 'visible' : 'none')));
       groupe.appendChild(el);
+      groupe.appendChild(curseurOp(d.nom, (v) => opacite(map, themeLayers[d.id], v)));
     };
     const rbox = $('#relief-list');
     for (const r of RASTERS) {
