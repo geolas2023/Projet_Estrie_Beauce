@@ -17,7 +17,7 @@ Portail web du PACES (Programme d'acquisition de connaissances sur les eaux sout
 Le portail est prêt et en attente des données du projet :
 
 - **Carte** : fonds de carte, toponymie et tous les onglets fonctionnent. La légende annonce la carte du Quaternaire à venir.
-- **3D** : affiche un **relief provisoire** de toute la région (tuiles d'élévation publiques à 200 m), à remplacer par le LiDAR et le toit du roc.
+- **3D** : modèle géologique sédiments + roc, comme l'atlas de la CMM. Surface : MNT 10 m du projet (`MNTtif1.tif`) ; toit du roc = MNT − épaisseur des sédiments (isopaque PACES, 50 m). Grille de base à 150 m pour toute la région, tuiles 10 m chargées près de la caméra et par l'outil de coupe (branche `tuiles`). Tranches verticales et horizontale, « Tracer une coupe » (PNG, CSV). À refaire avec le LiDAR 1 m quand il sera disponible.
 - **Salle de lecture** : deux diapositives d'introduction.
 
 **Où mettre chaque donnée : voir [`data/README.md`](data/README.md).**
@@ -57,7 +57,8 @@ tools/             scripts de préparation (QGIS, GDAL, Python)
 | Script | Rôle |
 |---|---|
 | `tools/gpkg_vers_topojson.py` | GeoPackage de la carte du Quaternaire → `data/carte_quaternaire.topojson` |
-| `tools/preparer_3d.py` | MNT + isopaque (ou roc) → grilles de la page 3D |
+| `tools/extraire_blocs_mnt.py`, `tools/modele3d_estrie.py` | Modèle 3D actuel : MNT 10 m + isopaque → toit du roc, grille de base, tuiles 10 m (branche `tuiles`), GeoTIFF 10 m |
+| `tools/preparer_3d.py` | MNT + isopaque (ou roc) → grilles de la page 3D (version générique) |
 | `tools/mnt_provisoire_terrarium.py` | Relief provisoire de la page 3D (déjà exécuté) |
 | `tools/exporter_atlas.py`, `tools/tuiler_*.py`, `tools/decouper_cartes_historiques.py`, `tools/catalogue_historique.py`, `tools/extraire_pptx_salle.py`, `tools/tuiles_3d_*.py` | Repris tels quels du projet CMM : **les chemins (`E:\01_CMM\…`) et les noms de couches en tête de chaque script sont à adapter** aux données de l'Estrie et de la Beauce |
 

@@ -38,7 +38,14 @@
  "texture": "ombrage.jpg",
  "stats": {
   "mnt_min": 6.400477664955722,
-  "mnt_max": 1279.1175081245524
+  "mnt_max": 1279.1175081245524,
+  "cellules_roc": 122042094,
+  "roc_min": 57.61149597167969,
+  "roc_max": 1181.32421875,
+  "ep_min": 0.0,
+  "ep_max": 117.27522277832031,
+  "ep_moy": 7.882812023162842,
+  "ep_p98": 39.47931671142578
  },
- "source": "MNT 10 m du projet (MNTtif1.tif, modèle 3D INRS 2021), moyenne à 80 m puis grille de 150 m en MTM 7"
+ "source": "Surface : MNT 10 m du projet (MNTtif1.tif, modèle 3D INRS 2021) ; toit du roc = MNT − épaisseur des sédiments (isopaque PACES Estrie-Beauce, 50 m) ; tuiles 10 m près de la caméra"
 }

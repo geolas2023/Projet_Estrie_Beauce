@@ -111,7 +111,9 @@ async function charger() {
   if (M.proj) { if (M.proj.lon0 != null) LON0 = M.proj.lon0 * Math.PI / 180; if (M.proj.k0) K0 = M.proj.k0; if (M.proj.x0) FE = M.proj.x0; if (M.proj.nom) PJ.nom = M.proj.nom; }
   const st = M.stats || {};
   if (Number.isFinite(st.roc_min) && Number.isFinite(st.roc_max)) RAMP_ROC = recaler(RAMP_ROC, Math.floor(st.roc_min / 10) * 10, Math.ceil(st.roc_max / 10) * 10);
-  if (Number.isFinite(st.ep_max) && st.ep_max > 40) RAMP_EP = recaler(RAMP_EP, 0, Math.ceil(st.ep_max * 0.9 / 5) * 5);
+  // Palette de l'épaisseur : bornée au 98e centile (ep_p98) pour que les épaisseurs courantes restent contrastées
+  const epHaut = Number.isFinite(st.ep_p98) ? st.ep_p98 : (Number.isFinite(st.ep_max) ? st.ep_max * 0.9 : NaN);
+  if (epHaut > 35) RAMP_EP = recaler(RAMP_EP, 0, Math.ceil(epHaut / 5) * 5);
   nx = M.nx; ny = M.ny; pix = M.pixel; [X0, , , Y1] = M.mtm8; CX = (M.mtm8[0] + M.mtm8[2]) / 2; CY = (M.mtm8[1] + M.mtm8[3]) / 2;
   const lire = async (f) => {
     const r = await fetch(BASE + f + '?v=' + V).catch(() => null);
