@@ -62,7 +62,15 @@ Une archive PMTiles par carte dans `data/historique/`, et une entrée par carte 
 
 ## Page 3D
 
-Quatre fichiers dans `data/3d/`. **Le relief présent actuellement est provisoire** (tuiles d'élévation publiques à 200 m, voir `tools/mnt_provisoire_terrarium.py`) : il sert à voir l'environnement 3D en attendant le LiDAR et le toit du roc.
+Fichiers dans `data/3d/` : `mnt_40m.i16`, `roc_40m.i16` (grille de base, 150 m ; le nom garde « 40m »), `ombrage.jpg`, `meta.json`, `t10_index.json` (index des tuiles 10 m servies par la branche `tuiles`, dossier `relief3d/t10/`).
+
+Modèle actuel (`tools/modele3d_estrie.py`) : MNT 10 m du projet (`MNTtif1.tif`) et isopaque PACES (`F:\00_ESTRIE_BEAUCE\Github\isopaque`, 50 m). Les épaisseurs négatives de l'isopaque (14,5 % des cellules) sont ramenées à 0. Sur la grille de base seulement, une épaisseur d'affichage de 0,5 m minimum évite que le roc scintille à travers la surface ; les tuiles 10 m et les coupes gardent l'épaisseur exacte.
+
+```
+python tools/modele3d_estrie.py --blocs <dossier des part_XX.npz> --isopaque F:/00_ESTRIE_BEAUCE/Github/isopaque --depot . --tuiles <sortie>
+```
+
+Version générique (un seul MNT et une isopaque en GeoTIFF) :
 
 ```
 python tools/preparer_3d.py --mnt MNT_LiDAR.tif --epaisseur isopaque.tif --pixel 100 --source "LiDAR MFFP ; isopaque PACES Estrie-Beauce"
