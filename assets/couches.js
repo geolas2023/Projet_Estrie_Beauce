@@ -202,14 +202,14 @@
       for (const f of FORAGES) {
         const ids = [];
         const paint = (r0, r1) => ({ 'circle-color': f.couleur, 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, r0, 12, r1, 16, r1 * 2.2],
-          'circle-stroke-color': '#ffffff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 9, 0, 12, 0.8], 'circle-opacity': 0.9 });
+          'circle-stroke-color': '#ffffff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 7, 0.8, 12, 1.4], 'circle-opacity': 0.95 });
         if (f.lite) {
           map.addLayer({ id: 'f-' + f.id + '-lite', type: 'circle', source: srcDe(f), ...(f.geojson ? {} : { 'source-layer': f.lite }), maxzoom: 13,
-            layout: { visibility: f.actif ? 'visible' : 'none' }, paint: paint(0.8, 2.6) });
+            layout: { visibility: f.actif ? 'visible' : 'none' }, paint: paint(1.8, 3.5) });
           ids.push('f-' + f.id + '-lite');
         }
         map.addLayer({ id: 'f-' + f.id, type: 'circle', source: srcDe(f), ...(f.geojson ? {} : { 'source-layer': f.full }), ...(f.filtre ? { filter: ['==', ['get', f.filtre[0]], f.filtre[1]] } : {}), minzoom: f.lite ? 13 : 0,
-          layout: { visibility: f.actif ? 'visible' : 'none' }, paint: paint(f.lite ? 3 : 2.2, f.lite ? 4.5 : 4.2) });
+          layout: { visibility: f.actif ? 'visible' : 'none' }, paint: paint(f.lite ? 3.5 : 4, f.lite ? 5.5 : 6.5) });
         ids.push('f-' + f.id);
         pointLayers[f.id] = ids;
       }
