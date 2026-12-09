@@ -207,8 +207,10 @@
     const fsrc0 = dispo.has('forages') ? src('forages') : null;
     const srcDe = (f) => {
       if (f.geojson) { const id = 'g-' + f.id; if (!map.getSource(id)) map.addSource(id, { type: 'geojson', data: BASE + f.geojson + '?v=' + (window.ATLAS_V || '') }); return id; }
+      if (f.pmtiles) return src(f.pmtiles);
       return fsrc0;
     };
+    const srcLite = (f) => (f.pmtiles_lite ? src(f.pmtiles_lite) : srcDe(f));
     FORAGES = FORAGES.filter((f) => srcDe(f));
     const fsrc = FORAGES.length ? true : null;
     const colorParProf = ['interpolate', ['linear'], ['to-number', ['coalesce', ['get', 'prof'], 0], 0], 0, '#ffffcc', 5, '#a1dab4', 15, '#41b6c4', 40, '#2c7fb8', 100, '#253494'];
@@ -220,7 +222,7 @@
         const paint = (r0, r1) => ({ 'circle-color': f.couleur, 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, r0, 12, r1, 16, r1 * 2.2],
           'circle-stroke-color': '#ffffff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 7, 0.8, 12, 1.4], 'circle-opacity': 0.95 });
         if (f.lite) {
-          map.addLayer({ id: 'f-' + f.id + '-lite', type: 'circle', source: srcDe(f), ...(f.geojson ? {} : { 'source-layer': f.lite }), maxzoom: 13,
+          map.addLayer({ id: 'f-' + f.id + '-lite', type: 'circle', source: srcLite(f), ...(f.geojson ? {} : { 'source-layer': f.lite }), maxzoom: 13,
             layout: { visibility: f.actif ? 'visible' : 'none' }, paint: paint(1.8, 3.5) });
           ids.push('f-' + f.id + '-lite');
         }
@@ -250,7 +252,7 @@
         if (!fs.length) return;
         document.querySelectorAll('.maplibregl-popup').forEach((p) => p.remove());
         const f = fs[0]; const srcDef = FORAGES.find((s) => f.layer.id === 'f-' + s.id || f.layer.id === 'f-' + s.id + '-lite');
-        new maplibregl.Popup({ maxWidth: srcDef && srcDef.fiche === 'paces' ? '460px' : '380px', offset: 8, className: 'pop-forage' })
+        new maplibregl.Popup({ maxWidth: srcDef && srcDef.fiche ? '460px' : '380px', offset: 8, className: 'pop-forage' })
           .setLngLat(f.geometry.coordinates).setHTML(ficheForage(srcDef, f.properties, f.layer.id.endsWith('-lite'), fs.length)).addTo(map);
       });
       // la fiche de géologie ne doit pas s'ouvrir par-dessus une fiche de forage
@@ -344,6 +346,37 @@
       rows = L('Site / sondage', [p.site, p.sondage].filter(Boolean).join(' / ')) + L('Type', p.type) + L('Profondeur max.', p.prof, ' m') +
         L('Élévation', p.z, ' m') + L('Arrêt', p.arret) + L('Rapport', p.rapport) + L('Description', p.description) +
         (p.lien ? `<tr><td>Lien</td><td><a href="${esc(p.lien)}" target="_blank" rel="noopener">Ouvrir le rapport</a></td></tr>` : '');
+    } else if (s.fiche === 'sih' || s.fiche === 'sigeom') {
+      const T = (t) => `<tr><td colspan="2" class="pop-hist-t" style="padding-top:8px">${t}</td></tr>`;
+      let titre;
+      if (s.fiche === 'sih') {
+        titre = 'Puits ' + (p.cle || '');
+        rows = L('Numéro du puits (SIH)', p.cle) + L('Municipalité', p.ville) + L('Date de forage', D(p.date)) + L('Entreprise de forage', p.entreprise) +
+          T('Forage') + L('Méthode', p.methode) + L('Profondeur', p.prof, ' m') + L('Profondeur du roc', p.prof_roc, ' m') +
+          L('Épaisseur des dépôts meubles', p.ep_dm, ' m') +
+          T('Aménagement') + L('Tubage', p.tubage, ' m') + L('Diamètre du tubage', p.tubage_diam, ' cm') + L('Type de tubage', p.tubage_type) +
+          L('Hauteur hors sol', p.excede_sol, ' m') + L('Cimentation', p.ciment, ' m') + L('Matériau de cimentation', p.ciment_mat) + L('Bentonite', p.bentonite) +
+          L('Crépine (longueur)', p.crepine_long, ' m') + L('Crépine (diamètre)', p.crepine_diam, ' cm') + L('Crépine (profondeur)', p.prof_crepine, ' m') +
+          T('Hydrogéologie') + L('Niveau d\'eau', p.niveau, ' m') + L('Débit de l\'essai de pompage', p.debit, ' L/min') + L('Durée de l\'essai', p.essai_duree, ' h') +
+          L('Date de l\'essai', D(p.essai_date)) + L('Méthode de pompage', p.essai_meth) +
+          T('Source') + L('Base de données', 'Système d\'information hydrogéologique (SIH), MELCCFP') + L('Contexte', p.contexte) +
+          `<tr><td colspan="2" class="muted">Log : description du puisatier (matériaux recoupés), codée selon les faciès CGC.</td></tr>`;
+      } else {
+        titre = 'Forage ' + (p.ref || p.num || '');
+        rows = L('Numéro d\'origine', p.ref) + L('Numéro SIGEOM', p.num != null ? String(p.num) : null) + L('Année', p.annee != null ? String(p.annee) : null) + L('Canton / seigneurie', p.canton) + L('Rang', p.rang) + L('Lot', p.lot) +
+          T('Forage au diamant') + L('Longueur forée', p.prof, ' m') + L('Mort-terrain (longueur dans le trou)', p.prof_roc, ' m') +
+          L('Azimut au collet', p.azimut, '°') + L('Plongée au collet', p.plongee, '°') + L('Azimut en fin de trou', p.azimut_fin, '°') + L('Plongée en fin de trou', p.plongee_fin, '°') +
+          L('Altitude du collet', p.altitude, ' m') + L('Sommaire lithologique', p.somr_lith) + L('Commentaire', p.commentaire) +
+          T('Source') + L('Base de données', 'SIGEOM, ministère des Ressources naturelles et des Forêts') + L('Rapport', p.rapport) +
+          (p.lien ? `<tr><td>Document</td><td><a href="${esc(p.lien.replace(/^http:/, 'https:'))}" target="_blank" rel="noopener">Ouvrir le rapport ${esc(p.rapport || '')}</a></td></tr>` : '') +
+          L('Feuillet SNRC', p.feuillet) + L('UTM (fuseau ' + (p.fuseau ?? '?') + ')', p.x_utm != null ? `${ni.format(p.x_utm)}, ${ni.format(p.y_utm)}` : null) +
+          `<tr><td colspan="2" class="muted">Profondeurs mesurées le long du trou (forage incliné). Codes lithologiques du SIGEOM.</td></tr>`;
+      }
+      let cs = null; try { cs = p.strat_json ? JSON.parse(p.strat_json) : null; } catch (e) { cs = null; }
+      return `<div class="pop-head"><div class="pop-sw" style="background:${s.couleur};border-radius:50%"></div>
+        <div><div class="pop-code" style="font-size:17px">${esc(titre)}</div><div class="pop-fam">${esc(s.nom)}${n > 1 ? ` · ${n} points ici` : ''}</div></div></div>
+        <div class="pop-body" style="max-height:60vh;overflow:auto">${cs ? '<div class="pop-hist-t">Log stratigraphique</div>' + journalCodes(cs, +p.prof || 0) : '<p class="muted">Pas de log pour ce point.</p>'}
+        <table style="margin-top:8px">${rows}</table></div>`;
     } else if (s.fiche === 'paces') {
       const T = (t) => `<tr><td colspan="2" class="pop-hist-t" style="padding-top:8px">${t}</td></tr>`;
       rows = L('Référence', p.ref) + L('Source', p.source) + L('Rapport', p.rapport) + L('Nom', p.nom) + L('Type', p.type) + L('Installation', p.installation) + L('Captage', p.captage) +

@@ -1,7 +1,56 @@
 {
-  "fichiers": [],
-  "forages": [
-    { "id": "paces_consultants", "fiche": "paces", "nom": "Forages et puits — rapports de consultants", "org": "Base de données des rapports PACES Estrie", "couleur": "#0a5a70", "geojson": "forages_paces.geojson", "filtre": ["src_code", "Consultants"], "n": 598, "actif": true },
-    { "id": "paces_mrn", "fiche": "paces", "nom": "Forages et puits — rapports du MRN", "org": "Base de données des rapports PACES Estrie", "couleur": "#e0a800", "geojson": "forages_paces.geojson", "filtre": ["src_code", "MRN"], "n": 129, "actif": true }
-  ]
+ "fichiers": [],
+ "forages": [
+  {
+   "id": "paces_consultants",
+   "fiche": "paces",
+   "nom": "Forages et puits — rapports de consultants",
+   "org": "Base de données des rapports PACES Estrie",
+   "couleur": "#0a5a70",
+   "geojson": "forages_paces.geojson",
+   "filtre": [
+    "src_code",
+    "Consultants"
+   ],
+   "n": 598,
+   "actif": true
+  },
+  {
+   "id": "paces_mrn",
+   "fiche": "paces",
+   "nom": "Forages et puits — rapports du MRN",
+   "org": "Base de données des rapports PACES Estrie",
+   "couleur": "#e0a800",
+   "geojson": "forages_paces.geojson",
+   "filtre": [
+    "src_code",
+    "MRN"
+   ],
+   "n": 129,
+   "actif": true
+  },
+  {
+   "id": "sih_puits",
+   "fiche": "sih",
+   "nom": "Puits et forages (SIH)",
+   "org": "MELCCFP — Système d'information hydrogéologique",
+   "couleur": "#2b6cb0",
+   "pmtiles": "sih",
+   "pmtiles_lite": "sih_lite",
+   "full": "sih",
+   "lite": "sih_lite",
+   "n": 35553,
+   "actif": false
+  },
+  {
+   "id": "sigeom",
+   "fiche": "sigeom",
+   "nom": "Forages au diamant (SIGEOM)",
+   "org": "MRNF — SIGEOM, sondages d'exploration",
+   "couleur": "#8e3b9e",
+   "geojson": "forages_sigeom.geojson",
+   "n": 3518,
+   "actif": false
+  }
+ ]
 }
