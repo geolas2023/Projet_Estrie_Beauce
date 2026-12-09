@@ -90,6 +90,18 @@
     q_B: ['rgb(255,102,0)', 'Blocs', 'GxT'], q: ['#d9d4c7', 'Dépôts meubles (non précisé)', ''],
     r: ['rgb(255,0,0)', 'Roc', 'R'], r_S: ['rgb(255,0,0)', 'Roc sédimentaire', 'R'], r_M: ['rgb(255,0,0)', 'Roc métamorphique', 'R'], r_I: ['rgb(255,0,0)', 'Roc igné', 'R'], r_V: ['rgb(255,0,0)', 'Roc volcanique', 'R'],
   };
+  // Unités de la légende CGC (coupes de la CGC, Shilts et Smith) — ordre stratigraphique du haut vers le bas
+  Object.assign(FACIES, {
+    u_O: ['rgb(204,204,204)', 'Sédiments organiques', 'O'], u_C: ['rgb(230,204,0)', 'Colluvions', 'C'],
+    u_Ap: ['rgb(255,255,178)', 'Alluvions actuelles', 'Ap'], u_At: ['rgb(255,230,0)', 'Alluvions de terrasses', 'At'],
+    u_MGd: ['rgb(153,153,255)', 'Glaciomarin deltaïque', 'MGd'], u_MGb: ['rgb(178,230,255)', 'Glaciomarin littoral', 'MGb'], u_MGa: ['rgb(102,230,255)', 'Glaciomarin d\'eau profonde', 'MGa'],
+    u_LGd: ['rgb(153,76,230)', 'Glaciolacustre deltaïque', 'LGd'], u_LGb: ['rgb(204,178,255)', 'Glaciolacustre littoral', 'LGb'], u_LGa: ['rgb(204,153,255)', 'Glaciolacustre d\'eau profonde', 'LGa'],
+    u_Gs: ['rgb(255,204,128)', 'Épandage proglaciaire subaquatique', 'Gs'], u_Gx: ['rgb(255,128,38)', 'Sédiments juxtaglaciaires', 'Gx'],
+    u_Gxi: ['rgb(255,128,38)', 'Sédiments juxtaglaciaires (Gxi)', 'Gx'], u_GxT: ['rgb(255,102,0)', 'Moraine frontale', 'GxT'], u_G: ['rgb(255,178,38)', 'Sédiments proglaciaires', 'G'],
+    u_T: ['rgb(38,255,38)', 'Till', 'T'], u_GH: ['rgb(178,153,204)', 'Formation de Gayhurst (glaciolacustre)', 'LG'],
+    u_TC: ['rgb(38,178,76)', 'Till de Chaudière', 'T'], u_MASW: ['rgb(204,178,255)', 'Formation de Massawippi', 'LG'],
+    u_PW: ['rgb(150,130,110)', 'Unités plus anciennes (PW/PT)', ''], u_R: ['rgb(255,0,0)', 'Roc', 'R'],
+  });
   const faciesDe = (c) => { if (!c) return ['#cfd8dc', 'Non codé', '']; if (FACIES[c]) return FACIES[c];
     const b = c.replace(/\d+$/, ''); if (FACIES[b]) return [FACIES[b][0], c, FACIES[b][2]]; if (c[0] === 'r') return FACIES.r; return ['#cfd8dc', c, '']; };
   function journalCodes(couches, profMax) {
@@ -103,7 +115,7 @@
     const rows = couches.map((c) => { const [col, lib, u] = faciesDe(c.c);
       const sec = c.c2 ? ` <span class="muted">+ ${esc(faciesDe(String(c.c2).trim())[1].toLowerCase())}</span>` : '';
       return `<tr><td style="white-space:nowrap"><i style="background:${col};outline:1px solid rgba(0,0,0,.25)"></i>${c.a != null ? nf.format(c.a) : '?'}–${c.b != null ? nf.format(c.b) : '?'} m</td>
-        <td><b>${esc(lib)}</b> <span class="muted">(${esc(c.c || '—')}${u ? ' · ' + u : ''})</span>${sec}${c.d ? '<br>' + esc(c.d) : ''}</td></tr>`; }).join('');
+        <td><b>${esc(lib)}</b> <span class="muted">(${esc(String(c.c || '—').replace(/^u_/, ''))}${u ? ' · ' + u : ''})</span>${sec}${c.d ? '<br>' + esc(c.d) : ''}</td></tr>`; }).join('');
     return `<div class="lg"><div class="lg-col" style="height:${H}px">${bars}<span class="lg-0">0 m</span><span class="lg-f">${nf.format(fond)} m</span></div>
       <div class="lg-tab"><table>${rows}</table></div></div>
       <div class="muted" style="font-size:11px;margin-top:4px">Couleurs : unités de la légende CGC de la carte (code de faciès · unité).</div>`;
@@ -376,6 +388,17 @@
       return `<div class="pop-head"><div class="pop-sw" style="background:${s.couleur};border-radius:50%"></div>
         <div><div class="pop-code" style="font-size:17px">${esc(titre)}</div><div class="pop-fam">${esc(s.nom)}${n > 1 ? ` · ${n} points ici` : ''}</div></div></div>
         <div class="pop-body" style="max-height:60vh;overflow:auto">${cs ? '<div class="pop-hist-t">Log stratigraphique</div>' + journalCodes(cs, +p.prof || 0) : '<p class="muted">Pas de log pour ce point.</p>'}
+        <table style="margin-top:8px">${rows}</table></div>`;
+    } else if (s.fiche === 'shilts') {
+      let cs = null; try { cs = p.strat_json ? JSON.parse(p.strat_json) : null; } catch (e) { cs = null; }
+      rows = L('Coupe / forage', p.ref) + L('Localisation', p.localisation) + L('Année', p.annee) + L('Épaisseur totale décrite', p.tot, ' m') +
+        L('Roc atteint', p.roc) + L('Profondeur du roc', p.prof_roc, ' m') + L('Cité dans les articles de 2015', p.article2015) +
+        L('UTM NAD83 (fuseau ' + (p.fuseau ?? '?') + ')', p.x_utm != null ? `${ni.format(Math.round(p.x_utm))}, ${ni.format(Math.round(p.y_utm))}` : null) +
+        L('Source', 'Commission géologique du Canada, Shilts et Smith') + L('Code de la source', p.source) +
+        `<tr><td colspan="2" class="muted">La source donne l'épaisseur de chaque unité ; le log les empile dans l'ordre stratigraphique de la table (du haut vers le bas).</td></tr>`;
+      return `<div class="pop-head"><div class="pop-sw" style="background:${s.couleur};border-radius:50%"></div>
+        <div><div class="pop-code" style="font-size:17px">Coupe ${esc(p.ref || '')}</div><div class="pop-fam">${esc(s.nom)}${n > 1 ? ` · ${n} points ici` : ''}</div></div></div>
+        <div class="pop-body" style="max-height:60vh;overflow:auto">${cs ? '<div class="pop-hist-t">Log stratigraphique</div>' + journalCodes(cs, +p.tot || 0) : '<p class="muted">Pas de log pour ce point.</p>'}
         <table style="margin-top:8px">${rows}</table></div>`;
     } else if (s.fiche === 'paces') {
       const T = (t) => `<tr><td colspan="2" class="pop-hist-t" style="padding-top:8px">${t}</td></tr>`;
