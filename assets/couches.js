@@ -78,6 +78,36 @@
   }
 
   window.atlasJournal = journal;
+
+  // ---------- Log stratigraphique par code de faciès CGC (base PACES) ----------
+  // Couleur = unité équivalente de la légende CGC de la carte de surface (data/legende.json)
+  const FACIES = {
+    q_O: ['rgb(204,204,204)', 'Organique', 'O'], q_X: ['rgb(130,130,130)', 'Remblai', 'Dg'], Vd: ['#ffffff', 'Vide', ''],
+    q_D: ['rgb(76,204,0)', 'Diamicton (till)', 'Tc'], q_D1: ['rgb(153,230,76)', 'Diamicton fin', 'Tr'], q_D2: ['rgb(76,204,0)', 'Diamicton moyen', 'Tc'], q_D3: ['rgb(38,178,76)', 'Diamicton grossier', 'Tf'],
+    q_F1: ['rgb(102,230,255)', 'Argile', 'MGa'], q_F2: ['rgb(178,230,255)', 'Silt', 'MGb'], q_F: ['rgb(178,230,255)', 'Silt et argile', 'MGb'],
+    q_S: ['rgb(255,230,0)', 'Sable', 'At'], q_S1: ['rgb(255,230,128)', 'Sable fin', 'Ax'], q_S2: ['rgb(255,230,0)', 'Sable moyen', 'At'], q_S3: ['rgb(255,204,38)', 'Sable grossier', 'Go'],
+    q_G: ['rgb(255,128,38)', 'Gravier', 'Gx'], q_G1: ['rgb(255,178,38)', 'Gravier fin', 'G'], q_G2: ['rgb(255,128,38)', 'Gravier moyen', 'Gx'], q_G3: ['rgb(255,102,0)', 'Gravier grossier', 'GxT'],
+    q_B: ['rgb(255,102,0)', 'Blocs', 'GxT'], q: ['#d9d4c7', 'Dépôts meubles (non précisé)', ''],
+    r: ['rgb(255,0,0)', 'Roc', 'R'], r_S: ['rgb(255,0,0)', 'Roc sédimentaire', 'R'], r_M: ['rgb(255,0,0)', 'Roc métamorphique', 'R'], r_I: ['rgb(255,0,0)', 'Roc igné', 'R'], r_V: ['rgb(255,0,0)', 'Roc volcanique', 'R'],
+  };
+  const faciesDe = (c) => { if (!c) return ['#cfd8dc', 'Non codé', '']; if (FACIES[c]) return FACIES[c];
+    const b = c.replace(/\d+$/, ''); if (FACIES[b]) return [FACIES[b][0], c, FACIES[b][2]]; if (c[0] === 'r') return FACIES.r; return ['#cfd8dc', c, '']; };
+  function journalCodes(couches, profMax) {
+    if (!couches || !couches.length) return '';
+    const fond = Math.max(profMax || 0, ...couches.map((c) => c.b || c.a || 0)) || 1;
+    const H = Math.min(320, Math.max(120, couches.length * 30));
+    const bars = couches.map((c) => {
+      const a = c.a ?? 0, b = c.b ?? Math.min(fond, a + fond * 0.05), [col, lib] = faciesDe(c.c);
+      return `<div class="lg-bar" style="top:${(a / fond) * H}px;height:${Math.max(2, ((b - a) / fond) * H)}px;background:${col};outline:1px solid rgba(0,0,0,.25)" title="${esc(nf.format(a))}–${esc(nf.format(b))} m : ${esc(lib)}"></div>`;
+    }).join('');
+    const rows = couches.map((c) => { const [col, lib, u] = faciesDe(c.c);
+      const sec = c.c2 ? ` <span class="muted">+ ${esc(faciesDe(String(c.c2).trim())[1].toLowerCase())}</span>` : '';
+      return `<tr><td style="white-space:nowrap"><i style="background:${col};outline:1px solid rgba(0,0,0,.25)"></i>${c.a != null ? nf.format(c.a) : '?'}–${c.b != null ? nf.format(c.b) : '?'} m</td>
+        <td><b>${esc(lib)}</b> <span class="muted">(${esc(c.c || '—')}${u ? ' · ' + u : ''})</span>${sec}${c.d ? '<br>' + esc(c.d) : ''}</td></tr>`; }).join('');
+    return `<div class="lg"><div class="lg-col" style="height:${H}px">${bars}<span class="lg-0">0 m</span><span class="lg-f">${nf.format(fond)} m</span></div>
+      <div class="lg-tab"><table>${rows}</table></div></div>
+      <div class="muted" style="font-size:11px;margin-top:4px">Couleurs : unités de la légende CGC de la carte (code de faciès · unité).</div>`;
+  }
   function attendreCarte() {
     return new Promise((res) => { const t = setInterval(() => { const m = window.atlasMap; if (m && m.loaded() && m.getSource('quat')) { clearInterval(t); res(m); } }, 150); });
   }
@@ -158,7 +188,13 @@
     }
 
     // ---------- Forages (au-dessus de tout) ----------
-    const fsrc = dispo.has('forages') ? src('forages') : null;
+    const fsrc0 = dispo.has('forages') ? src('forages') : null;
+    const srcDe = (f) => {
+      if (f.geojson) { const id = 'g-' + f.id; if (!map.getSource(id)) map.addSource(id, { type: 'geojson', data: BASE + f.geojson + '?v=' + (window.ATLAS_V || '') }); return id; }
+      return fsrc0;
+    };
+    FORAGES = FORAGES.filter((f) => srcDe(f));
+    const fsrc = FORAGES.length ? true : null;
     const colorParProf = ['interpolate', ['linear'], ['to-number', ['coalesce', ['get', 'prof'], 0], 0], 0, '#ffffcc', 5, '#a1dab4', 15, '#41b6c4', 40, '#2c7fb8', 100, '#253494'];
     const etat = { parProf: false, profMin: 0 };
     const pointLayers = {};
@@ -168,11 +204,11 @@
         const paint = (r0, r1) => ({ 'circle-color': f.couleur, 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, r0, 12, r1, 16, r1 * 2.2],
           'circle-stroke-color': '#ffffff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 9, 0, 12, 0.8], 'circle-opacity': 0.9 });
         if (f.lite) {
-          map.addLayer({ id: 'f-' + f.id + '-lite', type: 'circle', source: fsrc, 'source-layer': f.lite, maxzoom: 13,
+          map.addLayer({ id: 'f-' + f.id + '-lite', type: 'circle', source: srcDe(f), ...(f.geojson ? {} : { 'source-layer': f.lite }), maxzoom: 13,
             layout: { visibility: f.actif ? 'visible' : 'none' }, paint: paint(0.8, 2.6) });
           ids.push('f-' + f.id + '-lite');
         }
-        map.addLayer({ id: 'f-' + f.id, type: 'circle', source: fsrc, 'source-layer': f.full, minzoom: f.lite ? 13 : 0,
+        map.addLayer({ id: 'f-' + f.id, type: 'circle', source: srcDe(f), ...(f.geojson ? {} : { 'source-layer': f.full }), ...(f.filtre ? { filter: ['==', ['get', f.filtre[0]], f.filtre[1]] } : {}), minzoom: f.lite ? 13 : 0,
           layout: { visibility: f.actif ? 'visible' : 'none' }, paint: paint(f.lite ? 3 : 2.2, f.lite ? 4.5 : 4.2) });
         ids.push('f-' + f.id);
         pointLayers[f.id] = ids;
@@ -181,7 +217,8 @@
       const majStyle = () => {
         for (const f of FORAGES) for (const id of pointLayers[f.id]) {
           map.setPaintProperty(id, 'circle-color', etat.parProf ? colorParProf : f.couleur);
-          map.setFilter(id, etat.profMin > 0 ? ['>=', ['to-number', ['coalesce', ['get', 'prof'], 0], 0], etat.profMin] : null);
+          const fp = etat.profMin > 0 ? ['>=', ['to-number', ['coalesce', ['get', 'prof'], 0], 0], etat.profMin] : null, fs = f.filtre ? ['==', ['get', f.filtre[0]], f.filtre[1]] : null;
+          map.setFilter(id, fp && fs ? ['all', fp, fs] : (fp || fs));
         }
         $('#f-prof-legende').hidden = !etat.parProf;
       };
@@ -196,8 +233,8 @@
         const fs = map.queryRenderedFeatures([[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]], { layers: visibles });
         if (!fs.length) return;
         document.querySelectorAll('.maplibregl-popup').forEach((p) => p.remove());
-        const f = fs[0]; const srcDef = FORAGES.find((s) => f.layer.id.startsWith('f-' + s.id));
-        new maplibregl.Popup({ maxWidth: '380px', offset: 8, className: 'pop-forage' })
+        const f = fs[0]; const srcDef = FORAGES.find((s) => f.layer.id === 'f-' + s.id || f.layer.id === 'f-' + s.id + '-lite');
+        new maplibregl.Popup({ maxWidth: srcDef && srcDef.fiche === 'paces' ? '460px' : '380px', offset: 8, className: 'pop-forage' })
           .setLngLat(f.geometry.coordinates).setHTML(ficheForage(srcDef, f.properties, f.layer.id.endsWith('-lite'), fs.length)).addTo(map);
       });
       // la fiche de géologie ne doit pas s'ouvrir par-dessus une fiche de forage
@@ -289,6 +326,24 @@
       rows = L('Site / sondage', [p.site, p.sondage].filter(Boolean).join(' / ')) + L('Type', p.type) + L('Profondeur max.', p.prof, ' m') +
         L('Élévation', p.z, ' m') + L('Arrêt', p.arret) + L('Rapport', p.rapport) + L('Description', p.description) +
         (p.lien ? `<tr><td>Lien</td><td><a href="${esc(p.lien)}" target="_blank" rel="noopener">Ouvrir le rapport</a></td></tr>` : '');
+    } else if (s.fiche === 'paces') {
+      const T = (t) => `<tr><td colspan="2" class="pop-hist-t" style="padding-top:8px">${t}</td></tr>`;
+      rows = L('Référence', p.ref) + L('Source', p.source) + L('Rapport', p.rapport) + L('Nom', p.nom) + L('Type', p.type) + L('Installation', p.installation) + L('Captage', p.captage) +
+        L('Utilisation', p.utilisation) + L('Propriétaire', p.proprio) + L('Municipalité', p.ville) + L('Année', p.annee) +
+        T('Forage') + L('Méthode', p.methode) + L('Profondeur', p.prof, ' m') + L('Diamètre', p.diam_cm, ' cm') + L('Profondeur du roc', p.prof_roc, ' m') +
+        L('Épaisseur des dépôts meubles', p.ep_dm, ' m') + L('Puisatier', p.puisatier) +
+        T('Hydrogéologie') + L('Aquifère', p.aquifere) + L('Nappe', p.nappe) + L('Niveau d\'eau', p.niveau) + L('Venues d\'eau', p.venues_eau) +
+        L('Essais de pompage', p.essais) + L('K (aire d\'alimentation)', p.k_aire) + L('Relié à un aqueduc', p.aqueduc) +
+        T('Aménagement') + L('Crépine', p.crepine) + L('Bas de la crépine', p.crepine_bas, ' m') + L('Longueur de crépine', p.crepine_long, ' m') +
+        L('Crépine dans le roc', p.crepine_roc, ' m') + L('Diamètre de crépine', p.crepine_diam, ' cm') + L('Note', p.crepine_note) + L('Tubage', p.tubage, ' m') +
+        L('Massif filtrant', p.massif) + L('Margelle', p.margelle) + L('Hauteur hors sol', p.margelle_h, ' m') +
+        T('Source') + L('Source des données', p.source) + L('Rapport (référence EndNote)', p.rapport) + L('Compilé par', p.compilateur) + L('Coordonnées', p.coord_source) +
+        L('X, Y (Québec Lambert)', p.x_qc != null ? `${ni.format(Math.round(p.x_qc))}, ${ni.format(Math.round(p.y_qc))}` : null) + L('Notes', p.notes);
+      let cs = null; try { cs = p.strat_json ? JSON.parse(p.strat_json) : null; } catch (e) { cs = null; }
+      return `<div class="pop-head"><div class="pop-sw" style="background:${s.couleur};border-radius:50%"></div>
+        <div><div class="pop-code" style="font-size:17px">${esc(p.ref || s.nom)}</div><div class="pop-fam">${esc(s.nom)}${n > 1 ? ` · ${n} points ici` : ''}</div></div></div>
+        <div class="pop-body" style="max-height:60vh;overflow:auto">${cs ? '<div class="pop-hist-t">Log stratigraphique</div>' + journalCodes(cs, +p.prof_strat || 0) : '<p class="muted">Pas de stratigraphie pour ce point.</p>'}
+        <table style="margin-top:8px">${rows}</table></div>`;
     } else if (s.id === 'affleurements') {
       rows = L('Type', p.type) + L('Formation', p.formation) + L('Identifiant', p.id);
     } else if (s.id === 'epaisseur_dm') {
