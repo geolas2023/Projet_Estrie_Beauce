@@ -166,7 +166,7 @@ async function charger() {
   const zmin = Math.min(st.roc_min ?? Infinity, st.mnt_min ?? Infinity), zmax = Math.max(st.roc_max ?? -Infinity, st.mnt_max ?? -Infinity);
   const sh = $('#sl-h'); if (sh && Number.isFinite(zmin) && Number.isFinite(zmax)) { sh.min = Math.floor(zmin); sh.max = Math.ceil(zmax); }
   if (!roc.some((v) => !Number.isNaN(v))) { const n = $('#roc-note'); if (n) n.hidden = false; }
-  construireVolumeSed(); appliquer(); vueInitiale(); status('');
+  construireVolumeSed(); appliquer(); vueInitiale(); initToponymes(); status('');
   chargerImagerie().catch(() => { const o = $('#opt-img'); if (o) o.disabled = true; if (etat.mode === 'imagerie') { etat.mode = 'ombrage'; $('#mode').value = 'ombrage'; appliquer(); } });
   initBatiments();
 }
@@ -907,6 +907,57 @@ function appliquer() {
   $('#ex-val').textContent = '×' + etat.ex; $('#op-val').textContent = Math.round(etat.opac * 100) + ' %'; $('#de-val').textContent = etat.decol + ' m';
   $('#leg-ep-wrap').hidden = !(etat.mode === 'epaisseur' && etat.surface);
 }
+
+/* ---------- Toponymie : principales villes (étiquettes HTML posées sur le relief) ---------- */
+// [nom, lon, lat, rang] : 1 = ville principale (toujours affichée), 2 = ville (< 70 km), 3 = village (< 30 km)
+const VILLES = [
+  ['Sherbrooke', -71.8929, 45.4042, 1], ['Saint-Georges', -70.6658, 46.1186, 1], ['Thetford Mines', -71.3050, 46.0917, 1],
+  ['Magog', -72.1419, 45.2664, 1], ['Lac-Mégantic', -70.8853, 45.5775, 1], ['Granby', -72.7326, 45.4000, 1], ['Victoriaville', -71.9649, 46.0571, 1],
+  ['Coaticook', -71.8050, 45.1336, 2], ['Val-des-Sources', -71.9367, 45.7703, 2], ['Windsor', -72.0058, 45.5667, 2], ['Richmond', -72.1500, 45.6667, 2],
+  ['East Angus', -71.6647, 45.4833, 2], ['Cookshire-Eaton', -71.6333, 45.4167, 2], ['Beauceville', -70.7783, 46.2142, 2],
+  ['Saint-Joseph-de-Beauce', -70.8789, 46.3000, 2], ['Disraeli', -71.3500, 45.9000, 2], ['Stanstead', -72.0947, 45.0094, 2],
+  ['Waterloo', -72.5167, 45.3500, 2], ['Bromont', -72.6500, 45.3167, 2], ['Lac-Brome', -72.5167, 45.2167, 2], ['Cowansville', -72.7500, 45.2000, 2],
+  ['Weedon', -71.4667, 45.7000, 3], ['Ayer\'s Cliff', -72.0333, 45.1667, 3], ['North Hatley', -71.9667, 45.2833, 3], ['Compton', -71.8167, 45.2333, 3],
+  ['Sutton', -72.6167, 45.1000, 3], ['Valcourt', -72.3167, 45.5000, 3], ['Eastman', -72.3167, 45.3000, 3], ['Mansonville', -72.3833, 45.0500, 3],
+  ['Scotstown', -71.2833, 45.5233, 3], ['La Patrie', -71.2500, 45.4000, 3], ['Woburn', -70.8667, 45.3833, 3], ['Bury', -71.5000, 45.4667, 3],
+  ['Saint-Ludger', -70.6922, 45.7378, 3], ['Lac-Drolet', -70.8500, 45.7167, 3], ['Saint-Gédéon-de-Beauce', -70.6333, 45.8500, 3],
+  ['Saint-Martin', -70.6544, 45.9614, 3], ['La Guadeloupe', -70.9333, 45.9500, 3], ['Saint-Éphrem-de-Beauce', -70.9500, 46.0667, 3],
+  ['Saint-Victor', -70.9000, 46.1500, 3], ['East Broughton', -71.0833, 46.2167, 3], ['Saint-Prosper', -70.4833, 46.2167, 3],
+  ['Danville', -72.0167, 45.7833, 3], ['Wotton', -71.8000, 45.7333, 3], ['Kingsey Falls', -72.0667, 45.8500, 3], ['Tring-Jonction', -70.9833, 46.2667, 3],
+];
+const TOPO = { el: null, items: [], v: new THREE.Vector3() };
+function initToponymes() {
+  const st = document.createElement('style');
+  st.textContent = '#topo3d{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}' +
+    '#topo3d div{position:absolute;left:0;top:0;transform:translate(-50%,-100%);white-space:nowrap;font:600 12px Inter,system-ui,sans-serif;color:#13303a;' +
+    'text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff;padding-bottom:9px;will-change:transform}' +
+    '#topo3d div::after{content:"";position:absolute;left:50%;bottom:0;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#e8542b;border:1.5px solid #fff;box-sizing:border-box}' +
+    '#topo3d div.r1{font-size:15px;font-weight:700}#topo3d div.r3{font-size:11.5px;font-weight:500}';
+  document.head.appendChild(st);
+  TOPO.el = document.createElement('div'); TOPO.el.id = 'topo3d';
+  if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+  box.appendChild(TOPO.el);
+  for (const [nom, lon, lat, r] of VILLES) {
+    const [x, y] = mtm8(lon, lat);
+    if (x < M.mtm8[0] || x > M.mtm8[2] || y < M.mtm8[1] || y > M.mtm8[3] || Number.isNaN(echant(mnt, x, y))) continue;
+    const d = document.createElement('div'); d.className = 'r' + r; d.textContent = nom; d.style.display = 'none'; TOPO.el.appendChild(d);
+    TOPO.items.push({ x, y, r, d, h: echant(mnt, x, y), t: 0 });
+  }
+}
+function majToponymes() {
+  if (!TOPO.el) return;
+  const on = etat.topo !== false; TOPO.el.style.display = on ? '' : 'none'; if (!on) return;
+  const w = box.clientWidth, h = box.clientHeight, now = performance.now(), cam = camera.position;
+  for (const it of TOPO.items) {
+    if (now - it.t > 1000) { const z = hauteur('mnt', it.x, it.y); if (Number.isFinite(z)) it.h = z; it.t = now + Math.random() * 300; }
+    const X = sx(it.x), Y = (it.h + (etat.surface ? etat.decol : 0)) * etat.ex, Z = sz(it.y);
+    const dist = Math.hypot(X - cam.x, Y - cam.y, Z - cam.z), lim = it.r === 1 ? 1e9 : it.r === 2 ? 70000 : 30000;
+    TOPO.v.set(X, Y, Z).project(camera);
+    const vis = dist < lim && TOPO.v.z < 1 && Math.abs(TOPO.v.x) < 1.05 && Math.abs(TOPO.v.y) < 1.05;
+    it.d.style.display = vis ? '' : 'none';
+    if (vis) it.d.style.transform = `translate(${((TOPO.v.x + 1) / 2 * w).toFixed(1)}px,${((1 - TOPO.v.y) / 2 * h).toFixed(1)}px) translate(-50%,-100%)`;
+  }
+}
 function vueInitiale() {
   // Point de vue d'ouverture : assets/config.js (centre3d), sinon le centre des grilles
   const [x, y] = CFG.centre3d ? mtm8(CFG.centre3d[0], CFG.centre3d[1]) : [CX, CY];
@@ -1087,6 +1138,7 @@ lier('#ex', 'input', (e) => { const old = etat.ex; etat.ex = +e.target.value; co
 lier('#mode', 'change', (e) => { etat.mode = e.target.value; appliquer(); });
 lier('#chk-surf', 'change', (e) => { etat.surface = e.target.checked; if (rapide && rapide.quoi === 'sed' && etat.surface) { rapide = null; etatBouton('#btn-sed', 'sed', false); } appliquer(); });
 lier('#chk-g3d', 'change', (e) => activerGoogle(e.target.checked));
+lier('#chk-topo', 'change', (e) => { etat.topo = e.target.checked; });
 lier('#chk-bati', 'change', (e) => { etat.bati = e.target.checked; appliquer(); if (etat.bati) { dernierCentre = null; majBatiments(); } });
 lier('#chk-roc', 'change', (e) => { etat.roc = e.target.checked; appliquer(); });
 lier('#op', 'input', (e) => { etat.opac = +e.target.value / 100; appliquer(); });
@@ -1107,6 +1159,6 @@ controls.addEventListener('end', () => majBatiments());
 window.scene3d = { camera, controls, etat, appliquer, mtm8, sx, sz, slice, choisirSlice };
 
 resize();
-renderer.setAnimationLoop(() => { controls.update(); majLOD(); if (performance.now() - tPatch > 1500) { tPatch = performance.now(); majPatch(); } if (g3d && etat.g3d) { camera.updateMatrixWorld(); g3d.tiles.setResolutionFromRenderer(camera, renderer); g3d.tiles.update(); } renderer.render(scene, camera); });
+renderer.setAnimationLoop(() => { controls.update(); majLOD(); if (performance.now() - tPatch > 1500) { tPatch = performance.now(); majPatch(); } if (g3d && etat.g3d) { camera.updateMatrixWorld(); g3d.tiles.setResolutionFromRenderer(camera, renderer); g3d.tiles.update(); } renderer.render(scene, camera); majToponymes(); });
 lireCle();
 charger().catch((e) => { console.error(e); status('Impossible de charger les données 3D.'); });
