@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
   <link href="assets/page.css?v=45" rel="stylesheet">
-  <script>window.ATLAS_V = "50";</script>
+  <script>window.ATLAS_V = "51";</script>
   <script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }</script>
   <style>
     html, body { height: 100%; overflow: hidden; }
@@ -90,6 +90,7 @@
         <div class="row"><label><input type="checkbox" id="chk-g3d" disabled>Façades réelles (Google 3D)</label></div>
         <p class="note" id="g3d-note" style="margin:0 0 4px">Clé Google Maps à configurer.</p>
         <div class="row"><label><input type="checkbox" id="chk-bati" checked>Bâtiments (volumes OSM)</label></div>
+        <div class="row"><label><input type="checkbox" id="chk-topo" checked>Noms des villes</label></div>
         <div class="row"><label><input type="checkbox" id="chk-roc" checked>Toit du roc</label></div>
         <p class="note" id="roc-note" hidden style="margin:0 0 4px">Toit du roc et épaisseur des sédiments : à venir (déposer <code>roc_40m.i16</code> dans <code>data/3d/</code>).</p>
 
@@ -151,6 +152,6 @@
   </div>
   <script src="assets/coupe.js?v=39"></script>
   <script>fetch("data/3d/meta.json").then(function(r){return r.ok?r.json():null}).then(function(m){if(m&&m.source)document.getElementById("src-3d").textContent="Source : "+m.source+"."}).catch(function(){});</script>
-  <script type="module" src="assets/scene3d.js?v=50"></script>
+  <script type="module" src="assets/scene3d.js?v=51"></script>
 </body>
 </html>
