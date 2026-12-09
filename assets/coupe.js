@@ -162,6 +162,8 @@
     const m = { l: 58, r: 16, t: 14, b: 40 };
     const vals = P.s.concat(P.r).filter((v) => !Number.isNaN(v));
     if (!vals.length) { ctx.fillStyle = '#5b7279'; ctx.font = '14px Inter, sans-serif'; ctx.fillText('Ligne hors du territoire couvert par les données.', m.l, H / 2); return; }
+    const FL = (P.forages && P.forages.liste) || [];
+    FL.forEach((f) => { if (f.segs.length && Number.isFinite(f.z)) vals.push(f.z - f.segs[f.segs.length - 1].b); });
     let zmin = Math.min(...vals), zmax = Math.max(...vals);
     const rocMin = Math.min(...P.r.filter((v) => !Number.isNaN(v)).concat([zmin]));
     zmin = Math.floor((rocMin - Math.max(10, (zmax - rocMin) * 0.25)) / 5) * 5; zmax = Math.ceil((zmax + Math.max(5, (zmax - zmin) * 0.08)) / 5) * 5;
@@ -205,6 +207,19 @@
     ctx.beginPath(); let down = false;
     for (let i = 0; i < P.d.length; i++) { const s = P.s[i]; if (Number.isNaN(s)) { down = false; continue; } if (down) ctx.lineTo(X(P.d[i]), Y(s)); else { ctx.moveTo(X(P.d[i]), Y(s)); down = true; } }
     ctx.strokeStyle = C.surf; ctx.lineWidth = 1.6; ctx.stroke();
+    // forages projetés sur la coupe (couleurs de la légende CGC)
+    geom.for = [];
+    if (FL.length) {
+      const w = Math.max(5, Math.min(11, (W - m.l - m.r) / Math.max(FL.length, 1) * 0.6));
+      FL.slice().reverse().forEach((f) => {
+        const x = X(f.d); geom.for.push({ x, f });
+        ctx.globalAlpha = Math.max(0.45, 1 - f.dist / (P.forages.dist * 1.6));
+        f.segs.forEach((g) => { const y0 = Y(f.z - g.a), y1 = Y(f.z - g.b); ctx.fillStyle = g.col; ctx.fillRect(x - w / 2, y0, w, Math.max(1, y1 - y0)); });
+        const yb = Y(f.z - f.segs[f.segs.length - 1].b); ctx.strokeStyle = '#12323c'; ctx.lineWidth = 0.8; ctx.strokeRect(x - w / 2, Y(f.z), w, yb - Y(f.z));
+        ctx.fillStyle = f.couleur; ctx.beginPath(); ctx.arc(x, Y(f.z) - 4, 3, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 1;
+      });
+    }
     // sommets de la ligne
     ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(242,53,0,.55)'; ctx.lineWidth = 1;
     P.sommets.slice(1, -1).forEach((d) => { ctx.beginPath(); ctx.moveTo(X(d), m.t); ctx.lineTo(X(d), H - m.b); ctx.stroke(); });
@@ -225,6 +240,17 @@
     if (!P || !geom) return;
     const { m, W } = geom; const d = (px - m.l) / (W - m.l - m.r) * P.L;
     if (d < 0 || d > P.L) { survol = -1; infoEl.hidden = true; dessiner(); return; }
+    const pf = geom.for && geom.for.reduce((b, o) => (Math.abs(o.x - px) < 7 && (!b || Math.abs(o.x - px) < Math.abs(b.x - px)) ? o : b), null);
+    if (pf) {
+      const f = pf.f, zf = geom.zmax - (py - geom.m.t) / (geom.H - geom.m.t - geom.m.b) * (geom.zmax - geom.zmin), pr0 = f.z - zf;
+      const g = f.segs.find((x) => pr0 >= x.a && pr0 <= x.b);
+      infoEl.innerHTML = `<b>${f.ref || 'Forage'}</b> · ${f.src}<br>À ${nf0.format(f.dist)} m de la ligne · collet ${nf1.format(f.z)} m<br>` +
+        f.segs.map((x) => `<span style="display:inline-block;width:10px;height:10px;background:${x.col};margin-right:5px;border:1px solid #fff"></span>${nf1.format(x.a)}–${nf1.format(x.b)} m : ${x.lib}${x.u ? ' (' + x.u + ')' : ''}${x === g ? ' ◀' : ''}`).join('<br>');
+      infoEl.hidden = false; survol = -1; dessiner();
+      const pr = panneau.getBoundingClientRect(), cr = cv.getBoundingClientRect();
+      let left = cr.left - pr.left + px + 14; if (left + 260 > pr.width - 200) left = cr.left - pr.left + px - 280;
+      infoEl.style.left = left + 'px'; infoEl.style.top = (cr.top - pr.top + 10) + 'px'; return;
+    }
     let i = 0; while (i < P.d.length - 1 && P.d[i] < d) i++;
     survol = i; dessiner();
     const s = P.s[i], r = P.r[i], u = P.unites && P.unites[i];
@@ -243,6 +269,12 @@
     if (P.unites) {
       const vus = new Map(); P.unites.forEach((u) => { if (u && !vus.has(u.code)) vus.set(u.code, u); });
       if (vus.size) h += `<h4 style="margin-top:10px">Unités en surface</h4>` + [...vus.values()].map((u) => `<div><i style="background:${u.col}"></i>${u.code}</div>`).join('');
+    }
+    const FL = (P.forages && P.forages.liste) || [];
+    if (P.forages) {
+      h += `<h4 style="margin-top:10px">Forages (≤ ${nf0.format(P.forages.dist)} m)</h4>` + (FL.length ? `<div>${FL.length} forage${FL.length > 1 ? 's' : ''} projeté${FL.length > 1 ? 's' : ''}</div>` : '<div>Aucun forage assez proche</div>');
+      const us = new Map(); FL.forEach((f) => f.segs.forEach((g) => { const k = g.u || g.lib; if (!us.has(k)) us.set(k, g); }));
+      h += [...us.values()].map((g) => `<div><i style="background:${g.col}"></i>${g.u ? g.u + ' · ' : ''}${g.u === 'R' ? 'Roc' : g.lib}</div>`).join('');
     }
     legEl.innerHTML = h;
   }

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
   <link href="assets/page.css?v=45" rel="stylesheet">
-  <script>window.ATLAS_V = "51";</script>
+  <script>window.ATLAS_V = "52";</script>
   <script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }</script>
   <style>
     html, body { height: 100%; overflow: hidden; }
@@ -58,6 +58,21 @@
     .duo { display: flex; gap: 6px; margin: 0 0 6px; }
     .duo .btn { margin: 0; padding: 8px 6px; font-size: 12.5px; line-height: 1.25; }
     #btn-sed.on, #btn-surf.on { background: #12323c; color: #fff; }
+    .tabs3 { display: flex; gap: 4px; margin: 0 0 10px; background: var(--teal-soft); padding: 3px; border-radius: 10px; }
+    .tabs3 button { flex: 1; border: 0; background: none; padding: 6px; border-radius: 8px; font-weight: 700; color: var(--teal); cursor: pointer; font: inherit; font-weight: 700; }
+    .tabs3 button.on { background: #fff; box-shadow: 0 1px 3px rgba(0,40,52,.15); }
+    .fsrc3 { display: flex; align-items: center; gap: 8px; margin: 5px 0; cursor: pointer; }
+    .fsrc3 i { width: 11px; height: 11px; border-radius: 50%; flex: none; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.2); }
+    .fsrc3 small { color: var(--muted); margin-left: auto; font-variant-numeric: tabular-nums; }
+    .for-leg { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; font-size: 11.5px; }
+    .for-leg span { display: flex; align-items: center; gap: 5px; }
+    .for-leg i { width: 12px; height: 12px; border-radius: 3px; flex: none; border: 1px solid rgba(0,0,0,.2); }
+    #for-pop { position: absolute; right: 14px; top: 14px; width: 300px; max-height: calc(100% - 90px); overflow: auto; background: #fff; border-radius: 14px; box-shadow: 0 10px 28px rgba(0,40,52,.25); z-index: 6; font-size: 12.5px; }
+    #for-pop .h { background: var(--teal); color: #fff; padding: 10px 14px; border-radius: 14px 14px 0 0; position: relative; }
+    #for-pop .h b { font-size: 15px; display: block; } #for-pop .h small { color: #d5e2e4; }
+    #for-pop .h button { position: absolute; right: 8px; top: 8px; border: 0; background: rgba(255,255,255,.15); color: #fff; border-radius: 6px; cursor: pointer; }
+    #for-pop table { width: 100%; border-collapse: collapse; margin: 6px 0; } #for-pop td { padding: 3px 10px; border-bottom: 1px solid #eef3f4; vertical-align: top; }
+    #for-pop td i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.2); }
     @media (max-width: 700px) { .s3-panel { width: calc(100% - 28px); max-height: 55%; } #s3-info { bottom: 40px; right: 8px; } }
   </style>
 </head>
@@ -80,6 +95,25 @@
         <button id="collapse3" title="Réduire le panneau" aria-label="Réduire le panneau">‹</button>
       </div>
       <div class="s3-body">
+        <div class="tabs3" role="tablist"><button type="button" class="on" data-t="t-modele">Modèle 3D</button><button type="button" data-t="t-forages">Forages</button></div>
+        <div id="t-forages" hidden>
+          <p class="note" style="margin:0 0 8px">Chaque forage est un cylindre sous la surface, coloré selon les unités de la légende CGC. Cliquez sur un forage pour voir son log.</p>
+          <button class="btn" id="for-voir" style="margin:0 0 8px">Voir sous la surface (transparence 35 %)</button>
+          <h2>Sources</h2>
+          <div id="for-sources"><p class="note">Chargement des forages…</p></div>
+          <h2>Affichage</h2>
+          <div class="row"><span>Diamètre des cylindres</span><output id="for-r-val">120 m</output></div>
+          <input type="range" id="for-r" min="10" max="400" step="10" value="120">
+          <h2>Coupe</h2>
+          <div class="row"><label><input type="checkbox" id="for-coupe" checked>Montrer les forages sur la coupe tracée</label></div>
+          <div class="row"><span>Distance max. de la ligne</span><output id="for-dist-val">300 m</output></div>
+          <input type="range" id="for-dist" min="25" max="2000" step="25" value="300">
+          <button class="btn btn-coupe" id="btn-coupe2" style="background:var(--orange);color:#fff">Tracer une coupe</button>
+          <h2>Légende (unités CGC)</h2>
+          <div id="for-leg" class="for-leg"></div>
+          <p class="note">Profondeurs le long du trou ; les forages au diamant du SIGEOM sont dessinés inclinés (azimut et plongée au collet). Le collet est posé sur le MNT. Sources : base des rapports PACES Estrie, CGC (Shilts et Smith), SIGEOM (MRNF), SIH (MELCCFP).</p>
+        </div>
+        <div id="t-modele">
         <button class="btn btn-coupe" id="btn-coupe" style="margin:0 0 6px;background:var(--orange);color:#fff">Tracer une coupe</button>
         <div class="duo">
           <button class="btn" id="btn-surf" aria-pressed="false" title="Retire l'imagerie et les bâtiments : on voit la couche de sédiments sur le roc">Enlever la surface</button>
@@ -144,14 +178,16 @@
         <button class="btn" id="reset">Recentrer la vue</button>
         <p class="note"><b>Molette enfoncée (ou clic droit) + glisser : pivoter à 360° autour du point visé</b>, comme dans Google Earth · glisser : déplacer · molette : zoom vers le curseur. Passez la souris sur le terrain pour lire l'altitude du sol, du roc et l'épaisseur des sédiments.<br><br>
           Toit du roc = MNT − épaisseur des sédiments. Les grilles se préparent avec <code>tools/preparer_3d.py</code> (NAD83 SCRS / MTM 7 par défaut). <span id="src-3d"></span></p>
+        </div>
       </div>
     </aside>
     <div id="s3-info" hidden></div>
+    <div id="for-pop" hidden></div>
     <div id="s3-status" hidden></div>
     <div class="attrib"><span id="g3d-attrib" hidden style="font-weight:700;margin-right:6px"></span>Imagerie © Esri, Maxar · Bâtiments © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (OpenFreeMap) · MNT et isopaque : PACES Estrie-Beauce · GeoLAS (UQAM)</div>
   </div>
-  <script src="assets/coupe.js?v=39"></script>
+  <script src="assets/coupe.js?v=40"></script>
   <script>fetch("data/3d/meta.json").then(function(r){return r.ok?r.json():null}).then(function(m){if(m&&m.source)document.getElementById("src-3d").textContent="Source : "+m.source+"."}).catch(function(){});</script>
-  <script type="module" src="assets/scene3d.js?v=51"></script>
+  <script type="module" src="assets/scene3d.js?v=52"></script>
 </body>
 </html>

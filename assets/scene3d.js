@@ -166,7 +166,7 @@ async function charger() {
   const zmin = Math.min(st.roc_min ?? Infinity, st.mnt_min ?? Infinity), zmax = Math.max(st.roc_max ?? -Infinity, st.mnt_max ?? -Infinity);
   const sh = $('#sl-h'); if (sh && Number.isFinite(zmin) && Number.isFinite(zmax)) { sh.min = Math.floor(zmin); sh.max = Math.ceil(zmax); }
   if (!roc.some((v) => !Number.isNaN(v))) { const n = $('#roc-note'); if (n) n.hidden = false; }
-  construireVolumeSed(); appliquer(); vueInitiale(); initToponymes(); status('');
+  construireVolumeSed(); appliquer(); vueInitiale(); initToponymes(); status(''); chargerForages().catch((e) => console.error(e));
   chargerImagerie().catch(() => { const o = $('#opt-img'); if (o) o.disabled = true; if (etat.mode === 'imagerie') { etat.mode = 'ombrage'; $('#mode').value = 'ombrage'; appliquer(); } });
   initBatiments();
 }
@@ -1072,16 +1072,17 @@ function rideauLe(pts) {
 function demarrerTrace() {
   if (trace.actif) { annulerTrace(); return; }
   trace.actif = true; trace.pts = []; majLigneTrace(); cacherRideau(rideauTrace); window.Coupe && window.Coupe.fermer();
-  renderer.domElement.style.cursor = 'crosshair'; $('#btn-coupe').classList.add('on'); $('#btn-coupe').textContent = 'Tracé en cours…';
+  renderer.domElement.style.cursor = 'crosshair'; document.querySelectorAll('.btn-coupe').forEach((b) => { b.classList.add('on'); b.textContent = 'Tracé en cours…'; });
   window.Coupe.aideTrace(true, terminerTrace, annulerTrace);
 }
-function finModeTrace() { trace.actif = false; renderer.domElement.style.cursor = ''; $('#btn-coupe').classList.remove('on'); $('#btn-coupe').textContent = 'Tracer une coupe'; window.Coupe.aideTrace(false); }
+function finModeTrace() { trace.actif = false; renderer.domElement.style.cursor = ''; document.querySelectorAll('.btn-coupe').forEach((b) => { b.classList.remove('on'); b.textContent = 'Tracer une coupe'; }); window.Coupe.aideTrace(false); }
 function annulerTrace() { finModeTrace(); trace.pts = []; majLigneTrace(); cacherRideau(rideauTrace); curseurTrace.visible = false; }
 async function terminerTrace() {
   while (trace.pts.length > 2) { const a = trace.pts[trace.pts.length - 1], b = trace.pts[trace.pts.length - 2]; if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 15) trace.pts.pop(); else break; }
   if (trace.pts.length < 2) { annulerTrace(); return; }
   finModeTrace(); majLigneTrace(); rideauLe(trace.pts);
   const P = await window.Coupe.profilHR(trace.pts, 10);
+  P.forages = forgesPresDe(trace.pts);
   window.Coupe.ouvrir(P, {
     onSurvol: (h) => { if (!h) { curseurTrace.visible = false; return; } curseurTrace.position.set(sx(h.x), hauteurVue(h.x, h.y), sz(h.y)); curseurTrace.scale.setScalar(camera.position.distanceTo(curseurTrace.position) * 0.008); curseurTrace.visible = true; },
     onFermer: () => { trace.pts = []; majLigneTrace(); cacherRideau(rideauTrace); curseurTrace.visible = false; },
@@ -1104,6 +1105,127 @@ addEventListener('keydown', (e) => {
   if (!trace.actif) return;
   if (e.key === 'Enter') terminerTrace(); else if (e.key === 'Escape') annulerTrace(); else if (e.key === 'Backspace') { trace.pts.pop(); majLigneTrace(); }
 });
+
+
+function lier0(sel, ev, f) { const el = document.querySelector(sel); if (el) el.addEventListener(ev, f); }
+/* ---------- Forages en 3D : cylindres sous la surface, colorés selon la légende CGC (data/3d/forages_3d.json) ---------- */
+const FOR = { d: null, F: [], meshes: [], on: {}, r: 120, coupe: true, dist: 300 };
+const forGrp = new THREE.Group(); terrain.add(forGrp);
+const geoCyl = new THREE.CylinderGeometry(1, 1, 1, 10, 1).translate(0, -0.5, 0);        // du haut (y = 0) au bas (y = -1)
+const matFor = new THREE.MeshLambertMaterial({ clippingPlanes: planes });
+const BAS = new THREE.Vector3(0, -1, 0);
+const DEF_ON = { paces_consultants: true, paces_mrn: true, shilts_cgc: true, sigeom: true, sih: false };
+function dirForage(f) {                                          // direction du trou (repère de la scène : X est, Y haut, Z sud)
+  if (f.az == null || f.pl == null) return BAS;
+  const a = f.az * Math.PI / 180, p = f.pl * Math.PI / 180;
+  return new THREE.Vector3(Math.sin(a) * Math.cos(p), -Math.sin(p), -Math.cos(a) * Math.cos(p)).normalize();
+}
+async function chargerForages() {
+  const r = await fetch(BASE + 'forages_3d.json?v=' + V).catch(() => null);
+  if (!r || !r.ok) { $('#for-sources').innerHTML = '<p class="note">Forages non disponibles.</p>'; return; }
+  const d = await r.json(); FOR.d = d;
+  d.cols = d.codes.map((c) => new THREE.Color(c[1]));
+  FOR.F = [];
+  for (const f of d.f) {
+    const [x, y] = mtm8(f[1], f[2]), z = echant(mnt, x, y);
+    if (!Number.isFinite(z)) continue;
+    FOR.F.push({ s: f[0], x, y, z, prof: f[3], az: f[4], pl: f[5], ref: f[6], segs: f[7] });
+  }
+  d.sources.forEach((s) => { FOR.on[s.id] = DEF_ON[s.id] !== false; });
+  construireForages(); uiForages();
+}
+function construireForages() {
+  for (const m of FOR.meshes) { forGrp.remove(m); m.dispose(); }
+  FOR.meshes = [];
+  const d = FOR.d, M4 = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), sc = new THREE.Vector3();
+  d.sources.forEach((s, si) => {
+    const liste = FOR.F.filter((f) => f.s === si); let n = 0; liste.forEach((f) => { n += f.segs.length / 3; });
+    if (!n) return;
+    const mesh = new THREE.InstancedMesh(geoCyl, matFor, n), ids = new Int32Array(n * 2); let k = 0;
+    liste.forEach((f) => {
+      const dir = dirForage(f); q.setFromUnitVectors(BAS, dir);
+      const fi = FOR.F.indexOf(f);
+      for (let j = 0; j < f.segs.length; j += 3) {
+        const a = f.segs[j], b = f.segs[j + 1];
+        p.set(sx(f.x) + dir.x * a, f.z + dir.y * a, sz(f.y) + dir.z * a); sc.set(FOR.r / 2, Math.max(b - a, 0.3), FOR.r / 2);
+        mesh.setMatrixAt(k, M4.compose(p, q, sc)); mesh.setColorAt(k, d.cols[f.segs[j + 2]]); ids[k * 2] = fi; ids[k * 2 + 1] = j / 3; k++;
+      }
+    });
+    mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true; mesh.computeBoundingSphere();
+    mesh.userData = { src: s.id, ids }; mesh.visible = !!FOR.on[s.id]; mesh.frustumCulled = false;
+    forGrp.add(mesh); FOR.meshes.push(mesh);
+  });
+}
+function uiForages() {
+  const d = FOR.d, nf = new Intl.NumberFormat('fr-CA');
+  $('#for-sources').innerHTML = d.sources.map((s) => `<label class="fsrc3"><input type="checkbox" data-s="${s.id}" ${FOR.on[s.id] ? 'checked' : ''}><i style="background:${s.couleur}"></i>${s.nom}<small>${nf.format(s.n)}</small></label>`).join('');
+  $('#for-sources').querySelectorAll('input').forEach((el) => el.addEventListener('change', () => {
+    FOR.on[el.dataset.s] = el.checked; FOR.meshes.forEach((m) => { if (m.userData.src === el.dataset.s) m.visible = el.checked; });
+  }));
+  const vus = new Map(); for (const c of d.codes) if (c[0] !== '?' && c[0] !== 'Vd') { const cle = c[3] || c[2]; if (!vus.has(cle)) vus.set(cle, c); }
+  $('#for-leg').innerHTML = [...vus.values()].map((c) => `<span><i style="background:${c[1]}"></i>${c[3] ? '<b>' + c[3] + '</b>&nbsp;' : ''}${c[3] === 'R' ? 'Roc' : c[2]}</span>`).join('');
+}
+function profForage(f, k) { const s = f.segs; return [s[k * 3], s[k * 3 + 1], FOR.d.codes[s[k * 3 + 2]]]; }
+function ficheForage3d(fi, si) {
+  const f = FOR.F[fi], s = FOR.d.sources[f.s], el = $('#for-pop'), n = f.segs.length / 3, sin = f.pl != null ? Math.sin(f.pl * Math.PI / 180) : 1;
+  let rows = '';
+  for (let k = 0; k < n; k++) {
+    const [a, b, c] = profForage(f, k);
+    rows += `<tr${k === si ? ' style="background:#fff3e8"' : ''}><td style="white-space:nowrap"><i style="background:${c[1]}"></i>${nf1.format(a)}–${nf1.format(b)} m</td><td><b>${c[2]}</b>${c[3] ? ' <span style="color:#5b7279">(' + c[3] + ')</span>' : ''}</td></tr>`;
+  }
+  el.innerHTML = `<div class="h"><b>${f.ref || 'Forage'}</b><small>${s.nom}</small><button type="button" aria-label="Fermer">✕</button></div>
+    <table>${rows}</table><table style="margin-top:0">
+    <tr><td>Altitude du collet (MNT)</td><td><b>${nf1.format(f.z)} m</b></td></tr>
+    <tr><td>Longueur décrite</td><td><b>${nf1.format(f.prof)} m</b></td></tr>
+    ${f.az != null ? `<tr><td>Azimut / plongée</td><td><b>${nf0.format(f.az)}° / ${nf0.format(f.pl)}°</b></td></tr><tr><td>Profondeur verticale du fond</td><td><b>${nf1.format(f.prof * sin)} m</b></td></tr>` : ''}
+    <tr><td>Roc (toit du modèle)</td><td><b>${Number.isNaN(hauteur('roc', f.x, f.y)) ? '—' : nf1.format(hauteur('roc', f.x, f.y)) + ' m'}</b></td></tr></table>
+    <p class="note" style="margin:4px 10px 10px">Profondeurs le long du trou. La fiche complète et les sources sont dans l'atlas 2D (onglet Forages).</p>`;
+  el.hidden = false; el.querySelector('button').onclick = () => { el.hidden = true; };
+}
+const rayFor = new THREE.Raycaster();
+let downFor = null;
+renderer.domElement.addEventListener('pointerdown', (e) => { if (e.button === 0) downFor = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (e.button !== 0 || !downFor || trace.actif || !FOR.meshes.length) return;
+  const moved = Math.hypot(e.clientX - downFor[0], e.clientY - downFor[1]); downFor = null; if (moved > 5) return;
+  const r = renderer.domElement.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  rayFor.setFromCamera(ndc, camera);
+  const vis = FOR.meshes.filter((m) => m.visible); if (!vis.length) return;
+  const h = rayFor.intersectObjects(vis, false)[0]; if (!h) return;
+  const ids = h.object.userData.ids; ficheForage3d(ids[h.instanceId * 2], ids[h.instanceId * 2 + 1]);
+});
+// Forages à proximité d'une ligne de coupe (pour coupe.js)
+function forgesPresDe(pts) {
+  if (!FOR.d || !FOR.coupe) return null;
+  const segL = []; let D = 0;
+  for (let k = 0; k < pts.length - 1; k++) { const [x0, y0] = pts[k], [x1, y1] = pts[k + 1], L = Math.hypot(x1 - x0, y1 - y0); segL.push([x0, y0, x1, y1, L, D]); D += L; }
+  const out = [];
+  for (const f of FOR.F) {
+    if (!FOR.on[FOR.d.sources[f.s].id]) continue;
+    let best = null;
+    for (const [x0, y0, x1, y1, L, D0] of segL) {
+      if (!L) continue;
+      const t = Math.max(0, Math.min(1, ((f.x - x0) * (x1 - x0) + (f.y - y0) * (y1 - y0)) / (L * L)));
+      const dd = Math.hypot(f.x - (x0 + t * (x1 - x0)), f.y - (y0 + t * (y1 - y0)));
+      if (!best || dd < best.dist) best = { dist: dd, d: D0 + t * L };
+    }
+    if (!best || best.dist > FOR.dist) continue;
+    const sin = f.pl != null ? Math.sin(f.pl * Math.PI / 180) : 1, s = FOR.d.sources[f.s], segs = [];
+    for (let k = 0; k < f.segs.length / 3; k++) { const [a, b, c] = profForage(f, k); segs.push({ a: a * sin, b: b * sin, col: c[1], lib: c[2], u: c[3] }); }
+    out.push({ d: best.d, dist: best.dist, z: hauteur('mnt', f.x, f.y) || f.z, ref: f.ref, src: s.nom, couleur: s.couleur, segs });
+  }
+  out.sort((a, b) => a.dist - b.dist);
+  return { liste: out.slice(0, 600), dist: FOR.dist };
+}
+lier0('#for-r', 'input', (e) => { FOR.r = +e.target.value; $('#for-r-val').textContent = FOR.r + ' m'; clearTimeout(FOR.tr); FOR.tr = setTimeout(() => FOR.d && construireForages(), 120); });
+lier0('#for-dist', 'input', (e) => { FOR.dist = +e.target.value; $('#for-dist-val').textContent = FOR.dist + ' m'; });
+lier0('#for-coupe', 'change', (e) => { FOR.coupe = e.target.checked; });
+lier0('#for-voir', 'click', () => { etat.opac = 0.35; $('#op').value = 35; appliquer(); });
+lier0('#btn-coupe2', 'click', () => demarrerTrace());
+document.querySelectorAll('.tabs3 button').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('.tabs3 button').forEach((x) => x.classList.toggle('on', x === b));
+  $('#t-modele').hidden = b.dataset.t !== 't-modele'; $('#t-forages').hidden = b.dataset.t !== 't-forages';
+}));
 
 
 /* ---------- Boutons rapides : enlever la surface / enlever les sédiments (réversibles) ---------- */
@@ -1156,7 +1278,7 @@ lier('#btn-coupe', 'click', demarrerTrace);
 lier('#btn-sed', 'click', () => basculerRapide('sed'));
 lier('#btn-surf', 'click', () => basculerRapide('surf'));
 controls.addEventListener('end', () => majBatiments());
-window.scene3d = { camera, controls, etat, appliquer, mtm8, sx, sz, slice, choisirSlice };
+window.scene3d = { camera, controls, etat, appliquer, mtm8, sx, sz, slice, choisirSlice, FOR, forgesPresDe, ficheForage3d };
 
 resize();
 renderer.setAnimationLoop(() => { controls.update(); majLOD(); if (performance.now() - tPatch > 1500) { tPatch = performance.now(); majPatch(); } if (g3d && etat.g3d) { camera.updateMatrixWorld(); g3d.tiles.setResolutionFromRenderer(camera, renderer); g3d.tiles.update(); } renderer.render(scene, camera); majToponymes(); });
