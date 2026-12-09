@@ -51,6 +51,16 @@
    "geojson": "forages_sigeom.geojson",
    "n": 3518,
    "actif": false
+  },
+  {
+   "id": "shilts_cgc",
+   "fiche": "shilts",
+   "nom": "Coupes et forages de la CGC (Shilts et Smith)",
+   "org": "Commission géologique du Canada",
+   "couleur": "#c0392b",
+   "geojson": "forages_shilts.geojson",
+   "n": 77,
+   "actif": true
   }
  ]
 }
