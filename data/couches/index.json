@@ -1,1 +1,7 @@
-{"fichiers": []}
+{
+  "fichiers": [],
+  "forages": [
+    { "id": "paces_consultants", "fiche": "paces", "nom": "Forages et puits — rapports de consultants", "org": "Base de données des rapports PACES Estrie", "couleur": "#0a5a70", "geojson": "forages_paces.geojson", "filtre": ["src_code", "Consultants"], "n": 598, "actif": true },
+    { "id": "paces_mrn", "fiche": "paces", "nom": "Forages et puits — rapports du MRN", "org": "Base de données des rapports PACES Estrie", "couleur": "#e0a800", "geojson": "forages_paces.geojson", "filtre": ["src_code", "MRN"], "n": 129, "actif": true }
+  ]
+}
