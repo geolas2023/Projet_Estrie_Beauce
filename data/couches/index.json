@@ -1,5 +1,8 @@
 {
- "fichiers": [],
+ "relief": { "url": "https://pub-4534dedc34e5483588ae8f112f2c23ae.r2.dev/lidar/relief_lidar.pmtiles", "bounds": [-72.802364, 44.989155, -70.248432, 46.273818], "source": "LiDAR © MRNF Québec (Forêt ouverte)" },
+ "mnt": { "url": "https://pub-4534dedc34e5483588ae8f112f2c23ae.r2.dev/lidar/mnt_lidar.pmtiles", "bounds": [-72.802364, 44.989155, -70.248432, 46.273818], "source": "LiDAR © MRNF Québec (Forêt ouverte)",
+   "legende": ["20 m", "300", "600", "900", "1200 m"],
+   "degrade": "linear-gradient(90deg, #1a9850 0%, #66bd63 11%, #a6d96a 19.5%, #d9ef8b 28%, #fee08b 36.4%, #fdae61 49.2%, #f46d43 61.9%, #a50026 74.6%, #f7f7f7 100%)" }, "fichiers": [],
  "forages": [
   {
    "id": "paces_consultants",
