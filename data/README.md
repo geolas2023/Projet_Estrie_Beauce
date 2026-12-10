@@ -48,7 +48,8 @@ Projection des grilles 3D : **NAD83 SCRS / MTM 7 (EPSG:2949)** par défaut. Pour
 - `full` est le nom de la couche dans `forages.pmtiles` ; `lite` (facultatif) une version allégée pour les petits zooms.
 - Les champs lus dans la fiche : `prof` (profondeur, m) et `strat` (stratigraphie « 0–2,5 m : sable | 2,5–8 m : till | … »), plus tout autre attribut.
 - Sans clé `forages`, `hydro` ou `themes`, les listes par défaut de `assets/couches.js` s'appliquent.
-- Relief LiDAR : ajouter `"relief": { "fichier": "HILL.pmtiles", "bounds": [ouest, sud, est, nord] }` et/ou `"mnt": { "fichier": "MNT.pmtiles", ... }` (fichiers dans `data/couches/rasters/`). Un gros fichier peut être servi d'ailleurs avec `"url"` au lieu de `"fichier"`.
+- Relief LiDAR : ajouter `"relief": { "fichier": "HILL.pmtiles", "bounds": [ouest, sud, est, nord] }` et/ou `"mnt": { "fichier": "MNT.pmtiles", ... }` (fichiers dans `data/couches/rasters/`). Un gros fichier peut être servi d'ailleurs avec `"url"` au lieu de `"fichier"`. Pour le MNT, `"legende"` (étiquettes réparties également sous la barre) et `"degrade"` (dégradé CSS) remplacent la légende par défaut.
+- LiDAR du Québec (MRNF, Forêt ouverte) : `tools/lidar_quebec_telecharger.ps1` télécharge les feuillets, `tools/lidar_quebec_pipeline.ps1` vérifie, mosaïque (COG MTM 7) et lance `tools/tuiler_lidar_quebec.py`, qui produit `relief_lidar.pmtiles` (relief multidirectionnel 1 m) et `mnt_lidar.pmtiles` (MNT en couleurs), zooms 8 à 17, servis depuis Cloudflare R2.
 
 ## Cartes anciennes
 
