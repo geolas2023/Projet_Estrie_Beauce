@@ -90,6 +90,6 @@ python tools/preparer_3d.py --mnt MNT_LiDAR.tif --epaisseur isopaque.tif --pixel
 { "diapos": [ { "titre": "Contexte", "texte": ["Paragraphe…", "• puce"], "image": "m01.webp", "notes": ["…"] } ] }
 ```
 
-Les figures de la présentation sur la Formation de Gayhurst sont dans `data/salle/gayhurst/` (extraites de la thèse par `tools/extraire_figures_these.py`, diapositives ajoutées par `tools/salle_gayhurst.py`).
+Les figures de la présentation sur la Formation de Gayhurst sont dans `data/salle/gayhurst/` (extraites et nettoyées par `tools/extraire_figures_these.py`, figures `r*.svg` redessinées par `tools/dessiner_figures_salle.py`, diapositives ajoutées par `tools/salle_gayhurst.py`).
 
 Pour partir d'un PowerPoint : `tools/extraire_pptx_salle.py` extrait le texte, les notes, les images et les vidéos (chemins à ajuster en tête du script).

@@ -17,12 +17,14 @@ diapos = [
    src("figure 1.1", 3, " (localisation de la région d'étude)")]},
 
  {"titre": "Le cadre stratigraphique régional",
-  "image": G + "f1-8_coupe_synthese.webp",
+  "image": G + "r5-15_cadre_stratigraphique.svg",
+  "medias": [G + "f1-8_coupe_synthese.webp"],
   "texte": [
    "Sous nos pieds, la Beauce et les Cantons-de-l'Est conservent une succession de tills, de sédiments de lacs glaciaires et de sédiments de rivières. Chaque avancée du glacier a laissé un till ; chaque recul a laissé des lacs, puis des rivières.",
    "Les dépôts les plus anciens sont préservés surtout au fond des vallées, sous le till de surface. Ils peuvent dépasser 40 m d'épaisseur.",
    "La partie haute du roc, à gauche, représente l'anticlinorium des monts Notre-Dame, limite entre les Basses-Terres du Saint-Laurent et les Appalaches.",
-   src("figure 1.8", 25, " (tirée de Caron et Lamothe, 2007)")]},
+   "En haut, le cadre redessiné en français d'après la figure 5.15, avec les âges obtenus dans la thèse. En bas, la coupe synthèse d'origine.",
+   src("figures 5.15 (redessinée) et 1.8", "282 et 25", ", tirées de Caron et Lamothe, 2007")]},
 
  {"titre": "Les unités, de la plus ancienne à la plus récente",
   "image": G + "t1-1_unites.webp",
@@ -119,7 +121,8 @@ diapos = [
    "• rivière Tomifobia à Stanstead : sables et graviers fluvioglaciaires du glacier Chaudière sous des rythmites, qu'on attribuait auparavant à la seule déglaciation finale (Boissonnault, 1983) ;",
    "• rivière Niger : sédiments fluvioglaciaires enfouis sous des varves et le till de surface ;",
    "• Saint-Georges-de-Beauce : épandage sous-aquatique recouvert de rythmites déposées sous environ 200 m d'eau ;",
-   "• rivière Moe (coupes M et J) : la succession complète Chaudière–Gayhurst–Lennoxville, avec jusqu'à 985 varves comptées à la coupe J.",
+   "• rivière Moe (coupes M et J) : la succession complète Chaudière–Gayhurst–Lennoxville, avec jusqu'à 985 varves comptées à la coupe J ;",
+   "• rivière Coaticook (la Fruiterie) et rivière Eaton Nord (New Mexico) : voir plus loin.",
    "Pour la première fois, un grand volume de sédiments fluvioglaciaires du glacier Chaudière est reconnu dans le bassin de la Saint-François (Tomifobia, Niger, Coaticook).",
    src("figure 5.5", 264)]},
 
@@ -134,6 +137,26 @@ diapos = [
    "• le Till de Lennoxville au sommet.",
    src("figure 2.35", 124)]},
 
+ {"titre": "La coupe de New Mexico, rivière Eaton Nord",
+  "image": G + "r-coupe_new_mexico.svg",
+  "medias": [G + "f2-28_photos_new_mexico.webp", G + "f2-27_coupe_new_mexico.webp"],
+  "texte": [
+   "Mise à nu en 1997 par un glissement de terrain le long de la rivière Eaton Nord, la coupe de New Mexico mesure environ 130 m de large et 50 m de haut. C'est la plus simple sur le plan stratigraphique, mais la plus complexe par ses déformations glaciaires.",
+   "• Au sommet, les sables et silts de la Formation de Memphrémagog, déposés dans le lac glaciaire de la fin de la déglaciation.",
+   "• En dessous, plus de 10 m de Till de Lennoxville, à fabrique orientée vers le sud-est.",
+   "• Puis plus de 25 m de silts et de sables fins interstratifiés, très déformés dans la partie haute. Ils sont attribués à la Formation de Gayhurst grâce à un âge de luminescence d'environ 50 ka, très reproductible (Lamothe et al., 2000).",
+   "Le sommet de ces sables, vers 300 m d'altitude, est bien sous le niveau de 370 m du lac. Ils se sont donc probablement déposés devant un delta, pendant que le lac montait parce que la glace bloquait un exutoire régional.",
+   "En bas : photos de la coupe (A, 1998, tirée de Lamothe et al., 2000 ; B, 2010), puis la figure d'origine avec la carte et les analyses pétrographiques.",
+   src("figures 2.27 (colonne A redessinée) et 2.28", "108-109")]},
+
+ {"titre": "La coupe de la Fruiterie, rivière Coaticook",
+  "image": G + "r-coupe_coaticook.svg",
+  "texte": [
+   "Dans la vallée de la rivière Coaticook, la coupe de la Fruiterie expose, sous le Till de Lennoxville, le faciès I de la Formation de Gayhurst : des rythmites déposées au fond du lac, sur une épaisse accumulation de graviers et de sables fluvioglaciaires.",
+   "Ces sables et graviers ont été laissés par les eaux de fonte du glacier Chaudière lors de son recul. Ils remplissent les vallées enfouies orientées vers le sud-ouest, comme celles de la Niger, de la Coaticook et de l'Eaton.",
+   "Avec les coupes de la Tomifobia et de la Niger, Coaticook est l'un des sites où la thèse reconnaît pour la première fois un important volume de sédiments fluvioglaciaires du glacier Chaudière dans le bassin de la Saint-François. On les attribuait auparavant à la seule déglaciation finale.",
+   src("figure 5.6", 265, " (colonne « Coaticook Fruiterie section » redessinée) ; sections 2.5.1, 5.9.2.2 et 6.1.1")]},
+
  {"titre": "Corrélations le long des vallées",
   "image": G + "f5-6_correlations.webp",
   "texte": [
@@ -141,7 +164,8 @@ diapos = [
    src("figure 5.6", 265)]},
 
  {"titre": "Dater le Gayhurst par luminescence",
-  "image": G + "f5-15_cadre_ages_irsl.webp",
+  "image": G + "r5-15_cadre_stratigraphique.svg",
+  "medias": [G + "f5-15_cadre_ages_irsl.webp"],
   "texte": [
    "La thèse a daté les sédiments par luminescence stimulée par infrarouge (IRSL), au laboratoire Lux de l'UQAM, sur des varves (lits d'hiver) et sur des sables.",
    "• Sables du delta, coupe type : 45 ± 5 ka. Échantillon bien remis à zéro, jugé très fiable. C'est la première datation absolue qui confirme que le Gayhurst date du Wisconsinien moyen.",
@@ -151,7 +175,7 @@ diapos = [
    "• Formation de Massawippi (rivière des Plante) : 102 ± 12 ka (Lamothe, non publié).",
    "• Varves de déglaciation de la Missisquoi : 24 ± 2 ka, trop vieilles d'environ 10 ka parce que les grains n'ont pas été bien remis à zéro. Cela montre les limites de la méthode sur les varves proches de la glace.",
    "Conclusion : la phase du delta a probablement eu lieu entre 40 000 et 50 000 ans.",
-   src("figure 5.15", 282)]},
+   src("figure 5.15", 282, " (redessinée en français en haut, originale en bas)")]},
 
  {"titre": "Paléogéographie : la phase basse et la phase haute",
   "image": G + "f5-16_paleogeographie.webp",

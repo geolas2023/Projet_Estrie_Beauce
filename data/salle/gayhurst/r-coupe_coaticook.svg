@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1260" width="1500" height="1260" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" fill="#1d2b33">
+<defs>
+  <pattern id="till" width="34" height="30" patternUnits="userSpaceOnUse">
+    <rect width="34" height="30" fill="#fff"/>
+    <path d="M6 12 l5 -8 l5 8 z M22 27 l5 -8 l5 8 z" fill="none" stroke="#1d2b33" stroke-width="1.4"/>
+  </pattern>
+  <pattern id="tillgris" width="34" height="30" patternUnits="userSpaceOnUse">
+    <rect width="34" height="30" fill="#f1f3f4"/>
+    <path d="M6 12 l5 -8 l5 8 z M22 27 l5 -8 l5 8 z" fill="#5b6b73" stroke="#5b6b73" stroke-width="1"/>
+  </pattern>
+  <pattern id="tillnoir" width="34" height="30" patternUnits="userSpaceOnUse">
+    <rect width="34" height="30" fill="#eceff1"/>
+    <path d="M6 12 l5 -8 l5 8 z M22 27 l5 -8 l5 8 z" fill="#1d2b33"/>
+  </pattern>
+  <pattern id="sable" width="14" height="14" patternUnits="userSpaceOnUse">
+    <rect width="14" height="14" fill="#fbf6e6"/>
+    <circle cx="3" cy="4" r="1.1" fill="#5b6b73"/><circle cx="10" cy="10" r="1.1" fill="#5b6b73"/>
+  </pattern>
+  <pattern id="sablelamine" width="18" height="16" patternUnits="userSpaceOnUse">
+    <rect width="18" height="16" fill="#fbf6e6"/>
+    <circle cx="4" cy="4" r="1.1" fill="#5b6b73"/><circle cx="13" cy="4" r="1.1" fill="#5b6b73"/>
+    <path d="M1 11 h7 M10 11 h7" stroke="#5b6b73" stroke-width="1.2"/>
+  </pattern>
+  <pattern id="sabledeforme" width="46" height="40" patternUnits="userSpaceOnUse">
+    <rect width="46" height="40" fill="#fbf6e6"/>
+    <circle cx="6" cy="6" r="1.2" fill="#1d2b33"/><circle cx="30" cy="22" r="1.2" fill="#1d2b33"/><circle cx="16" cy="34" r="1.2" fill="#1d2b33"/>
+    <path d="M4 22 q6 -9 12 -2 M26 8 q5 8 12 1 M32 34 q4 -6 10 -1" fill="none" stroke="#1d2b33" stroke-width="1.3"/>
+  </pattern>
+  <pattern id="sablejaune" width="14" height="14" patternUnits="userSpaceOnUse">
+    <rect width="14" height="14" fill="#f4e04d"/>
+    <circle cx="3" cy="4" r="1.1" fill="#1d2b33"/><circle cx="10" cy="10" r="1.1" fill="#1d2b33"/>
+  </pattern>
+  <pattern id="varves" width="20" height="7" patternUnits="userSpaceOnUse">
+    <rect width="20" height="7" fill="#3346a8"/>
+    <path d="M0 2 h20" stroke="#9fb0ff" stroke-width="1.2"/>
+  </pattern>
+  <pattern id="varvesf3" width="20" height="6" patternUnits="userSpaceOnUse">
+    <rect width="20" height="6" fill="#6b3fa0"/>
+    <path d="M0 2 h20" stroke="#cdb5f0" stroke-width="1"/>
+  </pattern>
+  <pattern id="varvesgris" width="20" height="7" patternUnits="userSpaceOnUse">
+    <rect width="20" height="7" fill="#eef0f7"/>
+    <path d="M0 2 h20" stroke="#5b6b73" stroke-width="1.2"/>
+  </pattern>
+  <pattern id="memph" width="20" height="9" patternUnits="userSpaceOnUse">
+    <rect width="20" height="9" fill="#d9d3ec"/>
+    <path d="M0 3 h20" stroke="#8f86b8" stroke-width="1.1"/>
+  </pattern>
+  <pattern id="gravier" width="26" height="22" patternUnits="userSpaceOnUse">
+    <rect width="26" height="22" fill="#e07b2a"/>
+    <ellipse cx="6" cy="6" rx="3.6" ry="2.6" fill="none" stroke="#5a2a07" stroke-width="1.3"/>
+    <ellipse cx="18" cy="15" rx="3" ry="2.2" fill="none" stroke="#5a2a07" stroke-width="1.3"/>
+    <circle cx="19" cy="4" r="1.2" fill="#5a2a07"/><circle cx="7" cy="17" r="1.2" fill="#5a2a07"/>
+  </pattern>
+  <pattern id="sablegravier" width="26" height="22" patternUnits="userSpaceOnUse">
+    <rect width="26" height="22" fill="#f4b27a"/>
+    <circle cx="5" cy="5" r="1.1" fill="#5a2a07"/><circle cx="14" cy="9" r="1.1" fill="#5a2a07"/><circle cx="22" cy="4" r="1.1" fill="#5a2a07"/>
+    <ellipse cx="9" cy="17" rx="2.6" ry="1.9" fill="none" stroke="#5a2a07" stroke-width="1.2"/>
+    <circle cx="20" cy="17" r="1.1" fill="#5a2a07"/>
+  </pattern>
+  <pattern id="graviergris" width="26" height="22" patternUnits="userSpaceOnUse">
+    <rect width="26" height="22" fill="#cfe3c4"/>
+    <ellipse cx="6" cy="6" rx="3.6" ry="2.6" fill="none" stroke="#3f5a33" stroke-width="1.2"/>
+    <circle cx="19" cy="14" r="1.2" fill="#3f5a33"/><circle cx="9" cy="17" r="1.1" fill="#3f5a33"/>
+  </pattern>
+  <pattern id="graviersable" width="26" height="22" patternUnits="userSpaceOnUse">
+    <rect width="26" height="22" fill="#f3e3c3"/>
+    <ellipse cx="7" cy="7" rx="3.4" ry="2.4" fill="none" stroke="#7a5a22" stroke-width="1.2"/>
+    <circle cx="19" cy="15" r="1.2" fill="#7a5a22"/>
+  </pattern>
+  <pattern id="eboulis" width="12" height="12" patternUnits="userSpaceOnUse">
+    <rect width="12" height="12" fill="#f3f3f3"/>
+    <path d="M0 12 L12 0" stroke="#b5bcc0" stroke-width="1.2"/>
+  </pattern>
+  <pattern id="roc" width="16" height="16" patternUnits="userSpaceOnUse">
+    <rect width="16" height="16" fill="#c9c9c9"/>
+    <path d="M0 16 L16 0 M-4 4 L4 -4 M12 20 L20 12" stroke="#8e8e8e" stroke-width="1.4"/>
+  </pattern>
+  <pattern id="tourbe" width="14" height="8" patternUnits="userSpaceOnUse">
+    <rect width="14" height="8" fill="#5b4636"/><path d="M0 4 h6" stroke="#8c7563" stroke-width="1.5"/>
+  </pattern>
+</defs>
+<rect width="1500" height="1260" fill="#fff"/>
+<text x="60" y="70" font-size="40" font-weight="800" text-anchor="start" fill="#1d2b33">Coupe de la Fruiterie, rivière Coaticook</text>
+<text x="60" y="112" font-size="21" font-weight="400" text-anchor="start" fill="#5b6b73">Formation de Gayhurst (faciès I) sous le Till de Lennoxville · sommet de la coupe vers 322 m d'altitude</text>
+<rect x="330" y="200.0" width="170" height="219.1" fill="url(#till)" stroke="#1d2b33" stroke-width="1.4"/>
+<rect x="330" y="419.1" width="170" height="154.0" fill="url(#varves)" stroke="#1d2b33" stroke-width="1.4"/>
+<rect x="330" y="573.1" width="170" height="280.7" fill="url(#gravier)" stroke="#1d2b33" stroke-width="1.4"/>
+<rect x="330" y="853.8" width="170" height="226.2" fill="url(#sablegravier)" stroke="#1d2b33" stroke-width="1.4"/>
+<rect x="330" y="1080.0" width="170" height="34" fill="url(#eboulis)" stroke="#1d2b33" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="415.0" y="1104.0" font-size="17" font-weight="600" text-anchor="middle" fill="#5b6b73">éboulis</text>
+<line x1="270" y1="1070" x2="270" y2="220" stroke="#8a989f" stroke-width="3"/>
+<path d="M259 230 l11 -22 l11 22 z" fill="#8a989f"/>
+<text transform="translate(248,640.0) rotate(-90)" font-size="19" font-weight="600" text-anchor="middle" fill="#5b6b73">Du plus ancien (base) au plus récent (sommet)</text>
+<text x="314" y="207" font-size="19" font-weight="700" text-anchor="end" fill="#1d2b33">322 m</text>
+<path d="M524 204 h12 v211.12 h-12" fill="none" stroke="#1d2b33" stroke-width="3"/>
+<text x="554" y="289.56" font-size="26" font-weight="800" text-anchor="start" fill="#1d2b33">Till de Lennoxville</text>
+<text x="554" y="321.56" font-size="18" font-weight="400" text-anchor="start" fill="#5b6b73">Till de surface, mis en place par la dernière</text>
+<text x="554" y="344.96" font-size="18" font-weight="400" text-anchor="start" fill="#5b6b73">avancée glaciaire (Wisconsinien supérieur).</text>
+<path d="M524 423.12 h12 v146.0 h-12" fill="none" stroke="#3346a8" stroke-width="3"/>
+<text x="554" y="464.12" font-size="26" font-weight="800" text-anchor="start" fill="#3346a8">Faciès I · rythmites</text>
+<text x="554" y="496.12" font-size="18" font-weight="400" text-anchor="start" fill="#5b6b73">Silts, argiles et sables rythmés déposés au fond</text>
+<text x="554" y="519.52" font-size="18" font-weight="400" text-anchor="start" fill="#5b6b73">du lac Gayhurst pendant le recul du glacier</text>
+<text x="554" y="542.92" font-size="18" font-weight="400" text-anchor="start" fill="#5b6b73">Chaudière (courants de turbidité).</text>
+<path d="M524 577.12 h12 v498.88 h-12" fill="none" stroke="#c05f12" stroke-width="3"/>
+<text x="554" y="746.56" font-size="26" font-weight="800" text-anchor="start" fill="#c05f12">Faciès I · épandage fluvioglaciaire</text>
+<text x="554" y="778.56" font-size="18" font-weight="400" text-anchor="start" fill="#5b6b73">Épaisse accumulation de graviers et de sables laissée</text>
+<text x="554" y="801.9599999999999" font-size="18" font-weight="400" text-anchor="start" fill="#5b6b73">par les eaux de fonte du glacier Chaudière, au fond</text>
+<text x="554" y="825.3599999999999" font-size="18" font-weight="400" text-anchor="start" fill="#5b6b73">de la vallée enfouie de la Coaticook. Graviers grossiers</text>
+<text x="554" y="848.76" font-size="18" font-weight="400" text-anchor="start" fill="#5b6b73">en haut, sables et graviers lités en bas.</text>
+<text x="554" y="872.16" font-size="18" font-weight="400" text-anchor="start" fill="#5b6b73">Avec Tomifobia et Niger, c'est l'un des premiers sites</text>
+<text x="554" y="895.56" font-size="18" font-weight="400" text-anchor="start" fill="#5b6b73">où ces sédiments sont reconnus dans le bassin de la</text>
+<text x="554" y="918.9599999999999" font-size="18" font-weight="400" text-anchor="start" fill="#5b6b73">Saint-François.</text>
+<rect x="60" y="1140" width="46" height="30" fill="url(#till)" stroke="#1d2b33" stroke-width="1.2"/>
+<text x="120" y="1162" font-size="19" font-weight="400" text-anchor="start" fill="#1d2b33">Till</text>
+<rect x="410" y="1140" width="46" height="30" fill="url(#varves)" stroke="#1d2b33" stroke-width="1.2"/>
+<text x="470" y="1162" font-size="19" font-weight="400" text-anchor="start" fill="#1d2b33">Rythmites (faciès I)</text>
+<rect x="760" y="1140" width="46" height="30" fill="url(#gravier)" stroke="#1d2b33" stroke-width="1.2"/>
+<text x="820" y="1162" font-size="19" font-weight="400" text-anchor="start" fill="#1d2b33">Graviers grossiers</text>
+<rect x="1110" y="1140" width="46" height="30" fill="url(#sablegravier)" stroke="#1d2b33" stroke-width="1.2"/>
+<text x="1170" y="1162" font-size="19" font-weight="400" text-anchor="start" fill="#1d2b33">Sables et graviers</text>
+<text x="60" y="1216" font-size="17" font-weight="400" text-anchor="start" fill="#5b6b73">Épaisseurs relatives : sur la figure d'origine, l'échelle verticale des colonnes est exagérée.</text>
+<text x="60" y="1242" font-size="17" font-weight="400" text-anchor="start" fill="#8a989f" font-style="italic">Redessiné d'après Caron (2013), figure 5.6, p. 265.</text>
+</svg>
