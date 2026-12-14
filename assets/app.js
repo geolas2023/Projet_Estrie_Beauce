@@ -224,8 +224,14 @@
       paint: { 'line-color': '#c800c8', 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 0.8, 14, 2.2] } });
 
     map.addLayer({ id: 'quat-hover', type: 'line', source: 'quat',
-      paint: { 'line-color': '#ffffff', 'line-width': ['case', ['boolean', ['feature-state', 'hover'], false], 2.5, 0],
-        'line-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 1, 0] } });
+      // Surbrillance discrète : contour fin et semi-transparent (les grands polygones comme Tc ont des centaines de trous)
+      layout: { 'line-join': 'round' },
+      paint: { 'line-color': '#ffffff',
+        'line-width': ['interpolate', ['linear'], ['zoom'],
+          8, ['case', ['boolean', ['feature-state', 'hover'], false], 0.6, 0],
+          12, ['case', ['boolean', ['feature-state', 'hover'], false], 1, 0],
+          16, ['case', ['boolean', ['feature-state', 'hover'], false], 1.6, 0]],
+        'line-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 0.55, 0] } });
 
     map.addLayer({ id: 'quat-sel', type: 'line', source: 'quat',
       paint: { 'line-color': '#f23500', 'line-width': ['case', ['boolean', ['feature-state', 'sel'], false], 3.2, 0],
