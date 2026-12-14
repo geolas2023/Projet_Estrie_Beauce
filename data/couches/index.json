@@ -1,8 +1,33 @@
 {
- "relief": { "url": "https://pub-4534dedc34e5483588ae8f112f2c23ae.r2.dev/lidar/relief_lidar.pmtiles", "bounds": [-72.802364, 44.989155, -70.248432, 46.273818], "source": "LiDAR © MRNF Québec (Forêt ouverte)" },
- "mnt": { "url": "https://pub-4534dedc34e5483588ae8f112f2c23ae.r2.dev/lidar/mnt_lidar.pmtiles", "bounds": [-72.802364, 44.989155, -70.248432, 46.273818], "source": "LiDAR © MRNF Québec (Forêt ouverte)",
-   "legende": ["20 m", "300", "600", "900", "1200 m"],
-   "degrade": "linear-gradient(90deg, #1a9850 0%, #66bd63 11%, #a6d96a 19.5%, #d9ef8b 28%, #fee08b 36.4%, #fdae61 49.2%, #f46d43 61.9%, #a50026 74.6%, #f7f7f7 100%)" }, "fichiers": [],
+ "relief": {
+  "url": "https://pub-4534dedc34e5483588ae8f112f2c23ae.r2.dev/lidar/relief_lidar.pmtiles",
+  "bounds": [
+   -72.802364,
+   44.989155,
+   -70.248432,
+   46.273818
+  ],
+  "source": "LiDAR © MRNF Québec (Forêt ouverte)"
+ },
+ "mnt": {
+  "url": "https://pub-4534dedc34e5483588ae8f112f2c23ae.r2.dev/lidar/mnt_lidar.pmtiles",
+  "bounds": [
+   -72.802364,
+   44.989155,
+   -70.248432,
+   46.273818
+  ],
+  "source": "LiDAR © MRNF Québec (Forêt ouverte)",
+  "legende": [
+   "20 m",
+   "300",
+   "600",
+   "900",
+   "1200 m"
+  ],
+  "degrade": "linear-gradient(90deg, #1a9850 0%, #66bd63 11%, #a6d96a 19.5%, #d9ef8b 28%, #fee08b 36.4%, #fdae61 49.2%, #f46d43 61.9%, #a50026 74.6%, #f7f7f7 100%)"
+ },
+ "fichiers": [],
  "forages": [
   {
    "id": "paces_consultants",
@@ -64,6 +89,59 @@
    "geojson": "forages_shilts.geojson",
    "n": 77,
    "actif": true
+  },
+  {
+   "id": "these_theses",
+   "fiche": "these",
+   "nom": "Coupes et forages — thèses et rapports",
+   "org": "Compilation O. Caron (Caron 2012, LaRocque 1999, McDonald 1967, Parent 1987, GM 45375)",
+   "couleur": "#6d4c41",
+   "geojson": "forages_these.geojson",
+   "filtre": [
+    "src_code",
+    "theses"
+   ],
+   "n": 132,
+   "actif": true
+  },
+  {
+   "id": "these_hydro",
+   "fiche": "these",
+   "nom": "Forages hydrogéologiques — McCormack, Simard, MENV/MDDEP",
+   "org": "Compilation O. Caron (rapports 1970-1990)",
+   "couleur": "#00897b",
+   "geojson": "forages_these.geojson",
+   "filtre": [
+    "src_code",
+    "hydro"
+   ],
+   "n": 1237,
+   "actif": true
+  },
+  {
+   "id": "these_mtq",
+   "fiche": "these",
+   "nom": "Sondages géotechniques du MTQ",
+   "org": "Ministère des Transports (BDG, FORLOG, GEOTEC), compilation O. Caron",
+   "couleur": "#5c6bc0",
+   "geojson": "forages_these.geojson",
+   "filtre": [
+    "src_code",
+    "mtq"
+   ],
+   "n": 1089,
+   "actif": true
+  },
+  {
+   "id": "usa",
+   "fiche": "usa",
+   "nom": "Puits du Vermont et du Maine",
+   "org": "Vermont ANR, Maine Geological Survey",
+   "couleur": "#7f8c8d",
+   "pmtiles": "usa",
+   "full": "usa",
+   "n": 14284,
+   "actif": false
   }
  ]
 }

@@ -243,6 +243,7 @@
         ids.push('f-' + f.id);
         pointLayers[f.id] = ids;
       }
+      window.atlasForages = { liste: FORAGES, couches: pointLayers };   // pour l'outil de coupe (coupe.js)
       const tous = () => Object.values(pointLayers).flat();
       const majStyle = () => {
         for (const f of FORAGES) for (const id of pointLayers[f.id]) {
@@ -423,6 +424,29 @@
       return `<div class="pop-head"><div class="pop-sw" style="background:${s.couleur};border-radius:50%"></div>
         <div><div class="pop-code" style="font-size:17px">${esc(p.ref || s.nom)}</div><div class="pop-fam">${esc(s.nom)}${n > 1 ? ` · ${n} points ici` : ''}</div></div></div>
         <div class="pop-body" style="max-height:60vh;overflow:auto">${cs ? '<div class="pop-hist-t">Log stratigraphique</div>' + journalCodes(cs, +p.prof_strat || 0) : '<p class="muted">Pas de stratigraphie pour ce point.</p>'}
+        <table style="margin-top:8px">${rows}</table></div>`;
+    } else if (s.fiche === 'these' || s.fiche === 'usa') {
+      const T = (t) => `<tr><td colspan="2" class="pop-hist-t" style="padding-top:8px">${t}</td></tr>`;
+      const J = (k) => { try { return p[k] ? JSON.parse(p[k]) : null; } catch (e) { return null; } };
+      const cs = J('strat_json'), co = J('strat_orig_json');
+      const fond = Math.max(+p.prof || 0, +p.tot || 0);
+      if (s.fiche === 'these') {
+        rows = L('Forage / coupe', p.ref) + L('Identifiant', p.id_coupe) + L('Localisation', p.localisation) + L('Année', p.annee) + L('Date', D(p.date)) +
+          T('Forage') + L('Méthode', p.methode) + L('Épaisseur totale décrite', p.tot, ' m') + L('Profondeur', p.prof, ' m') + L('Roc atteint', p.roc) +
+          L('Profondeur du roc', p.prof_roc, ' m') + L('Altitude', p.altitude, ' m') + L('Niveau d\'eau', p.niveau, ' m') + L('Débit d\'essai', p.debit, ' m³/j') +
+          T('Source') + L('Source', p.source) + L('Code de la source', p.source_code) + L('Compilation', p.compil) + L('Log', p.interp) +
+          L('Description d\'origine', p.source_orig) + L('Feuillet SNRC', p.feuillet) +
+          L('UTM NAD83 (fuseau ' + (p.fuseau ?? '?') + ')', p.x_utm != null && p.y_utm != null ? `${ni.format(Math.round(p.x_utm))}, ${ni.format(Math.round(p.y_utm))}` : null) + L('Notes', p.notes) +
+          `<tr><td colspan="2" class="muted">Données du dossier FORAGES_DATAS (thèse de doctorat d'O. Caron). Log interprété : épaisseur de chaque unité CGC empilée dans l'ordre stratigraphique. Description d'origine : matériaux du rapport, classés par mots clés.</td></tr>`;
+      } else {
+        rows = L('Puits', p.ref) + L('Localité', p.localisation) + L('Date', D(p.date)) + L('Profondeur', p.prof, ' m') + L('Épaisseur des dépôts meubles', p.prof_roc, ' m') +
+          L('Niveau statique', p.niveau, ' m') + L('Tubage', p.tubage, ' m') + L('Débit', p.debit_gpm, ' gal US/min') + L('Usage', p.usage) + L('Type', p.type) + L('Méthode', p.methode) +
+          T('Source') + L('Base de données', p.source) + `<tr><td colspan="2" class="muted">Profondeurs converties de pieds en mètres.</td></tr>`;
+      }
+      return `<div class="pop-head"><div class="pop-sw" style="background:${s.couleur};border-radius:50%"></div>
+        <div><div class="pop-code" style="font-size:17px">${esc(p.ref || s.nom)}</div><div class="pop-fam">${esc(s.nom)}${n > 1 ? ` · ${n} points ici` : ''}</div></div></div>
+        <div class="pop-body" style="max-height:60vh;overflow:auto">${cs ? '<div class="pop-hist-t">Log stratigraphique</div>' + journalCodes(cs, fond) : '<p class="muted">Pas de log pour ce point.</p>'}
+        ${co ? '<div class="pop-hist-t" style="margin-top:10px">Description d\'origine</div>' + journalCodes(co, fond) : ''}
         <table style="margin-top:8px">${rows}</table></div>`;
     } else if (s.id === 'affleurements') {
       rows = L('Type', p.type) + L('Formation', p.formation) + L('Identifiant', p.id);
