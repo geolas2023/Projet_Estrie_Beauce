@@ -61,7 +61,6 @@ diapos = [
    src("figure 1.15", 36, " (modifiée de McDonald et Shilts, 1971)")]},
 
  {"titre": "Deux niveaux de lac : 370 m puis 430 m",
-  "image": G + "f1-12_phases_370_430.webp",
   "texte": [
    "Phase basse, vers 370 ± 5 m : le glacier est au plus loin de son recul. Le lac se vide par les cols les plus bas, vers l'est (lac Fortin–lac Joli, lac Veilleux, rivières Famine et Daaquam vers le fleuve Saint-Jean).",
    "Phase haute, vers 430 m : le glacier avance de nouveau, bouche les exutoires bas, et le niveau monte d'environ 50 m. L'eau passe alors par les cols de 430 m au sud de Woburn. Le delta de Lac-Drolet est noyé.",
@@ -69,7 +68,6 @@ diapos = [
    src("figure 1.12", 32, " (modifiée de Shilts, 1981)")]},
 
  {"titre": "La coupe type de Gayhurst",
-  "image": G + "f2-30_localisation_coupe_type.webp",
   "texte": [
    "La coupe type est sur la rive ouest de la rivière Chaudière, dans l'ancien canton de Saint-Samuel-de-Gayhurst, près d'un petit barrage hydroélectrique abandonné dans les années 1950. Elle est à 403 m d'altitude, fait environ 200 m de long et 40 m de haut.",
    "Les forages faits sur le site du barrage (Shilts, 1981) ont permis de compter de 3 500 à 4 000 couplets de varves : si ces couplets sont annuels, le lac a duré au moins 3 500 ans.",

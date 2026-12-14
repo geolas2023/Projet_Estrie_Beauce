@@ -27,16 +27,13 @@ FIGURES = {
     36: (212, 530, 'f1-1_localisation', 'carte'),
     58: (150, 620, 'f1-8_coupe_synthese', 'trait'),
     59: (130, 780, 't1-1_unites', 'trait'),
-    65: (95, 625, 'f1-12_phases_370_430', 'carte'),
     69: (95, 554, 'f1-15_lac_gayhurst_370', 'carte'),
     89: (95, 672, 'f2-1_formations_superficielles', 'carte'),
     141: (52, 606, 'f2-27_coupe_new_mexico', 'carte'),
     142: (95, 623, 'f2-28_photos_new_mexico', 'photo'),
-    148: (155, 657, 'f2-30_localisation_coupe_type', 'carte'),
     150: (60, 621, 'f2-31_photos_coupe_type', 'photo'),
     151: (95, 563, 'f2-32_log_coupe_type', 'trait'),
     157: (171, 649, 'f2-35_photos_moe_m', 'photo'),
-    176: (348, 679, 'f2-46_trois_facies', 'photo'),
     207: (60, 676, 'f3-9_isopaque', 'carte'),
     240: (95, 624, 'f4-1_extension_max', 'carte'),
     297: (60, 620, 'f5-5_localisation_coupes', 'carte'),
@@ -45,8 +42,6 @@ FIGURES = {
     310: (60, 689, 'f5-12_epaisseur_pre_lennoxville', 'carte'),
     312: (60, 668, 'f5-14_coupe_schematique', 'trait'),
     315: (95, 634, 'f5-15_cadre_ages_irsl', 'trait'),
-    319: (95, 629, 'f5-16_paleogeographie', 'carte'),
-    320: (357, 676, 'f5-17_exutoires', 'carte'),
 }
 
 
