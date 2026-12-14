@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1700" width="1500" height="1700" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" fill="#1d2b33">
+<defs>
+  <pattern id="till" width="34" height="30" patternUnits="userSpaceOnUse">
+    <rect width="34" height="30" fill="#fff"/>
+    <path d="M6 12 l5 -8 l5 8 z M22 27 l5 -8 l5 8 z" fill="none" stroke="#1d2b33" stroke-width="1.4"/>
+  </pattern>
+  <pattern id="tillgris" width="34" height="30" patternUnits="userSpaceOnUse">
+    <rect width="34" height="30" fill="#f1f3f4"/>
+    <path d="M6 12 l5 -8 l5 8 z M22 27 l5 -8 l5 8 z" fill="#5b6b73" stroke="#5b6b73" stroke-width="1"/>
+  </pattern>
+  <pattern id="tillnoir" width="34" height="30" patternUnits="userSpaceOnUse">
+    <rect width="34" height="30" fill="#eceff1"/>
+    <path d="M6 12 l5 -8 l5 8 z M22 27 l5 -8 l5 8 z" fill="#1d2b33"/>
+  </pattern>
+  <pattern id="sable" width="14" height="14" patternUnits="userSpaceOnUse">
+    <rect width="14" height="14" fill="#fbf6e6"/>
+    <circle cx="3" cy="4" r="1.1" fill="#5b6b73"/><circle cx="10" cy="10" r="1.1" fill="#5b6b73"/>
+  </pattern>
+  <pattern id="sablelamine" width="18" height="16" patternUnits="userSpaceOnUse">
+    <rect width="18" height="16" fill="#fbf6e6"/>
+    <circle cx="4" cy="4" r="1.1" fill="#5b6b73"/><circle cx="13" cy="4" r="1.1" fill="#5b6b73"/>
+    <path d="M1 11 h7 M10 11 h7" stroke="#5b6b73" stroke-width="1.2"/>
+  </pattern>
+  <pattern id="sabledeforme" width="46" height="40" patternUnits="userSpaceOnUse">
+    <rect width="46" height="40" fill="#fbf6e6"/>
+    <circle cx="6" cy="6" r="1.2" fill="#1d2b33"/><circle cx="30" cy="22" r="1.2" fill="#1d2b33"/><circle cx="16" cy="34" r="1.2" fill="#1d2b33"/>
+    <path d="M4 22 q6 -9 12 -2 M26 8 q5 8 12 1 M32 34 q4 -6 10 -1" fill="none" stroke="#1d2b33" stroke-width="1.3"/>
+  </pattern>
+  <pattern id="sablejaune" width="14" height="14" patternUnits="userSpaceOnUse">
+    <rect width="14" height="14" fill="#f4e04d"/>
+    <circle cx="3" cy="4" r="1.1" fill="#1d2b33"/><circle cx="10" cy="10" r="1.1" fill="#1d2b33"/>
+  </pattern>
+  <pattern id="varves" width="20" height="7" patternUnits="userSpaceOnUse">
+    <rect width="20" height="7" fill="#3346a8"/>
+    <path d="M0 2 h20" stroke="#9fb0ff" stroke-width="1.2"/>
+  </pattern>
+  <pattern id="varvesf3" width="20" height="6" patternUnits="userSpaceOnUse">
+    <rect width="20" height="6" fill="#6b3fa0"/>
+    <path d="M0 2 h20" stroke="#cdb5f0" stroke-width="1"/>
+  </pattern>
+  <pattern id="varvesgris" width="20" height="7" patternUnits="userSpaceOnUse">
+    <rect width="20" height="7" fill="#eef0f7"/>
+    <path d="M0 2 h20" stroke="#5b6b73" stroke-width="1.2"/>
+  </pattern>
+  <pattern id="memph" width="20" height="9" patternUnits="userSpaceOnUse">
+    <rect width="20" height="9" fill="#d9d3ec"/>
+    <path d="M0 3 h20" stroke="#8f86b8" stroke-width="1.1"/>
+  </pattern>
+  <pattern id="gravier" width="26" height="22" patternUnits="userSpaceOnUse">
+    <rect width="26" height="22" fill="#e07b2a"/>
+    <ellipse cx="6" cy="6" rx="3.6" ry="2.6" fill="none" stroke="#5a2a07" stroke-width="1.3"/>
+    <ellipse cx="18" cy="15" rx="3" ry="2.2" fill="none" stroke="#5a2a07" stroke-width="1.3"/>
+    <circle cx="19" cy="4" r="1.2" fill="#5a2a07"/><circle cx="7" cy="17" r="1.2" fill="#5a2a07"/>
+  </pattern>
+  <pattern id="sablegravier" width="26" height="22" patternUnits="userSpaceOnUse">
+    <rect width="26" height="22" fill="#f4b27a"/>
+    <circle cx="5" cy="5" r="1.1" fill="#5a2a07"/><circle cx="14" cy="9" r="1.1" fill="#5a2a07"/><circle cx="22" cy="4" r="1.1" fill="#5a2a07"/>
+    <ellipse cx="9" cy="17" rx="2.6" ry="1.9" fill="none" stroke="#5a2a07" stroke-width="1.2"/>
+    <circle cx="20" cy="17" r="1.1" fill="#5a2a07"/>
+  </pattern>
+  <pattern id="graviergris" width="26" height="22" patternUnits="userSpaceOnUse">
+    <rect width="26" height="22" fill="#cfe3c4"/>
+    <ellipse cx="6" cy="6" rx="3.6" ry="2.6" fill="none" stroke="#3f5a33" stroke-width="1.2"/>
+    <circle cx="19" cy="14" r="1.2" fill="#3f5a33"/><circle cx="9" cy="17" r="1.1" fill="#3f5a33"/>
+  </pattern>
+  <pattern id="graviersable" width="26" height="22" patternUnits="userSpaceOnUse">
+    <rect width="26" height="22" fill="#f3e3c3"/>
+    <ellipse cx="7" cy="7" rx="3.4" ry="2.4" fill="none" stroke="#7a5a22" stroke-width="1.2"/>
+    <circle cx="19" cy="15" r="1.2" fill="#7a5a22"/>
+  </pattern>
+  <pattern id="eboulis" width="12" height="12" patternUnits="userSpaceOnUse">
+    <rect width="12" height="12" fill="#f3f3f3"/>
+    <path d="M0 12 L12 0" stroke="#b5bcc0" stroke-width="1.2"/>
+  </pattern>
+  <pattern id="roc" width="16" height="16" patternUnits="userSpaceOnUse">
+    <rect width="16" height="16" fill="#c9c9c9"/>
+    <path d="M0 16 L16 0 M-4 4 L4 -4 M12 20 L20 12" stroke="#8e8e8e" stroke-width="1.4"/>
+  </pattern>
+  <pattern id="tourbe" width="14" height="8" patternUnits="userSpaceOnUse">
+    <rect width="14" height="8" fill="#5b4636"/><path d="M0 4 h6" stroke="#8c7563" stroke-width="1.5"/>
+  </pattern>
+</defs>
+<rect width="1500" height="1700" fill="#fff"/>
+<text x="60" y="70" font-size="40" font-weight="800" text-anchor="start" fill="#1d2b33">La coupe type de la Formation de Gayhurst</text>
+<text x="60" y="112" font-size="21" font-weight="400" text-anchor="start" fill="#5b6b73">Rive ouest de la rivière Chaudière, près de Lac-Drolet et de Saint-Samuel-de-Gayhurst · sommet vers 403 m</text>
+<line x1="312" y1="200.0" x2="326" y2="200.0" stroke="#1d2b33" stroke-width="1.5"/>
+<text x="304" y="207.0" font-size="19" font-weight="600" text-anchor="end" fill="#1d2b33">0</text>
+<line x1="312" y1="330.0" x2="326" y2="330.0" stroke="#1d2b33" stroke-width="1.5"/>
+<text x="304" y="337.0" font-size="19" font-weight="600" text-anchor="end" fill="#1d2b33">5</text>
+<line x1="312" y1="460.0" x2="326" y2="460.0" stroke="#1d2b33" stroke-width="1.5"/>
+<text x="304" y="467.0" font-size="19" font-weight="600" text-anchor="end" fill="#1d2b33">10</text>
+<line x1="312" y1="590.0" x2="326" y2="590.0" stroke="#1d2b33" stroke-width="1.5"/>
+<text x="304" y="597.0" font-size="19" font-weight="600" text-anchor="end" fill="#1d2b33">15</text>
+<line x1="312" y1="720.0" x2="326" y2="720.0" stroke="#1d2b33" stroke-width="1.5"/>
+<text x="304" y="727.0" font-size="19" font-weight="600" text-anchor="end" fill="#1d2b33">20</text>
+<line x1="312" y1="850.0" x2="326" y2="850.0" stroke="#1d2b33" stroke-width="1.5"/>
+<text x="304" y="857.0" font-size="19" font-weight="600" text-anchor="end" fill="#1d2b33">25</text>
+<line x1="312" y1="980.0" x2="326" y2="980.0" stroke="#1d2b33" stroke-width="1.5"/>
+<text x="304" y="987.0" font-size="19" font-weight="600" text-anchor="end" fill="#1d2b33">30</text>
+<line x1="312" y1="1110.0" x2="326" y2="1110.0" stroke="#1d2b33" stroke-width="1.5"/>
+<text x="304" y="1117.0" font-size="19" font-weight="600" text-anchor="end" fill="#1d2b33">35</text>
+<line x1="312" y1="1240.0" x2="326" y2="1240.0" stroke="#1d2b33" stroke-width="1.5"/>
+<text x="304" y="1247.0" font-size="19" font-weight="600" text-anchor="end" fill="#1d2b33">40</text>
+<line x1="312" y1="1370.0" x2="326" y2="1370.0" stroke="#1d2b33" stroke-width="1.5"/>
+<text x="304" y="1377.0" font-size="19" font-weight="600" text-anchor="end" fill="#1d2b33">45</text>
+<line x1="326" y1="200" x2="326" y2="1448.0" stroke="#1d2b33" stroke-width="1.5"/>
+<text transform="translate(130,824.0) rotate(-90)" font-size="20" font-weight="600" text-anchor="middle">Profondeur sous le sommet (m)</text>
+<rect x="330" y="200.0" width="150" height="260.0" fill="url(#tillgris)" stroke="#1d2b33" stroke-width="1.4"/>
+<rect x="330" y="460.0" width="150" height="65.0" fill="url(#varvesf3)" stroke="#1d2b33" stroke-width="1.4"/>
+<rect x="330" y="525.0" width="150" height="114.4" fill="url(#varvesf3)" stroke="#1d2b33" stroke-width="1.4"/>
+<rect x="330" y="639.4" width="150" height="184.6" fill="url(#sablejaune)" stroke="#1d2b33" stroke-width="1.4"/>
+<rect x="330" y="824.0" width="150" height="390.0" fill="url(#sablejaune)" stroke="#1d2b33" stroke-width="1.4"/>
+<rect x="330" y="1214.0" width="150" height="119.6" fill="url(#eboulis)" stroke="#1d2b33" stroke-width="1.4"/>
+<rect x="330" y="1333.6" width="150" height="114.4" fill="url(#varves)" stroke="#1d2b33" stroke-width="1.4"/>
+<path d="M336 1232.0 q37.5 -22 75.0 0 t63.0 0" fill="none" stroke="#1d2b33" stroke-width="1.6"/>
+<path d="M336 1256.0 q37.5 -22 75.0 0 t63.0 0" fill="none" stroke="#1d2b33" stroke-width="1.6"/>
+<path d="M336 1280.0 q37.5 -22 75.0 0 t63.0 0" fill="none" stroke="#1d2b33" stroke-width="1.6"/>
+<path d="M336 1304.0 q37.5 -22 75.0 0 t63.0 0" fill="none" stroke="#1d2b33" stroke-width="1.6"/>
+<ellipse cx="382.5" cy="1370.0" rx="10" ry="5" fill="#1d2b33"/>
+<ellipse cx="382.5" cy="1416.8" rx="10" ry="5" fill="#1d2b33"/>
+<path d="M494 1452.0 l10 0 l-5 9 z" fill="#1d2b33"/>
+<text x="512" y="1461.0" font-size="17" font-weight="500" text-anchor="start" fill="#5b6b73">niveau bas de la rivière Chaudière</text>
+<circle cx="397.5" cy="696.6" r="10" fill="#c0392b" stroke="#fff" stroke-width="2.5"/>
+<line x1="397.5" y1="696.6" x2="316" y2="696.6" stroke="#c0392b" stroke-width="2.2"/>
+<text x="308" y="688.6" font-size="17" font-weight="700" text-anchor="end" fill="#9b2c20">Datation IRSL</text>
+<text x="308" y="710.7" font-size="17" font-weight="700" text-anchor="end" fill="#9b2c20">45 ± 5 ka</text>
+<line x1="486" y1="203.0" x2="486" y2="457.0" stroke="#1d2b33" stroke-width="4"/>
+<text x="520" y="310.0" font-size="21" font-weight="800" text-anchor="start" fill="#1d2b33">Lentille de Drolet (Till de Lennoxville)</text>
+<text x="520" y="336.0" font-size="17" font-weight="400" text-anchor="start" fill="#5b6b73">Till très argileux mis en place par une avancée précoce</text>
+<text x="520" y="358.1" font-size="17" font-weight="400" text-anchor="start" fill="#5b6b73">de l'inlandsis ; fabrique vers le sud (Shilts, 1981).</text>
+<line x1="486" y1="463.0" x2="486" y2="636.4" stroke="#6b3fa0" stroke-width="4"/>
+<text x="520" y="518.7" font-size="21" font-weight="800" text-anchor="start" fill="#6b3fa0">Membre supérieur · faciès III</text>
+<text x="520" y="544.7" font-size="17" font-weight="400" text-anchor="start" fill="#5b6b73">Varves d'avancée glaciaire : couplets silt-argile qui</text>
+<text x="520" y="566.8000000000001" font-size="17" font-weight="400" text-anchor="start" fill="#5b6b73">s'épaississent vers le haut (0,5 à 3 cm), galets de</text>
+<text x="520" y="588.9000000000001" font-size="17" font-weight="400" text-anchor="start" fill="#5b6b73">délestage, quelques diatomées. Varves : 56 ± 6 ka.</text>
+<line x1="486" y1="642.4" x2="486" y2="1211.0" stroke="#a07800" stroke-width="4"/>
+<text x="520" y="873.6999999999999" font-size="21" font-weight="800" text-anchor="start" fill="#a07800">Membre deltaïque · faciès II</text>
+<text x="520" y="899.6999999999999" font-size="17" font-weight="400" text-anchor="start" fill="#5b6b73">Sables bien triés, gravier fin et sable grossier au</text>
+<text x="520" y="921.8" font-size="17" font-weight="400" text-anchor="start" fill="#5b6b73">sommet ; lits obliques inclinés vers le nord-est et</text>
+<text x="520" y="943.9" font-size="17" font-weight="400" text-anchor="start" fill="#5b6b73">l'est-nord-est ; paléocourants vers le nord.</text>
+<text x="520" y="965.9999999999999" font-size="17" font-weight="400" text-anchor="start" fill="#5b6b73">Delta construit par une paléo-Chaudière dans le</text>
+<text x="520" y="988.0999999999999" font-size="17" font-weight="400" text-anchor="start" fill="#5b6b73">lac, vers 370 m (phase basse).</text>
+<line x1="486" y1="1217.0" x2="486" y2="1330.6" stroke="#5b6b73" stroke-width="4"/>
+<text x="520" y="1264.8" font-size="21" font-weight="800" text-anchor="start" fill="#5b6b73">Glissement</text>
+<text x="520" y="1290.8" font-size="17" font-weight="400" text-anchor="start" fill="#5b6b73">Sédiments plissés par un glissement sous-aquatique.</text>
+<line x1="486" y1="1336.6" x2="486" y2="1445.0" stroke="#3346a8" stroke-width="4"/>
+<text x="520" y="1370.8" font-size="21" font-weight="800" text-anchor="start" fill="#3346a8">Membre inférieur · faciès I</text>
+<text x="520" y="1396.8" font-size="17" font-weight="400" text-anchor="start" fill="#5b6b73">Couplets silt-argile laminés avec concrétions ;</text>
+<text x="520" y="1418.8999999999999" font-size="17" font-weight="400" text-anchor="start" fill="#5b6b73">jusqu'à 25 m d'épaisseur dans les forages voisins.</text>
+<text x="1080" y="180" font-size="20" font-weight="800" text-anchor="start" fill="#1d2b33">Granulométrie (%)</text>
+
+<text x="1080" y="220" font-size="16" font-weight="700" text-anchor="start" fill="#5b6b73">Lentille de Drolet</text>
+<text x="1080" y="249" font-size="15" font-weight="500" text-anchor="start" fill="#1d2b33">Argile</text>
+<rect x="1142" y="238" width="105.8" height="12" fill="#1d2b33" rx="1"/>
+<text x="1253.82" y="249" font-size="12" font-weight="600" text-anchor="start" fill="#1d2b33">41</text>
+<text x="1080" y="275" font-size="15" font-weight="500" text-anchor="start" fill="#1d2b33">Silt</text>
+<rect x="1142" y="264" width="149.5" height="12" fill="#1d2b33" rx="1"/>
+<text x="1297.5" y="275" font-size="12" font-weight="600" text-anchor="start" fill="#1d2b33">58</text>
+<text x="1080" y="301" font-size="15" font-weight="500" text-anchor="start" fill="#1d2b33">Sable</text>
+<rect x="1142" y="290" width="4.4" height="12" fill="#1d2b33" rx="1"/>
+<text x="1152.42" y="301" font-size="12" font-weight="600" text-anchor="start" fill="#1d2b33">2</text>
+<text x="1080" y="390" font-size="16" font-weight="700" text-anchor="start" fill="#5b6b73">Varves du membre supérieur</text>
+<text x="1080" y="426" font-size="15" font-weight="500" text-anchor="start" fill="#1d2b33">Argile</text>
+<rect x="1142" y="408" width="195.3" height="12" fill="#3346a8" rx="1"/>
+<text x="1343.26" y="419" font-size="12" font-weight="600" text-anchor="start" fill="#3346a8">75</text>
+<rect x="1142" y="422" width="174.7" height="12" fill="#c0392b" rx="1"/>
+<text x="1322.72" y="433" font-size="12" font-weight="600" text-anchor="start" fill="#c0392b">67</text>
+<text x="1080" y="466" font-size="15" font-weight="500" text-anchor="start" fill="#1d2b33">Silt</text>
+<rect x="1142" y="448" width="64.5" height="12" fill="#3346a8" rx="1"/>
+<text x="1212.48" y="459" font-size="12" font-weight="600" text-anchor="start" fill="#3346a8">25</text>
+<rect x="1142" y="462" width="85.0" height="12" fill="#c0392b" rx="1"/>
+<text x="1233.02" y="473" font-size="12" font-weight="600" text-anchor="start" fill="#c0392b">33</text>
+<text x="1080" y="506" font-size="15" font-weight="500" text-anchor="start" fill="#1d2b33">Sable</text>
+<rect x="1142" y="488" width="1.5" height="12" fill="#3346a8" rx="1"/>
+<text x="1148.26" y="499" font-size="12" font-weight="600" text-anchor="start" fill="#3346a8">&lt; 1</text>
+<rect x="1142" y="502" width="1.5" height="12" fill="#c0392b" rx="1"/>
+<text x="1148.26" y="513" font-size="12" font-weight="600" text-anchor="start" fill="#c0392b">&lt; 1</text>
+<rect x="1080" y="528" width="14" height="14" fill="#3346a8"/>
+<text x="1100" y="540" font-size="14" font-weight="400" text-anchor="start" fill="#1d2b33">lits d'hiver</text>
+<rect x="1230" y="528" width="14" height="14" fill="#c0392b"/>
+<text x="1250" y="540" font-size="14" font-weight="400" text-anchor="start" fill="#1d2b33">lits d'été</text>
+<text x="1080" y="730" font-size="20" font-weight="800" text-anchor="start" fill="#1d2b33">Paléocourants du delta (N = 9)</text>
+<circle cx="1180" cy="860" r="30" fill="none" stroke="#8a989f" stroke-width="1"/>
+<circle cx="1180" cy="860" r="60" fill="none" stroke="#8a989f" stroke-width="1"/>
+<circle cx="1180" cy="860" r="90" fill="none" stroke="#8a989f" stroke-width="1"/>
+<line x1="1080" y1="860" x2="1280" y2="860" stroke="#8a989f"/><line x1="1180" y1="760" x2="1180" y2="960" stroke="#8a989f"/>
+<path d="M1180 860 L1149.2 775.4 A90 90 0 0 1 1218.0 778.4 Z" fill="#3346a8" opacity="0.25"/>
+<line x1="1180" y1="860" x2="1180" y2="778" stroke="#3346a8" stroke-width="5"/><path d="M1169 784 l11 -22 l11 22 z" fill="#3346a8"/>
+<text x="1180" y="756" font-size="17" font-weight="800" text-anchor="middle" fill="#1d2b33">N</text>
+<text x="1080" y="990.0" font-size="15" font-weight="400" text-anchor="start" fill="#5b6b73">Mesures entre le nord-nord-ouest et le nord-nord-est :</text>
+<text x="1080" y="1009.5" font-size="15" font-weight="400" text-anchor="start" fill="#5b6b73">la paléo-Chaudière coulait vers le nord, comme aujourd'hui.</text>
+<rect x="60" y="1580" width="46" height="30" fill="url(#tillgris)" stroke="#1d2b33" stroke-width="1.2"/>
+<text x="118" y="1602" font-size="18" font-weight="400" text-anchor="start" fill="#1d2b33">Till</text>
+<rect x="410" y="1580" width="46" height="30" fill="url(#varvesf3)" stroke="#1d2b33" stroke-width="1.2"/>
+<text x="468" y="1602" font-size="18" font-weight="400" text-anchor="start" fill="#1d2b33">Varves (faciès III)</text>
+<rect x="760" y="1580" width="46" height="30" fill="url(#sablejaune)" stroke="#1d2b33" stroke-width="1.2"/>
+<text x="818" y="1602" font-size="18" font-weight="400" text-anchor="start" fill="#1d2b33">Sable deltaïque (faciès II)</text>
+<rect x="1110" y="1580" width="46" height="30" fill="url(#varves)" stroke="#1d2b33" stroke-width="1.2"/>
+<text x="1168" y="1602" font-size="18" font-weight="400" text-anchor="start" fill="#1d2b33">Couplets silt-argile (faciès I)</text>
+<text x="60" y="1656" font-size="17" font-weight="400" text-anchor="start" fill="#5b6b73">Pourcentages de granulométrie repris de la figure d'origine ; la rosace des paléocourants y est résumée par son secteur dominant.</text>
+<text x="60" y="1682" font-size="17" font-weight="400" text-anchor="start" fill="#8a989f" font-style="italic">Redessiné d'après Caron (2013), figure 2.32, p. 118 (d'après Shilts, 1981, et cette étude).</text>
+</svg>
