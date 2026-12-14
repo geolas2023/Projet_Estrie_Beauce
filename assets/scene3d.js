@@ -1114,7 +1114,7 @@ const forGrp = new THREE.Group(); terrain.add(forGrp);
 const geoCyl = new THREE.CylinderGeometry(1, 1, 1, 10, 1).translate(0, -0.5, 0);        // du haut (y = 0) au bas (y = -1)
 const matFor = new THREE.MeshLambertMaterial({ clippingPlanes: planes });
 const BAS = new THREE.Vector3(0, -1, 0);
-const DEF_ON = { paces_consultants: true, paces_mrn: true, shilts_cgc: true, sigeom: true, sih: false };
+const DEF_ON = { paces_consultants: true, paces_mrn: true, shilts_cgc: true, sigeom: true, sih: false, these_theses: true, these_hydro: true, these_mtq: true, usa: false };
 function dirForage(f) {                                          // direction du trou (repère de la scène : X est, Y haut, Z sud)
   if (f.az == null || f.pl == null) return BAS;
   const a = f.az * Math.PI / 180, p = f.pl * Math.PI / 180;

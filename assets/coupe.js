@@ -311,6 +311,49 @@
 
   window.Coupe = { mtm8, grilles, profil, profilHR, index10, tuile10, ech10, T10URL, ouvrir, fermer, aideTrace, echant: (w, x, y) => echant(G[w], x, y), couleurs: C };
 
+  /* ---------- Forages projetés sur la coupe de la carte 2D (data/3d/forages_3d.json, mêmes données que la 3D) ---------- */
+  const FOR_DIST = 300;                                          // distance maximale à la ligne de coupe (m)
+  const FOR_MAP = { sih: 'sih_puits' };                          // id de la source 3D -> id de la couche de la carte
+  let FOR2 = null;
+  const chargerForages2D = () => FOR2 || (FOR2 = fetch(BASE + 'forages_3d.json?v=' + V).then((r) => (r.ok ? r.json() : null)).then((d) => {
+    if (!d) return null;
+    d.pts = d.f.map((f) => { const [x, y] = mtm8(f[1], f[2]); return { s: f[0], x, y, pl: f[5], ref: f[6], segs: f[7] }; });
+    return d;
+  }).catch(() => null));
+  function forageVisible(map, sid) {                             // suit les cases à cocher de l'onglet Forages
+    const A = window.atlasForages; if (!A) return true;
+    const ids = A.couches[FOR_MAP[sid] || sid]; if (!ids) return false;
+    return ids.some((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
+  }
+  async function foragesPres(map, mt, P) {
+    const d = await chargerForages2D(); if (!d) return null;
+    const on = d.sources.map((s) => forageVisible(map, s.id));
+    const segL = []; let D = 0;
+    for (let k = 0; k < mt.length - 1; k++) { const [x0, y0] = mt[k], [x1, y1] = mt[k + 1], L = Math.hypot(x1 - x0, y1 - y0); segL.push([x0, y0, x1, y1, L, D]); D += L; }
+    const xs = mt.map((p) => p[0]), ys = mt.map((p) => p[1]);
+    const bx = [Math.min(...xs) - FOR_DIST, Math.max(...xs) + FOR_DIST, Math.min(...ys) - FOR_DIST, Math.max(...ys) + FOR_DIST];
+    const surf = (dd) => { let lo = 0, hi = P.d.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (P.d[m] <= dd) lo = m; else hi = m; }
+      const a = P.s[lo], b = P.s[hi]; if (Number.isNaN(a)) return b; if (Number.isNaN(b)) return a; const t = (dd - P.d[lo]) / ((P.d[hi] - P.d[lo]) || 1); return a + (b - a) * t; };
+    const out = [];
+    for (const f of d.pts) {
+      if (!on[f.s] || f.x < bx[0] || f.x > bx[1] || f.y < bx[2] || f.y > bx[3]) continue;
+      let best = null;
+      for (const [x0, y0, x1, y1, L, D0] of segL) {
+        if (!L) continue;
+        const t = Math.max(0, Math.min(1, ((f.x - x0) * (x1 - x0) + (f.y - y0) * (y1 - y0)) / (L * L)));
+        const dd = Math.hypot(f.x - (x0 + t * (x1 - x0)), f.y - (y0 + t * (y1 - y0)));
+        if (!best || dd < best.dist) best = { dist: dd, d: D0 + t * L };
+      }
+      if (!best || best.dist > FOR_DIST) continue;
+      const z = surf(best.d); if (!Number.isFinite(z)) continue;
+      const sin = f.pl != null ? Math.sin(f.pl * Math.PI / 180) : 1, s = d.sources[f.s], segs = [];
+      for (let k = 0; k < f.segs.length; k += 3) { const c = d.codes[f.segs[k + 2]] || ['?', '#cfd8dc', 'Non codé', '']; segs.push({ a: f.segs[k] * sin, b: f.segs[k + 1] * sin, col: c[1], lib: c[2], u: c[3] }); }
+      out.push({ d: best.d, dist: best.dist, z, ref: f.ref, src: s.nom, couleur: s.couleur, segs });
+    }
+    out.sort((a, b) => a.dist - b.dist);
+    return { liste: out.slice(0, 600), dist: FOR_DIST };
+  }
+
   /* ---------- Intégration à l'atlas 2D (MapLibre) ---------- */
   function atlas(map) {
     let actif = false, pts = [], btn, leg = null;
@@ -379,6 +422,7 @@
           const code = f && f.properties.CODE_CGC; return code ? { code, col: leg[code] || '#ccc' } : null;
         });
       }
+      P.forages = await foragesPres(map, mt, P);
       ouvrir(P, {
         onSurvol: (h) => { if (map.getSource('coupe-pt')) map.getSource('coupe-pt').setData(h && h.lon ? { type: 'Feature', geometry: { type: 'Point', coordinates: [h.lon, h.lat] } } : vide); },
         onFermer: () => { pts = []; majTrace(); map.getSource('coupe-pt') && map.getSource('coupe-pt').setData(vide); },

@@ -11,6 +11,7 @@ Projection des grilles 3D : **NAD83 SCRS / MTM 7 (EPSG:2949)** par défaut. Pour
 | Carte du Quaternaire | `data/carte_quaternaire.topojson` | Carte, onglet Légende | `tools/gpkg_vers_topojson.py` |
 | Légende CGC (couleurs, descriptions) | `data/legende.json` (déjà là) | Carte | à modifier seulement pour ajouter des codes |
 | Forages, sondages, observations | `data/couches/forages.pmtiles` + `data/couches/index.json` | Carte, onglet Forages | `tools/exporter_atlas.py` (QGIS) |
+| Forages de la thèse (FORAGES_DATAS) et puits du Vermont et du Maine | `data/couches/forages_these.geojson`, `usa.pmtiles` + `index.json` ; `data/3d/forages_3d.json` | Carte (onglet Forages, fiches, coupes) et 3D | `tools/forages_these_vers_geojson.py` |
 | Hydrographie | `data/couches/hydro.pmtiles` | Carte, onglet Affichage | `tools/exporter_atlas.py` |
 | Couches thématiques (MRC, socle, isopaques…) | `data/couches/thematiques.pmtiles` | Carte, onglet Affichage | `tools/exporter_atlas.py` |
 | Relief ombré et MNT LiDAR | `data/couches/rasters/*.pmtiles` + `index.json` | Carte, onglet Affichage | `tools/tuiler_relief.py`, `tools/tuiler_mnt.py` |

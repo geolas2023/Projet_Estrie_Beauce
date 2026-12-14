@@ -1,5 +1,8 @@
 """Forages pour la vue 3D et les coupes -> data/3d/forages_3d.json
 
+Note : relancer ensuite tools/forages_these_vers_geojson.py, qui ajoute les forages de la thèse (FORAGES_DATAS) et les puits
+du Vermont et du Maine à ce fichier.
+
 Usage :
   python tools/forages_3d.py --sih Puits_SIH.gdb --emprise emprise.wkt
 
