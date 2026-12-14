@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1250" width="1500" height="1250" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" fill="#1d2b33">
+<defs>
+  <pattern id="till" width="34" height="30" patternUnits="userSpaceOnUse">
+    <rect width="34" height="30" fill="#fff"/>
+    <path d="M6 12 l5 -8 l5 8 z M22 27 l5 -8 l5 8 z" fill="none" stroke="#1d2b33" stroke-width="1.4"/>
+  </pattern>
+  <pattern id="tillgris" width="34" height="30" patternUnits="userSpaceOnUse">
+    <rect width="34" height="30" fill="#f1f3f4"/>
+    <path d="M6 12 l5 -8 l5 8 z M22 27 l5 -8 l5 8 z" fill="#5b6b73" stroke="#5b6b73" stroke-width="1"/>
+  </pattern>
+  <pattern id="tillnoir" width="34" height="30" patternUnits="userSpaceOnUse">
+    <rect width="34" height="30" fill="#eceff1"/>
+    <path d="M6 12 l5 -8 l5 8 z M22 27 l5 -8 l5 8 z" fill="#1d2b33"/>
+  </pattern>
+  <pattern id="sable" width="14" height="14" patternUnits="userSpaceOnUse">
+    <rect width="14" height="14" fill="#fbf6e6"/>
+    <circle cx="3" cy="4" r="1.1" fill="#5b6b73"/><circle cx="10" cy="10" r="1.1" fill="#5b6b73"/>
+  </pattern>
+  <pattern id="sablelamine" width="18" height="16" patternUnits="userSpaceOnUse">
+    <rect width="18" height="16" fill="#fbf6e6"/>
+    <circle cx="4" cy="4" r="1.1" fill="#5b6b73"/><circle cx="13" cy="4" r="1.1" fill="#5b6b73"/>
+    <path d="M1 11 h7 M10 11 h7" stroke="#5b6b73" stroke-width="1.2"/>
+  </pattern>
+  <pattern id="sabledeforme" width="46" height="40" patternUnits="userSpaceOnUse">
+    <rect width="46" height="40" fill="#fbf6e6"/>
+    <circle cx="6" cy="6" r="1.2" fill="#1d2b33"/><circle cx="30" cy="22" r="1.2" fill="#1d2b33"/><circle cx="16" cy="34" r="1.2" fill="#1d2b33"/>
+    <path d="M4 22 q6 -9 12 -2 M26 8 q5 8 12 1 M32 34 q4 -6 10 -1" fill="none" stroke="#1d2b33" stroke-width="1.3"/>
+  </pattern>
+  <pattern id="sablejaune" width="14" height="14" patternUnits="userSpaceOnUse">
+    <rect width="14" height="14" fill="#f4e04d"/>
+    <circle cx="3" cy="4" r="1.1" fill="#1d2b33"/><circle cx="10" cy="10" r="1.1" fill="#1d2b33"/>
+  </pattern>
+  <pattern id="varves" width="20" height="7" patternUnits="userSpaceOnUse">
+    <rect width="20" height="7" fill="#3346a8"/>
+    <path d="M0 2 h20" stroke="#9fb0ff" stroke-width="1.2"/>
+  </pattern>
+  <pattern id="varvesf3" width="20" height="6" patternUnits="userSpaceOnUse">
+    <rect width="20" height="6" fill="#6b3fa0"/>
+    <path d="M0 2 h20" stroke="#cdb5f0" stroke-width="1"/>
+  </pattern>
+  <pattern id="varvesgris" width="20" height="7" patternUnits="userSpaceOnUse">
+    <rect width="20" height="7" fill="#eef0f7"/>
+    <path d="M0 2 h20" stroke="#5b6b73" stroke-width="1.2"/>
+  </pattern>
+  <pattern id="memph" width="20" height="9" patternUnits="userSpaceOnUse">
+    <rect width="20" height="9" fill="#d9d3ec"/>
+    <path d="M0 3 h20" stroke="#8f86b8" stroke-width="1.1"/>
+  </pattern>
+  <pattern id="gravier" width="26" height="22" patternUnits="userSpaceOnUse">
+    <rect width="26" height="22" fill="#e07b2a"/>
+    <ellipse cx="6" cy="6" rx="3.6" ry="2.6" fill="none" stroke="#5a2a07" stroke-width="1.3"/>
+    <ellipse cx="18" cy="15" rx="3" ry="2.2" fill="none" stroke="#5a2a07" stroke-width="1.3"/>
+    <circle cx="19" cy="4" r="1.2" fill="#5a2a07"/><circle cx="7" cy="17" r="1.2" fill="#5a2a07"/>
+  </pattern>
+  <pattern id="sablegravier" width="26" height="22" patternUnits="userSpaceOnUse">
+    <rect width="26" height="22" fill="#f4b27a"/>
+    <circle cx="5" cy="5" r="1.1" fill="#5a2a07"/><circle cx="14" cy="9" r="1.1" fill="#5a2a07"/><circle cx="22" cy="4" r="1.1" fill="#5a2a07"/>
+    <ellipse cx="9" cy="17" rx="2.6" ry="1.9" fill="none" stroke="#5a2a07" stroke-width="1.2"/>
+    <circle cx="20" cy="17" r="1.1" fill="#5a2a07"/>
+  </pattern>
+  <pattern id="graviergris" width="26" height="22" patternUnits="userSpaceOnUse">
+    <rect width="26" height="22" fill="#cfe3c4"/>
+    <ellipse cx="6" cy="6" rx="3.6" ry="2.6" fill="none" stroke="#3f5a33" stroke-width="1.2"/>
+    <circle cx="19" cy="14" r="1.2" fill="#3f5a33"/><circle cx="9" cy="17" r="1.1" fill="#3f5a33"/>
+  </pattern>
+  <pattern id="graviersable" width="26" height="22" patternUnits="userSpaceOnUse">
+    <rect width="26" height="22" fill="#f3e3c3"/>
+    <ellipse cx="7" cy="7" rx="3.4" ry="2.4" fill="none" stroke="#7a5a22" stroke-width="1.2"/>
+    <circle cx="19" cy="15" r="1.2" fill="#7a5a22"/>
+  </pattern>
+  <pattern id="eboulis" width="12" height="12" patternUnits="userSpaceOnUse">
+    <rect width="12" height="12" fill="#f3f3f3"/>
+    <path d="M0 12 L12 0" stroke="#b5bcc0" stroke-width="1.2"/>
+  </pattern>
+  <pattern id="roc" width="16" height="16" patternUnits="userSpaceOnUse">
+    <rect width="16" height="16" fill="#c9c9c9"/>
+    <path d="M0 16 L16 0 M-4 4 L4 -4 M12 20 L20 12" stroke="#8e8e8e" stroke-width="1.4"/>
+  </pattern>
+  <pattern id="tourbe" width="14" height="8" patternUnits="userSpaceOnUse">
+    <rect width="14" height="8" fill="#5b4636"/><path d="M0 4 h6" stroke="#8c7563" stroke-width="1.5"/>
+  </pattern>
+</defs>
+<rect width="1500" height="1250" fill="#fff"/>
+<text x="60" y="70" font-size="40" font-weight="800" text-anchor="start" fill="#1d2b33">Le cadre stratigraphique des vallées appalachiennes</text>
+<text x="60" y="112" font-size="21" font-weight="400" text-anchor="start" fill="#5b6b73">Unités du Quaternaire de la Saint-François et de la Chaudière, et âges obtenus par luminescence (IRSL)</text>
+<text x="340" y="148" font-size="19" font-weight="700" text-anchor="end" fill="#5b6b73">Période</text>
+<text x="495.0" y="148" font-size="19" font-weight="700" text-anchor="middle" fill="#5b6b73">Unités</text>
+<text x="982" y="148" font-size="19" font-weight="700" text-anchor="start" fill="#5b6b73">Âges (ka = milliers d’années)</text>
+<rect x="380" y="170" width="230" height="52" fill="url(#tourbe)" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="632" y="203.0" font-size="21" font-weight="800" text-anchor="start" fill="#1d2b33">Tourbe et alluvions</text>
+<rect x="380" y="222" width="230" height="88" fill="url(#memph)" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="632" y="261.0" font-size="21" font-weight="800" text-anchor="start" fill="#1d2b33">Sédiments des lacs glaciaires</text>
+<text x="632" y="285.0" font-size="20" font-weight="500" text-anchor="start" fill="#1d2b33">post-Lennoxville</text>
+<line x1="982" y1="266.0" x2="1008" y2="266.0" stroke="#c0392b" stroke-width="2.5"/>
+<circle cx="982" cy="266.0" r="5" fill="#c0392b"/>
+<text x="1018" y="251.0" font-size="19" font-weight="700" text-anchor="start" fill="#9b2c20">12,4 ± 0,9 ka · sable (Normandeau, 2010)</text>
+<text x="1018" y="274.0" font-size="17" font-weight="400" text-anchor="start" fill="#5b6b73">24 ± 2 ka · varves (âge trop vieux :</text>
+<text x="1018" y="297.0" font-size="17" font-weight="400" text-anchor="start" fill="#5b6b73">grains mal remis à zéro)</text>
+<rect x="380" y="310" width="230" height="120" fill="url(#till)" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="632" y="365.0" font-size="21" font-weight="800" text-anchor="start" fill="#1d2b33">Till de Lennoxville</text>
+<text x="632" y="389.0" font-size="20" font-weight="500" text-anchor="start" fill="#1d2b33">(Lentille de Drolet à la base)</text>
+<rect x="380" y="430" width="230" height="62" fill="url(#varvesf3)" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="632" y="456.0" font-size="21" font-weight="800" text-anchor="start" fill="#6b4e00">Formation de Gayhurst</text>
+<text x="632" y="480.0" font-size="20" font-weight="500" text-anchor="start" fill="#1d2b33">faciès III · varves</text>
+<line x1="982" y1="461.0" x2="1008" y2="461.0" stroke="#c0392b" stroke-width="2.5"/>
+<circle cx="982" cy="461.0" r="5" fill="#c0392b"/>
+<text x="1018" y="468.0" font-size="19" font-weight="700" text-anchor="start" fill="#9b2c20">56 ± 6 ka · varves, coupe type</text>
+<rect x="380" y="492" width="230" height="78" fill="url(#sablejaune)" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="632" y="526.0" font-size="21" font-weight="800" text-anchor="start" fill="#6b4e00">Formation de Gayhurst</text>
+<text x="632" y="550.0" font-size="20" font-weight="500" text-anchor="start" fill="#1d2b33">faciès II · delta</text>
+<line x1="982" y1="531.0" x2="1008" y2="531.0" stroke="#c0392b" stroke-width="2.5"/>
+<circle cx="982" cy="531.0" r="5" fill="#c0392b"/>
+<text x="1018" y="527.0" font-size="19" font-weight="700" text-anchor="start" fill="#9b2c20">45 ± 5 ka · sable du delta, coupe type</text>
+<text x="1018" y="550.0" font-size="17" font-weight="400" text-anchor="start" fill="#5b6b73">env. 50 ka · New Mexico, rivière Moe</text>
+<rect x="380" y="570" width="230" height="78" fill="url(#varves)" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="632" y="604.0" font-size="21" font-weight="800" text-anchor="start" fill="#6b4e00">Formation de Gayhurst</text>
+<text x="632" y="628.0" font-size="20" font-weight="500" text-anchor="start" fill="#1d2b33">faciès I · rythmites et épandages</text>
+<rect x="380" y="648" width="230" height="110" fill="url(#tillgris)" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="632" y="710.0" font-size="21" font-weight="800" text-anchor="start" fill="#1d2b33">Till de Chaudière</text>
+<line x1="982" y1="703.0" x2="1008" y2="703.0" stroke="#c0392b" stroke-width="2.5"/>
+<circle cx="982" cy="703.0" r="5" fill="#c0392b"/>
+<text x="1018" y="699.0" font-size="19" font-weight="700" text-anchor="start" fill="#9b2c20">85 ± 2 ka · varves sous le till,</text>
+<text x="1018" y="722.0" font-size="17" font-weight="400" text-anchor="start" fill="#5b6b73">Eaton Corner (début de la glaciation)</text>
+<rect x="380" y="758" width="230" height="86" fill="url(#graviergris)" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="632" y="808.0" font-size="21" font-weight="800" text-anchor="start" fill="#1d2b33">Formation de Massawippi</text>
+<line x1="982" y1="801.0" x2="1008" y2="801.0" stroke="#c0392b" stroke-width="2.5"/>
+<circle cx="982" cy="801.0" r="5" fill="#c0392b"/>
+<text x="1018" y="797.0" font-size="19" font-weight="700" text-anchor="start" fill="#9b2c20">102 ± 12 ka · sable, rivière des Plante</text>
+<text x="1018" y="820.0" font-size="17" font-weight="400" text-anchor="start" fill="#5b6b73">(Lamothe, non publié)</text>
+<rect x="380" y="844" width="230" height="100" fill="url(#tillnoir)" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="632" y="901.0" font-size="21" font-weight="800" text-anchor="start" fill="#1d2b33">Till de Johnville</text>
+<rect x="380" y="944" width="230" height="86" fill="url(#graviersable)" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="632" y="994.0" font-size="21" font-weight="800" text-anchor="start" fill="#1d2b33">Sédiments pré-Johnville</text>
+<line x1="982" y1="987.0" x2="1008" y2="987.0" stroke="#c0392b" stroke-width="2.5"/>
+<circle cx="982" cy="987.0" r="5" fill="#c0392b"/>
+<text x="1018" y="983.0" font-size="19" font-weight="700" text-anchor="start" fill="#9b2c20">188 ± 28 ka · sable, rivière Grande-Coulée</text>
+<text x="1018" y="1006.0" font-size="17" font-weight="400" text-anchor="start" fill="#5b6b73">(Balescu et al., 2001)</text>
+<rect x="380" y="1030" width="230" height="70" fill="url(#roc)" stroke="#1d2b33" stroke-width="1.6"/>
+<text x="632" y="1072.0" font-size="21" font-weight="800" text-anchor="start" fill="#1d2b33">Roc paléozoïque</text>
+<line x1="352" y1="173" x2="352" y2="219" stroke="#8a989f" stroke-width="3"/>
+<text x="338" y="203.0" font-size="19" font-weight="700" text-anchor="end" fill="#1d2b33">Holocène</text>
+<line x1="352" y1="225" x2="352" y2="427" stroke="#8a989f" stroke-width="3"/>
+<text x="338" y="333.0" font-size="19" font-weight="700" text-anchor="end" fill="#1d2b33">Wisconsinien supérieur</text>
+<line x1="352" y1="433" x2="352" y2="645" stroke="#8a989f" stroke-width="3"/>
+<text x="338" y="546.0" font-size="19" font-weight="700" text-anchor="end" fill="#1d2b33">Wisconsinien moyen</text>
+<line x1="352" y1="651" x2="352" y2="755" stroke="#8a989f" stroke-width="3"/>
+<text x="338" y="710.0" font-size="19" font-weight="700" text-anchor="end" fill="#1d2b33">Wisconsinien inférieur</text>
+<line x1="352" y1="761" x2="352" y2="841" stroke="#8a989f" stroke-width="3"/>
+<text x="338" y="797.0" font-size="19" font-weight="700" text-anchor="end" fill="#1d2b33">Sangamonien</text>
+<text x="338" y="819.0" font-size="16" font-weight="400" text-anchor="end" fill="#5b6b73">(dernier interglaciaire)</text>
+<line x1="352" y1="847" x2="352" y2="941" stroke="#8a989f" stroke-width="3"/>
+<text x="338" y="901.0" font-size="19" font-weight="700" text-anchor="end" fill="#1d2b33">Illinoien</text>
+<line x1="352" y1="947" x2="352" y2="1027" stroke="#8a989f" stroke-width="3"/>
+<text x="338" y="994.0" font-size="19" font-weight="700" text-anchor="end" fill="#1d2b33">Pré-Illinoien</text>
+<text x="60" y="1180" font-size="18" font-weight="400" text-anchor="start" fill="#5b6b73">Chaque till correspond à une avancée du glacier ; les sédiments entre deux tills, à un recul (lacs glaciaires) ou à un interglaciaire.</text>
+<text x="60" y="1206" font-size="18" font-weight="400" text-anchor="start" fill="#5b6b73">Épaisseurs non à l'échelle. Les âges des varves sont semi-quantitatifs (voir la thèse, chapitre IV).</text>
+<text x="60" y="1234" font-size="17" font-weight="400" text-anchor="start" fill="#8a989f" font-style="italic">Redessiné d'après Caron (2013), figure 5.15, p. 282 (modifiée de Caron et Lamothe, 2007).</text>
+</svg>
