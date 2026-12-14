@@ -111,11 +111,14 @@
   },
   {
    "titre": "La succession à la coupe type",
-   "image": "gayhurst/f2-32_log_coupe_type.webp",
+   "image": "gayhurst/r2-32_coupe_type.svg",
+   "medias": [
+    "gayhurst/f2-32_log_coupe_type.webp"
+   ],
    "texte": [
     "De bas en haut : des silts et argiles rythmés avec concrétions (membre inférieur), environ 18 m de sables deltaïques bien triés à lits obliques vers le nord (membre deltaïque), puis des varves fines d'avancée glaciaire (membre supérieur), sous la Lentille de Drolet et le Till de Lennoxville.",
     "Les couplets passent d'environ 0,5 cm sur le delta à 3 cm sous le till : le glacier se rapproche. Les varves du sommet ne contiennent que quelques diatomées, aucun ostracode ni débris végétal : un milieu presque stérile.",
-    "Source : Caron (2013), figure 2.32, p. 118."
+    "Source : Caron (2013), figure 2.32, p. 118 (redessinée en haut, originale en bas)."
    ]
   },
   {
@@ -130,14 +133,14 @@
   },
   {
    "titre": "Trois faciès pour la Formation de Gayhurst",
-   "image": "gayhurst/f2-46_trois_facies.webp",
+   "image": "gayhurst/r2-46_trois_facies.svg",
    "texte": [
     "La thèse propose une nouvelle subdivision de la Formation de Gayhurst en trois membres :",
     "• Faciès I : sables et graviers fluvioglaciaires laissés par la fonte du glacier Chaudière, puis rythmites déposées au fond du lac pendant le recul de la glace. Ces rythmites peuvent atteindre 100 m d'épaisseur dans la vallée de la Chaudière.",
     "• Faciès II : sables deltaïques, de 22 à 47 m d'épaisseur près de la coupe type, déposés pendant que le niveau du lac montait.",
     "• Faciès III : varves distales minces (moins de 1 cm) de silt et d'argile, déposées pendant l'avancée du glacier Lennoxville, quand le lac atteint 430 m.",
     "Au total, les sédiments de Gayhurst dépassent par endroits 100 m d'épaisseur.",
-    "Source : Caron (2013), figure 2.46, p. 143."
+    "Source : Caron (2013), figure 2.46, p. 143 (redessinée)."
    ]
   },
   {
@@ -222,16 +225,20 @@
   },
   {
    "titre": "Paléogéographie : la phase basse et la phase haute",
-   "image": "gayhurst/f5-16_paleogeographie.webp",
+   "image": "gayhurst/c5-16a_lac_370m.webp",
+   "medias": [
+    "gayhurst/c5-16b_lac_430m.webp"
+   ],
    "texte": [
     "A : après le recul du glacier Chaudière, la glace est au pied des Appalaches. Le lac se tient vers 370 m. Les eaux de fonte ont laissé d'épais sables et graviers dans les vallées enfouies orientées vers le sud-ouest (Niger, Coaticook, Eaton, Samson, Chaudière).",
     "B : l'inlandsis laurentidien avance de nouveau vers le sud-est. Il bouche les exutoires bas et le lac monte brusquement à 430 m. Les varves minces du faciès III enregistrent cette avancée, qui mettra en place le Till de Lennoxville.",
-    "Source : Caron (2013), figure 5.16, p. 286."
+    "Cartes redessinées sur le relief actuel (MNT Copernicus) : le lac couvre les terres sous 370 m puis 430 m, devant le front glaciaire tracé dans la thèse. Le relief n'est pas corrigé du rebond glacio-isostatique.",
+    "Source : Caron (2013), figure 5.16, p. 286 (redessinée)."
    ]
   },
   {
    "titre": "Où l'eau du lac s'écoulait-elle ?",
-   "image": "gayhurst/f5-17_exutoires.webp",
+   "image": "gayhurst/c5-17_exutoires.webp",
    "texte": [
     "Si la vallée du Saint-Laurent est restée couverte de glace, l'eau du lac devait sortir par le sud ou l'est :",
     "• vers 427 m, au sud, dans le bassin de la rivière Dead (Maine) ;",
@@ -239,7 +246,7 @@
     "• vers 305 m, à l'ouest, par un col à La Guadeloupe vers le bassin de la Saint-François ;",
     "• et, à l'échelle régionale, par la dépression d'Island Pond et la vallée du Connecticut (Vermont, New Hampshire), où d'épais sables et graviers sont préservés sous le till.",
     "Le trajet exact reste à confirmer. L'enjeu dépasse la région : un tel apport d'eau douce a pu influencer la circulation de l'Atlantique Nord et le climat.",
-    "Source : Caron (2013), figure 5.17, p. 287."
+    "Source : Caron (2013), figure 5.17, p. 287 (redessinée à l'échelle régionale)."
    ]
   },
   {
@@ -277,7 +284,7 @@
    "titre": "Référence",
    "texte": [
     "Caron, Olivier (2013). Synthèse et modèle cartographique 3D des formations quaternaires pour les bassins-versants des rivières Chaudière et Saint-François : géochronologie, stratigraphie et paléogéographie wisconsinienne du sud du Québec. Thèse de doctorat en sciences de la terre et de l'atmosphère, Université du Québec à Montréal, 391 p.",
-    "Plusieurs figures sont reprises ou modifiées par l'auteur à partir de travaux antérieurs (McDonald et Shilts, 1971 ; Shilts, 1981 ; Parent, 1987 ; Parent et Occhietti, 1999 ; Caron et Lamothe, 2007). La source de chaque figure est indiquée sous la diapositive. Les figures des chapitres IV et V sont en anglais, comme dans la thèse."
+    "Plusieurs figures sont reprises ou modifiées par l'auteur à partir de travaux antérieurs (McDonald et Shilts, 1971 ; Shilts, 1981 ; Parent, 1987 ; Parent et Occhietti, 1999 ; Caron et Lamothe, 2007). La source de chaque figure est indiquée sous la diapositive. Plusieurs figures ont été redessinées en français : les cartes du lac sur le relief actuel (MNT Copernicus GLO-90) et les coupes et schémas en dessin vectoriel. Les autres figures des chapitres IV et V restent en anglais, comme dans la thèse."
    ]
   },
   {

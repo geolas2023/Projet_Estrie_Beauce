@@ -311,9 +311,157 @@ def cadre():
     return svg(W, H, '\n'.join(c))
 
 
+
+# ---------------------------------------------------------------- coupe type de Gayhurst (figure 2.32)
+def coupe_type():
+    W, H = 1500, 1700
+    top, ech, x, lg = 200, 26.0, 330, 150
+    # profondeurs (m) lues sur la figure 2.32
+    U = [(0, 10, 'tillgris'), (10, 12.5, 'varvesf3'), (12.5, 16.9, 'varvesf3'),
+         (16.9, 24, 'sablejaune'), (24, 39, 'sablejaune'), (39, 43.6, 'eboulis'), (43.6, 48, 'varves')]
+    c = [texte(60, 70, 'La coupe type de la Formation de Gayhurst', 40, 800),
+         texte(60, 112, "Rive ouest de la rivière Chaudière, près de Lac-Drolet et de Saint-Samuel-de-Gayhurst · sommet vers 403 m", 21, 400, coul=GRIS)]
+    for m in range(0, 49, 5):
+        yy = top + m * ech
+        c.append(f'<line x1="{x-18}" y1="{yy}" x2="{x-4}" y2="{yy}" stroke="{ENCRE}" stroke-width="1.5"/>')
+        c.append(texte(x - 26, yy + 7, str(m), 19, 600, 'end'))
+    c.append(f'<line x1="{x-4}" y1="{top}" x2="{x-4}" y2="{top+48*ech}" stroke="{ENCRE}" stroke-width="1.5"/>')
+    c.append(f'<text transform="translate({x-200},{top+24*ech}) rotate(-90)" font-size="20" font-weight="600" text-anchor="middle">Profondeur sous le sommet (m)</text>')
+    for a, b, m in U:
+        c.append(f'<rect x="{x}" y="{top+a*ech:.1f}" width="{lg}" height="{(b-a)*ech:.1f}" fill="url(#{m})" stroke="{ENCRE}" stroke-width="1.4"/>')
+    # glissement : lamines plissées
+    y0 = top + 39 * ech
+    for k in range(4):
+        c.append(f'<path d="M{x+6} {y0+18+k*24} q{lg*0.25} -22 {lg*0.5} 0 t{lg*0.5-12} 0" fill="none" stroke="{ENCRE}" stroke-width="1.6"/>')
+    for d in (45.0, 46.8):
+        c.append(f'<ellipse cx="{x+lg*0.35}" cy="{top+d*ech}" rx="10" ry="5" fill="{ENCRE}"/>')
+    # niveau de la rivière
+    yb = top + 48 * ech
+    c.append(f'<path d="M{x+lg+14} {yb+4} l10 0 l-5 9 z" fill="{ENCRE}"/>')
+    c.append(texte(x + lg + 32, yb + 13, 'niveau bas de la rivière Chaudière', 17, 500, coul=GRIS))
+    # échantillon de datation
+    ye = top + 19.1 * ech
+    c.append(f'<circle cx="{x+lg*0.45}" cy="{ye}" r="10" fill="#c0392b" stroke="#fff" stroke-width="2.5"/>')
+    c.append(f'<line x1="{x+lg*0.45}" y1="{ye}" x2="{x-14}" y2="{ye}" stroke="#c0392b" stroke-width="2.2"/>')
+    c.append(lignes(x - 22, ye - 8, ['Datation IRSL', '45 ± 5 ka'], 17, ancre='end', coul='#9b2c20', poids=700))
+    # descriptions des unités
+    xd = x + lg + 40
+    def desc(a, b, titre, ls, coul=ENCRE):
+        ym = top + (a + b) / 2 * ech
+        out = [f'<line x1="{x+lg+6}" y1="{top+a*ech+3:.1f}" x2="{x+lg+6}" y2="{top+b*ech-3:.1f}" stroke="{coul}" stroke-width="4"/>']
+        n = len(ls)
+        out.append(texte(xd, ym - n * 11 + 2, titre, 21, 800, coul=coul))
+        out.append(lignes(xd, ym - n * 11 + 28, ls, 17, coul=GRIS))
+        return '\n'.join(out)
+    c.append(desc(0, 10, 'Lentille de Drolet (Till de Lennoxville)', ['Till très argileux mis en place par une avancée précoce', "de l'inlandsis ; fabrique vers le sud (Shilts, 1981)."], ENCRE))
+    c.append(desc(10, 16.9, 'Membre supérieur · faciès III', ["Varves d'avancée glaciaire : couplets silt-argile qui", "s'épaississent vers le haut (0,5 à 3 cm), galets de", 'délestage, quelques diatomées. Varves : 56 ± 6 ka.'], COUL['f3']))
+    c.append(desc(16.9, 39, 'Membre deltaïque · faciès II', ['Sables bien triés, gravier fin et sable grossier au', 'sommet ; lits obliques inclinés vers le nord-est et', "l'est-nord-est ; paléocourants vers le nord.", "Delta construit par une paléo-Chaudière dans le", 'lac, vers 370 m (phase basse).'], '#a07800'))
+    c.append(desc(39, 43.6, 'Glissement', ['Sédiments plissés par un glissement sous-aquatique.'], GRIS))
+    c.append(desc(43.6, 48, 'Membre inférieur · faciès I', ['Couplets silt-argile laminés avec concrétions ;', "jusqu'à 25 m d'épaisseur dans les forages voisins."], COUL['f1t']))
+    # granulométrie (petits histogrammes)
+    gx, gy = 1080, 180
+    c.append(texte(gx, gy, 'Granulométrie (%)', 20, 800))
+    def barres(y, titre, series):
+        out = [texte(gx, y, titre, 16, 700, coul=GRIS)]
+        cats = ['Argile', 'Silt', 'Sable']
+        for i, cat in enumerate(cats):
+            yy = y + 16 + i * 30
+            out.append(texte(gx, yy + 15, cat, 15, 500))
+            for k, (val, coul) in enumerate(series):
+                bw = val * 2.6
+                out.append(f'<rect x="{gx+62}" y="{yy+k*12}" width="{max(bw,1.5):.1f}" height="11" fill="{coul}"/>')
+                out.append(texte(gx + 68 + bw, yy + k * 12 + 10, f'{val:.0f}'.replace('.', ','), 12, 600, coul=coul))
+        return '\n'.join(out)
+    c.append(barres(gy + 36, 'Lentille de Drolet', [(40.7, ENCRE), (57.5, ENCRE), (1.7, ENCRE)][:1]) if False else '')
+    # données : (argile, silt, sable)
+    def hist(y, titre, lignes_, legende):
+        out = [texte(gx, y, titre, 16, 700, coul=GRIS)]
+        for i, cat in enumerate(['Argile', 'Silt', 'Sable']):
+            yy = y + 18 + i * (14 * len(lignes_) + 12)
+            out.append(texte(gx, yy + 7 * len(lignes_) + 4, cat, 15, 500))
+            for k, (vals, coul) in enumerate(lignes_):
+                v = vals[i]; bw = v * 2.6
+                out.append(f'<rect x="{gx+62}" y="{yy+k*14}" width="{max(bw,1.5):.1f}" height="12" fill="{coul}" rx="1"/>')
+                out.append(texte(gx + 68 + bw, yy + k * 14 + 11, f'{v:.0f}' if v >= 1 else '< 1', 12, 600, coul=coul))
+        if legende:
+            ly = y + 18 + 3 * (14 * len(lignes_) + 12)
+            for k, (t, coul) in enumerate(legende):
+                out.append(f'<rect x="{gx+k*150}" y="{ly}" width="14" height="14" fill="{coul}"/>')
+                out.append(texte(gx + 20 + k * 150, ly + 12, t, 14))
+        return '\n'.join(out)
+    c.append(hist(gy + 40, 'Lentille de Drolet', [((40.7, 57.5, 1.7), ENCRE)], None))
+    c.append(hist(gy + 210, 'Varves du membre supérieur', [((75.1, 24.8, 0.1), COUL['f1t']), ((67.2, 32.7, 0.1), '#c0392b')], [("lits d'hiver", COUL['f1t']), ("lits d'été", '#c0392b')]))
+    # paléocourants
+    px, py, R = 1180, 860, 90
+    c.append(texte(gx, py - R - 40, 'Paléocourants du delta (N = 9)', 20, 800))
+    for k in (1, 2, 3):
+        c.append(f'<circle cx="{px}" cy="{py}" r="{R*k/3:.0f}" fill="none" stroke="{PALE}" stroke-width="1"/>')
+    c.append(f'<line x1="{px-R-10}" y1="{py}" x2="{px+R+10}" y2="{py}" stroke="{PALE}"/><line x1="{px}" y1="{py-R-10}" x2="{px}" y2="{py+R+10}" stroke="{PALE}"/>')
+    import math
+    a1, a2 = math.radians(-20), math.radians(25)
+    c.append(f'<path d="M{px} {py} L{px+R*math.sin(a1):.1f} {py-R*math.cos(a1):.1f} A{R} {R} 0 0 1 {px+R*math.sin(a2):.1f} {py-R*math.cos(a2):.1f} Z" fill="#3346a8" opacity="0.25"/>')
+    c.append(f'<line x1="{px}" y1="{py}" x2="{px}" y2="{py-R+8}" stroke="#3346a8" stroke-width="5"/><path d="M{px-11} {py-R+14} l11 -22 l11 22 z" fill="#3346a8"/>')
+    c.append(texte(px, py - R - 14, 'N', 17, 800, 'middle'))
+    c.append(lignes(gx, py + R + 40, ['Mesures entre le nord-nord-ouest et le nord-nord-est :', "la paléo-Chaudière coulait vers le nord, comme aujourd'hui."], 15, coul=GRIS))
+    ly = H - 120
+    leg = [('tillgris', 'Till'), ('varvesf3', 'Varves (faciès III)'), ('sablejaune', 'Sable deltaïque (faciès II)'), ('varves', 'Couplets silt-argile (faciès I)')]
+    for i, (m, t) in enumerate(leg):
+        lx = 60 + i * 350
+        c.append(f'<rect x="{lx}" y="{ly}" width="46" height="30" fill="url(#{m})" stroke="{ENCRE}" stroke-width="1.2"/>')
+        c.append(texte(lx + 58, ly + 22, t, 18))
+    c.append(texte(60, H - 44, "Pourcentages de granulométrie repris de la figure d'origine ; la rosace des paléocourants y est résumée par son secteur dominant.", 17, 400, coul=GRIS))
+    c.append(texte(60, H - 18, "Redessiné d'après Caron (2013), figure 2.32, p. 118 (d'après Shilts, 1981, et cette étude).", 17, 400, coul=PALE, style='italic'))
+    return svg(W, H, '\n'.join(c))
+
+
+# ---------------------------------------------------------------- les trois faciès (figure 2.46)
+def trois_facies():
+    W, H = 1500, 1150
+    x, lg, top = 300, 200, 180
+    U = [  # (hauteur, motif, titre, couleur, [description])
+        (120, 'till', 'Till de Lennoxville', ENCRE, ["Avancée finale du glacier (Wisconsinien supérieur)."]),
+        (150, 'varvesf3', 'Faciès III · varves d’avancée glaciaire', COUL['f3'],
+         ["Couplets minces (moins de 1 cm) de silt et d'argile, réguliers, drapés sur le relief ;",
+          "galets de délestage, parfois des diatomées et des concrétions ; moins de 1 % de sable.",
+          "Déposés loin de la glace quand le glacier Lennoxville avance et que le lac monte à 430 m."]),
+        (180, 'sablejaune', 'Faciès II · sables deltaïques', '#a07800',
+         ["Sables fins à la base, sables grossiers et lentilles de gravier au sommet (granoclassement",
+          "inverse) ; 22 à 47 m près de la coupe type. Delta construit pendant que le niveau du lac",
+          "montait. Coupe type, rivière Eugénie, coupe M de la rivière Moe, New Mexico."]),
+        (160, 'varves', 'Faciès I · rythmites glaciolacustres', COUL['f1t'],
+         ["Silt, argile et sable rythmés, coupés de diamictons de coulées et de glissements ;",
+          "courants de turbidité venus de la marge glaciaire ; concrétions. Jusqu'à 100 m",
+          "d'épaisseur dans la vallée de la Chaudière."]),
+        (150, 'gravier', 'Faciès I · sables et graviers fluvioglaciaires', '#c05f12',
+         ["Épandages et eskers laissés par la fonte du glacier Chaudière, au contact de la glace",
+          "ou devant elle : Tomifobia, Coaticook, Niger, Eaton, Saint-Georges."]),
+        (110, 'tillgris', 'Till de Chaudière', GRIS, ["Glaciation du début du Wisconsinien."]),
+    ]
+    c = [texte(60, 70, 'Les trois faciès de la Formation de Gayhurst', 40, 800),
+         texte(60, 112, "Coupe composite : du recul du glacier Chaudière à l'avancée du glacier Lennoxville", 21, 400, coul=GRIS)]
+    y = top
+    for h, m, titre, coul, ls in U:
+        c.append(f'<rect x="{x}" y="{y}" width="{lg}" height="{h}" fill="url(#{m})" stroke="{ENCRE}" stroke-width="1.6"/>')
+        c.append(f'<line x1="{x+lg+14}" y1="{y+4}" x2="{x+lg+14}" y2="{y+h-4}" stroke="{coul}" stroke-width="5"/>')
+        ym = y + h / 2 - len(ls) * 11
+        c.append(texte(x + lg + 36, ym + 4, titre, 23, 800, coul=coul))
+        c.append(lignes(x + lg + 36, ym + 32, ls, 17, coul=GRIS))
+        y += h
+    # accolade Gayhurst
+    y0, y1 = top + 120, top + 120 + 150 + 180 + 160 + 150
+    c.append(f'<path d="M{x-30} {y0+4} h-14 v{y1-y0-8} h14" fill="none" stroke="#b8860b" stroke-width="3.5"/>')
+    c.append(f'<text transform="translate({x-62},{(y0+y1)/2}) rotate(-90)" font-size="24" font-weight="800" text-anchor="middle" fill="#b8860b">Formation de Gayhurst</text>')
+    # flèche du temps
+    c.append(f'<line x1="{x-150}" y1="{y-10}" x2="{x-150}" y2="{top+20}" stroke="{PALE}" stroke-width="3"/>')
+    c.append(f'<path d="M{x-161} {top+30} l11 -22 l11 22 z" fill="{PALE}"/>')
+    c.append(f'<text transform="translate({x-170},{(top+y)/2}) rotate(-90)" font-size="19" font-weight="600" text-anchor="middle" fill="{GRIS}">temps</text>')
+    c.append(texte(60, H - 44, "Épaisseurs non à l'échelle : les sédiments de Gayhurst dépassent par endroits 100 m d'épaisseur.", 17, 400, coul=GRIS))
+    c.append(texte(60, H - 18, "Redessiné d'après Caron (2013), figure 2.46, p. 143, et section 2.5.", 17, 400, coul=PALE, style='italic'))
+    return svg(W, H, '\n'.join(c))
+
 if __name__ == '__main__':
     sortie = sys.argv[1]
     os.makedirs(sortie, exist_ok=True)
-    for nom, f in (('r5-15_cadre_stratigraphique', cadre), ('r-coupe_new_mexico', coupe_new_mexico), ('r-coupe_coaticook', coupe_coaticook)):
+    for nom, f in (('r5-15_cadre_stratigraphique', cadre), ('r-coupe_new_mexico', coupe_new_mexico), ('r-coupe_coaticook', coupe_coaticook), ('r2-32_coupe_type', coupe_type), ('r2-46_trois_facies', trois_facies)):
         open(os.path.join(sortie, nom + '.svg'), 'w', encoding='utf-8').write(f())
         print(nom + '.svg')

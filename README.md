@@ -58,7 +58,7 @@ tools/             scripts de préparation (QGIS, GDAL, Python)
 |---|---|
 | `tools/gpkg_vers_topojson.py` | GeoPackage de la carte du Quaternaire → `data/carte_quaternaire.topojson` |
 | `tools/extraire_blocs_mnt.py`, `tools/modele3d_estrie.py` | Modèle 3D actuel : MNT 10 m + isopaque → toit du roc, grille de base, tuiles 10 m (branche `tuiles`), GeoTIFF 10 m |
-| `tools/extraire_figures_these.py`, `tools/dessiner_figures_salle.py`, `tools/salle_gayhurst.py` | Figures de la thèse (D2412.pdf) nettoyées → `data/salle/gayhurst/*.webp` ; figures redessinées en SVG (cadre stratigraphique, coupes de New Mexico et de Coaticook) ; diapositives Gayhurst dans `data/salle/diapos.json` |
+| `tools/extraire_figures_these.py`, `tools/dessiner_figures_salle.py`, `tools/cartes_gayhurst.py`, `tools/salle_gayhurst.py` | Figures de la thèse (D2412.pdf) nettoyées → `data/salle/gayhurst/*.webp` ; figures redessinées en SVG (cadre stratigraphique, coupe type, trois faciès, coupes de New Mexico et de Coaticook) ; cartes du lac à 370 m et 430 m et des exutoires redessinées sur le MNT Copernicus GLO-90 (`python tools/cartes_gayhurst.py D2412.pdf CACHE data/salle/gayhurst`) ; diapositives Gayhurst dans `data/salle/diapos.json` |
 | `tools/preparer_3d.py` | MNT + isopaque (ou roc) → grilles de la page 3D (version générique) |
 | `tools/mnt_provisoire_terrarium.py` | Relief provisoire de la page 3D (déjà exécuté) |
 | `tools/exporter_atlas.py`, `tools/tuiler_*.py`, `tools/decouper_cartes_historiques.py`, `tools/catalogue_historique.py`, `tools/extraire_pptx_salle.py`, `tools/tuiles_3d_*.py` | Repris tels quels du projet CMM : **les chemins (`E:\01_CMM\…`) et les noms de couches en tête de chaque script sont à adapter** aux données de l'Estrie et de la Beauce |
