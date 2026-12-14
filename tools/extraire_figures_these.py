@@ -35,7 +35,6 @@ FIGURES = {
     151: (95, 563, 'f2-32_log_coupe_type', 'trait'),
     157: (171, 649, 'f2-35_photos_moe_m', 'photo'),
     207: (60, 676, 'f3-9_isopaque', 'carte'),
-    240: (95, 624, 'f4-1_extension_max', 'carte'),
     297: (60, 620, 'f5-5_localisation_coupes', 'carte'),
     298: (60, 605, 'f5-6_correlations', 'trait'),
     305: (95, 650, 'f5-10_delta_gayhurst', 'photo'),

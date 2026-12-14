@@ -46,10 +46,9 @@ diapos = [
    src("figure 2.1", 56)]},
 
  {"titre": "Pourquoi un lac à cet endroit ?",
-  "image": G + "f4-1_extension_max.webp",
   "texte": [
    "Les rivières Saint-François et Chaudière coulent vers le nord-ouest, vers le Saint-Laurent. Quand le glacier occupe la vallée du Saint-Laurent et le piémont, il bloque cet écoulement : les eaux s'accumulent contre la glace et forment des lacs glaciaires dans les vallées appalachiennes.",
-   "Cela s'est produit à chaque avancée et à chaque recul du glacier. Le lac Gayhurst est le plus étendu de ces lacs anciens. La figure montre son extension maximale.",
+   "Cela s'est produit à chaque avancée et à chaque recul du glacier. Le lac Gayhurst est le plus étendu de ces lacs anciens.",
    src("figure 4.1", 207)]},
 
  {"titre": "Le lac proglaciaire Gayhurst : ce qu'on en savait",
